@@ -1,0 +1,2731 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="robots" content="noindex, nofollow">
+    <title>第2節 標準入力法における設計一次エネルギー消費量 &#8212; 非住宅建築物の計算仕様書</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f9980d43" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=ac658e11"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch05/sec02';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/ees-specification-building/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/chapters/ch05/sec02.html" />
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="この版での変更点（Ver.3.8）" href="../../changes.html" />
+    <link rel="prev" title="第5章 給湯設備" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ja"/>
+  <meta name="docsearch:version" content="3.8" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">本文へスキップ</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>トップに戻る</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="バージョン警告"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">これはベータ版です。正式な計算仕様書は、<a href="https://www.kenken.go.jp/becc/building.html#1">建築研究所のサイト（BECC）</a>で公開している PDF です。</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="サイトナビゲーション">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">非住宅建築物の計算仕様書</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="このページでは">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">サイドバーを閉じる</span>
+  <span class="pst-expand-sidebar-label">サイドバーを開く</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="セクションナビゲーション">
+  <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">第2節 標準入力法における設計一次エネルギー消費量</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="パンくずリスト" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="ホーム">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">第5章 給湯設備</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">第2節 標準入力法における設計一次エネルギー消費量</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第2節 標準入力法における設計一次エネルギー消費量<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<section id="id2">
+<h2>1 概要<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本節では、標準入力法（複数建築物の連携を含む）における給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,b}\)</span>の計算方法を規定する。</p>
+</section>
+<section id="id3">
+<h2>2 計算に必要な項目<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>2.1 入力項目の構造<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>入力項目の構造を次図に示す。</p>
+<figure class="align-center" id="id33">
+<div class="graphviz"><object data="../../_images/graphviz-94db4f632730052d549f31145bb10928b1acc084.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図1 入力項目の構造（第5章 第2節 2.1）。Word の図をテキストで描き直したもの。
+// 円柱は入力項目のまとまり、線の (A)・(B) は本文の説明に対応する。
+graph inputs {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room   [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  tap    [label=&quot;給湯箇所\n名称（PK）\n室の階（FK）\n室の名称（FK）\n給湯機器の名称（FK）&quot;];
+  heater [label=&quot;給湯機器\n名称（PK）&quot;];
+
+  room -- tap   [label=&quot;(A)\n1対多&quot;];
+  tap -- heater [label=&quot;(B)\n多対1&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図1 入力項目の構造</span><a class="headerlink" href="#id33" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="indented docutils container">
+<p>(A) 室と給湯箇所は1対多の関係である。ある室において、基準設定仕様の設定が「有」の場合は、給湯箇所を指定することができない。基準設定仕様が「無」の場合は、1以上の給湯箇所が対応する。1つの給湯箇所が複数の給湯対象室を対象とすることはない。</p>
+<p>(B) 給湯機器と給湯箇所は1対多の関係である。1つの給湯機器に1以上の給湯箇所を接続することができる。1つの給湯箇所に複数の給湯機器が接続されることはない。</p>
+</div>
+</section>
+<section id="id5">
+<h3>2.2 室<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>室は「階」「名称」で指定する。</p>
+<section id="id6">
+<h4>1) 階<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の階である。</p>
+</section>
+<section id="id7">
+<h4>2) 名称<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の名称である。</p>
+</section>
+<section id="id8">
+<h4>3) 基準設定仕様の設定<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
+<p>基準設定仕様の設定の有無を表す。「設定する」又は「設定しない」のいずれかの値とする。基準設定仕様を設定する場合は、「3. 基準設定仕様の適用」節で示す方法により仮想的に節湯器具及び給湯設備の仕様がその室に設置されたものとして計算を行う。</p>
+</section>
+</section>
+<section id="id9">
+<h3>2.3 給湯箇所<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h4>1) 名称<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の名称である。</p>
+</section>
+<section id="id11">
+<h4>2) 室の階<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の階である。給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>は「階」と「名称」から特定する。給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室を特に「給湯対象室」と言う。給湯対象室の定義は第1節に記載する。</p>
+</section>
+<section id="id12">
+<h4>3) 室の名称<a class="headerlink" href="#id12" title="Link to this heading">#</a></h4>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の名称である。給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>は「階」と「名称」から特定する。給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する室を特に「給湯対象室」と言う。給湯対象室の定義は第1節に記載する。</p>
+</section>
+<section id="id13">
+<h4>4) 節湯器具<a class="headerlink" href="#id13" title="Link to this heading">#</a></h4>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の節湯器具の種類（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{save,j}\)</span>である。「自動給湯栓」、「節湯B1」、「無」から選択する。定義は第1節に記載する。</p>
+</section>
+<section id="id14">
+<h4>5) 給湯機器の名称<a class="headerlink" href="#id14" title="Link to this heading">#</a></h4>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器<span class="math notranslate nohighlight">\(i\)</span>の名称である。</p>
+</section>
+</section>
+<section id="id15">
+<h3>2.3 給湯機器<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<section id="id16">
+<h4>1) 名称<a class="headerlink" href="#id16" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の名称である。一意でなければならない。</p>
+</section>
+<section id="id17">
+<h4>2) 燃料種類<a class="headerlink" href="#id17" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の燃料種類である。「電力」、「都市ガス」、「液化石油ガス」、「重油」、「灯油」、「他人から供給された熱（温水）」、「他人から供給された熱（蒸気）」から選択する。</p>
+</section>
+<section id="id18">
+<h4>3) 定格加熱能力<a class="headerlink" href="#id18" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の定格加熱能力（入力値） <span class="math notranslate nohighlight">\({\widehat{Q}}_{W,i}\)</span>（単位：kW）である。0より大の小数点以下2桁の小数とする。定義は第1節に記載する。</p>
+</section>
+<section id="id19">
+<h4>4) 熱源効率<a class="headerlink" href="#id19" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の熱源効率（一次エネルギー換算値）（入力値） <span class="math notranslate nohighlight">\({\widehat{\eta}}_{hs,i}\)</span>（単位：無次元）である。0より大の小数点以下2桁の小数とする。定義は第1節に記載する。</p>
+</section>
+<section id="id20">
+<h4>5) 配管保温仕様<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管保温仕様（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{ins,i}\)</span>である。「裸管」・「配管保温仕様1」・「配管保温仕様2」・「配管保温仕様3」・「配管保温仕様A」・「配管保温仕様B」・「配管保温仕様C」・「配管保温仕様D」から選択する。定義は第1節に記載する。</p>
+</section>
+<section id="id21">
+<h4>6) 接続口径<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の接続口径（入力値） <span class="math notranslate nohighlight">\({\widehat{l}}_{d,i}\)</span>（単位：㎜）である。0より大の整数とする。定義は第1節に記載する。</p>
+</section>
+<section id="id22">
+<h4>7) 太陽熱利用の有無<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{sol,i}\)</span>である。</p>
+</section>
+<section id="id23">
+<h4>8) 太陽熱温水器の有効集熱面積<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の有効集熱面積（入力値）<span class="math notranslate nohighlight">\({\widehat{A}}_{SH,i}\)</span>（単位：m<sup>2</sup>）である。0より大の小数点以下2桁の小数である。太陽熱利用の有無が「有」の場合に指定される。定義は第1節に記載する。</p>
+</section>
+<section id="id24">
+<h4>9) 太陽熱温水器の集熱面の方位角<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角（入力値）<span class="math notranslate nohighlight">\({\widehat{\psi}}_{SH,drct,i}\)</span>（単位：度）である。0以上360未満の小数点以下2桁の小数である。太陽熱利用の有無が「有」の場合に指定される。ただし、太陽熱温水器の集熱面の傾斜角が0°（水平）の場合は指定されない。定義は第1節に記載する。</p>
+</section>
+<section id="id25">
+<h4>10) 太陽熱温水器の集熱面の傾斜角<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の傾斜角（入力値）<span class="math notranslate nohighlight">\({\widehat{\psi}}_{SH,slp,i}\)</span>（単位：度）である。0以上90以下の小数点以下2桁の小数である。太陽熱利用の有無が「有」の場合に指定される。定義は第1節に記載する。</p>
+</section>
+</section>
+</section>
+<section id="id26">
+<h2>3 基準設定仕様の適用<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>に基準設定仕様を設定するが選択された場合は、本付録で計算される値で構成される基準設定仕様で構成される給湯箇所及び給湯機器を（入力された）給湯箇所及び給湯機器に追加して評価する。</p>
+<figure class="align-center" id="id34">
+<div class="graphviz"><object data="../../_images/graphviz-ca1a2b58b8eb968befdbbdc1e0679dcbe922d8c5.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図2 基準設定仕様の適用（第5章 第2節 3）。Word の図をテキストで描き直したもの。
+// 室に基準設定仕様を設定する場合、入力された給湯箇所・給湯機器に、基準設定仕様で構成される給湯箇所・給湯機器を追加する。
+graph standard_hw {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room      [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  tap       [label=&quot;給湯箇所\n名称（PK）\n室の階（FK）\n室の名称（FK）\n給湯機器の名称（FK）&quot;];
+  heater    [label=&quot;給湯機器\n名称（PK）&quot;];
+  stdtap    [label=&quot;基準設定仕様で構成される給湯箇所&quot;];
+  stdheater [label=&quot;基準設定仕様で構成される給湯機器&quot;];
+
+  room -- tap   [label=&quot;(A)\n1対多&quot;];
+  tap -- heater [label=&quot;(B)\n多対1&quot;];
+  { rank=same; tap; stdtap; }
+  { rank=same; heater; stdheater; }
+  tap -- stdtap       [label=&quot;＋ 追加&quot;, style=dashed];
+  heater -- stdheater [label=&quot;＋ 追加&quot;, style=dashed];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図2 基準設定仕様の適用</span><a class="headerlink" href="#id34" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の名称は、基準設定仕様でない場合は入力された名称とし、基準設定仕様の場合は「基準設定仕様1」、「基準設定仕様2」・・・とする。</p>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の節湯器具の種類 <span class="math notranslate nohighlight">\(T_{save,j}\)</span>は、基準設定仕様でない場合は給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の節湯器具の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{save,j}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器<span class="math notranslate nohighlight">\(i\)</span>の名称は、基準設定仕様でない場合は入力された値とし、基準設定仕様の場合は順番に「基準設定仕様1」、「基準設定仕様2」・・・とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の名称は、基準設定仕様でない場合は入力された値とし、基準設定仕様の場合は順番に「基準設定仕様1」、「基準設定仕様2」・・・（給湯箇所の給湯機器の名称と同じ）とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の燃料種類は、基準設定仕様でない場合は入力された値とし、基準設定仕様の場合は「都市ガス」とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の定格加熱能力 <span class="math notranslate nohighlight">\(Q_{W,i}\)</span>は、基準設定仕様でない場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の定格加熱能力（入力値） <span class="math notranslate nohighlight">\({\widehat{Q}}_{W,i}\)</span>とし、基準設定仕様の場合は<span class="math notranslate nohighlight">\(10.0\)</span> kWとする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の熱源効率 <span class="math notranslate nohighlight">\(\eta_{W,i}\)</span>は、基準設定仕様でない場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の熱源効率（入力値） <span class="math notranslate nohighlight">\({\widehat{\eta}}_{W,i}\)</span>とし、基準設定仕様の場合は地域の区分が8地域の場合は<span class="math notranslate nohighlight">\(0.82\)</span>とし、それ以外の場合は<span class="math notranslate nohighlight">\(0.8\)</span>とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管保温仕様<span class="math notranslate nohighlight">\(T_{ins,i}\)</span>は、基準設定仕様でない場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管保温仕様（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{ins,i}\)</span>とし、基準設定仕様の場合は「配管保温仕様2」とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の接続口径<span class="math notranslate nohighlight">\(l_{d,i}\)</span>は、基準設定仕様でない場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の接続口径（入力値） <span class="math notranslate nohighlight">\({\widehat{l}}_{d,i}\)</span>とし、基準設定仕様の場合は<span class="math notranslate nohighlight">\(40\)</span>とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無<span class="math notranslate nohighlight">\(B_{solar,i}\)</span>は、基準設定仕様でない場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{solar,i}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の有効集熱面積<span class="math notranslate nohighlight">\(A_{WS,solar,i}\)</span>、給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角<span class="math notranslate nohighlight">\(\Psi_{W,solar,drct,i}\)</span>、及び給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の傾斜角<span class="math notranslate nohighlight">\(\Psi_{W,solar,slp,i}\)</span>は、基準設定仕様でない場合はそれぞれ給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の有効集熱面積（入力値）<span class="math notranslate nohighlight">\({\widehat{A}}_{WS,solar,i}\)</span>、給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角（入力値）<span class="math notranslate nohighlight">\({\widehat{\Psi}}_{W,solar,drct,i}\)</span>、及び給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の傾斜角（入力値）<span class="math notranslate nohighlight">\({\widehat{\Psi}}_{W,solar,slp,i}\)</span>とし、基準設定仕様の場合は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無<span class="math notranslate nohighlight">\(B_{solar,i}\)</span>が「無」のため定義しない。</p>
+</section>
+<section id="id27">
+<h2>4 設計一次エネルギー消費量<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<p>給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{HW} = \sum_{b}^{}E_{HW,b}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{HW}\)</span></dt><dd><p>給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,b}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{HW,b} = \sum_{i}^{}E_{HW,i,b} \cdot 10^{- 3}
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{HW,i,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,i,b}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{HW,i,b} = E_{HW,i} \cdot r_{HW,i,b}
+\tag{3}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{HW,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{HW,i,b}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, －</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,i}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{HW,i} = \sum_{d}^{}E_{HW,i,d}
+\tag{4}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{HW,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算一次エネルギー消費量, kJ/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{HW,i,d} = \frac{Q_{W,i,d}' - Q_{sol,avl,i,d} + C_{W} \cdot Q_{W,p,i,d}}{{\widehat{\eta}}_{hs,i}}
+\tag{5}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,i,d}'\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムを考慮しない日積算給湯負荷, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(Q_{sol,avl,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムの日積算熱利用量, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(C_{W}\)</span></dt><dd><p>補正係数</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(Q_{W,p,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算配管熱損失, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{\eta}}_{hs,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の熱源効率（一次エネルギー換算値）（入力値）, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>補正係数<span class="math notranslate nohighlight">\(C_{W}\)</span><sup>注1</sup>は<span class="math notranslate nohighlight">\(2.5\)</span>とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数<span class="math notranslate nohighlight">\(r_{HW,i,b}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{HW,i,b} = \frac{\sum_{d}^{}V_{W,i,b,d}}{\sum_{b}^{}{\sum_{d}^{}V_{W,i,b,d}}}
+\tag{6}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{W,i,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算供給湯量（43℃換算）, L/d, －</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+<section id="id28">
+<h2>5 太陽熱利用システムの日積算熱利用量<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムの日積算熱利用量<span class="math notranslate nohighlight">\(Q_{sol,avl,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{sol,avl,i,d} = \left\{ \begin{matrix} \min\begin{pmatrix} Q_{SH,i,d} &amp; 0.9 \cdot Q_{W,i,d}' \end{pmatrix} &amp; \left( \theta_{ex,ave,d} &gt; 5 \right) \\ 0 &amp; \left( 5 \geq \theta_{ex,ave,d} \right) \end{matrix} \right.
+\tag{7}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{sol,avl,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムの日積算熱利用量, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(Q_{SH,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の日積算基準集熱量, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(Q_{W,i,d}'\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムの熱利用量を含まない日積算給湯負荷, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{ex,ave,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均外気温度, ℃</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の日積算基準集熱量<span class="math notranslate nohighlight">\(Q_{SH,i,d}\)</span>は、給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無（入力値） <span class="math notranslate nohighlight">\({\widehat{B}}_{sol,i}\)</span>が「有」の場合は、地域の区分、気象条件及び太陽熱温水器の仕様に応じて付録Aに定め、給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用の有無が「無」の場合は=<span class="math notranslate nohighlight">\(0\)</span>とする。</p>
+</section>
+<section id="id29">
+<h2>6 太陽熱利用システムを考慮しない日積算給湯負荷<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムを考慮しない日積算給湯負荷<span class="math notranslate nohighlight">\(Q_{W,i,d}'\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{W,i,d}' = c_{W} \cdot \rho_{W} \cdot \left( \theta_{W,tap} - \theta_{W,in,d} \right) \cdot V_{W,i,d}
+\tag{8}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,i,d}'\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱利用システムを考慮しない日積算給湯負荷, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(c_{W}\)</span></dt><dd><p>水の比熱, kJ/(kg・K)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\rho_{W}\)</span></dt><dd><p>水の密度, kg/L</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{W,tap}\)</span></dt><dd><p>給湯温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{W,in,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均給水温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{W,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算給湯湯量（43℃換算）, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>ここで、給湯温度<span class="math notranslate nohighlight">\(\theta_{W,tap}\)</span>は<span class="math notranslate nohighlight">\(43.0\)</span>℃、水の比熱<span class="math notranslate nohighlight">\(c_{W}\)</span>は<span class="math notranslate nohighlight">\(4.2\)</span> kJ/(kg・K)、 水の密度<span class="math notranslate nohighlight">\(\rho_{W}\)</span>は<span class="math notranslate nohighlight">\(1.0\)</span> kg/Lとする。日付<span class="math notranslate nohighlight">\(d\)</span>における日平均給水温度<span class="math notranslate nohighlight">\(\theta_{W,in,d}\)</span>は付録Bに定める。</p>
+</section>
+<section id="id30">
+<h2>7 配管熱損失量<a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算配管熱損失<span class="math notranslate nohighlight">\(Q_{W,p,i,d}\)</span>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{W,p,i,d} = \left\{ \begin{matrix} L_{W,i} \cdot k_{W,i} \cdot \left( \theta_{W,p} - \theta_{amb,d} \right) \cdot 3600 \cdot T_{W,i,d} \cdot 10^{- 3} &amp; \left( V_{W,i,d} &gt; 0 \right) \\ 0 &amp; \left( V_{W,i,d} = 0 \right) \end{matrix} \right.
+\tag{9}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,p,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算配管熱損失, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(L_{W,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管長さ, m</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(k_{W,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管の線熱損失係数, W/(m・K)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{W,p}\)</span></dt><dd><p>循環水温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{amb,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における配管周囲温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(T_{W,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算運転時間, h/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{W,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算給湯湯量（43℃換算）, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>循環水温度<span class="math notranslate nohighlight">\(\theta_{W,p}\)</span>は<span class="math notranslate nohighlight">\(60.0\)</span>℃、及び日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算運転時間<span class="math notranslate nohighlight">\(T_{W,i,d}\)</span>は<span class="math notranslate nohighlight">\(24.0\)</span>h/dとする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管の線熱損失係数<span class="math notranslate nohighlight">\(k_{W,i}\)</span>及び日付<span class="math notranslate nohighlight">\(d\)</span>における配管周囲温度<span class="math notranslate nohighlight">\(\theta_{amb,d}\)</span>は付録Cに定める。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管長さ<span class="math notranslate nohighlight">\(L_{W,i}\)</span><sup>注2</sup>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+L_{W,i} = V_{SW,i} \cdot I_{x,SW} \cdot 10^{- 3}
+\tag{10}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{SW,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算使用湯量の平均値, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(I_{x,SW}\)</span></dt><dd><p>基準設定<span class="math notranslate nohighlight">\(Ix\)</span>値<sup>注2</sup>, m/(m<sup>3</sup>/d)</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>基準設定<span class="math notranslate nohighlight">\(Ix\)</span>値<span class="math notranslate nohighlight">\(I_{x,SW}\)</span>は<span class="math notranslate nohighlight">\(7.0\)</span>とする。</p>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算使用湯量の平均値<span class="math notranslate nohighlight">\(V_{SW,i}\)</span>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{SW,i} = \max_{d}V_{WS,i,d}
+\tag{11}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算標準使用湯量, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算標準使用湯量<span class="math notranslate nohighlight">\(V_{WS,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS,i,d} = \sum_{b}^{}V_{WS,i,b,d}
+\tag{12}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算標準使用湯量, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS,i,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算標準使用湯量, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算標準使用湯量<span class="math notranslate nohighlight">\(V_{WS,i,b,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS,i,b,d} = \sum_{j}^{}\left. \ V_{WS,j,b,d} \right|_{j \in \mathbf{J}_{i}}
+\tag{13}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量, L/d</p>
+</dd>
+</dl>
+</div>
+<p>であり、<span class="math notranslate nohighlight">\(\mathbf{J}_{i}\)</span>とは、給湯機器<span class="math notranslate nohighlight">\(i\)</span>が接続される給湯箇所（複数可）の集合を表し、<span class="math notranslate nohighlight">\(j \in \mathbf{J}_{i}\)</span>は給湯機器<span class="math notranslate nohighlight">\(i\)</span>が接続される給湯箇所<span class="math notranslate nohighlight">\(j\)</span>（複数可）を表す。</p>
+</section>
+<section id="id31">
+<h2>8 供給湯量<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算供給湯量（43℃換算）<span class="math notranslate nohighlight">\(V_{W,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{W,i,d} = \sum_{b}^{}V_{W,i,b,d}
+\tag{14}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{W,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算供給湯量（43℃換算）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{W,i,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算供給湯量（43℃換算）, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯機器<span class="math notranslate nohighlight">\(i\)</span>の日積算供給湯量（43℃換算）<span class="math notranslate nohighlight">\(V_{W,i,b,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{W,i,b,d} = \sum_{j}^{}\left. \ V_{W,j,b,d} \right|_{j \in \mathbf{J}_{i}}
+\tag{15}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{W,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算供給湯量（43℃換算）, L/d</p>
+</dd>
+</dl>
+</div>
+<p>であり、<span class="math notranslate nohighlight">\(\mathbf{J}_{i}\)</span>とは、給湯機器<span class="math notranslate nohighlight">\(i\)</span>が接続される給湯箇所（複数可）の集合を表し、<span class="math notranslate nohighlight">\(j \in \mathbf{J}_{i}\)</span>は給湯機器<span class="math notranslate nohighlight">\(i\)</span>が接続される給湯箇所<span class="math notranslate nohighlight">\(j\)</span>（複数可）を表す。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算供給湯量（43℃換算）<span class="math notranslate nohighlight">\(V_{W,j,b,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{W,j,b,d} = V_{WS1,j,b,d} \cdot \varphi_{W,a,j} + V_{WS2,j,b,d} \cdot \varphi_{W,b,j} + V_{WS3,j,b,d} + V_{WS4,j,b,d}
+\tag{16}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS1,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（洗面）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS2,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（シャワー）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS3,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（厨房）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS4,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（その他）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\varphi_{W,a,j}\)</span></dt><dd><p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（自動給湯栓）による使用湯量削減率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\varphi_{W,b,j}\)</span></dt><dd><p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（節湯B1）による使用湯量削減率, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（自動給湯栓）による使用湯量削減率<span class="math notranslate nohighlight">\(\varphi_{W,a,j}\)</span>及び給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（節湯B1）による使用湯量削減率<span class="math notranslate nohighlight">\(\varphi_{W,b,j}\)</span>は付録Dに定める。</p>
+</section>
+<section id="id32">
+<h2>9 標準使用湯量<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量<span class="math notranslate nohighlight">\(V_{WS,j,b,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS,j,b,d} = V_{WS1,j,b,d} + V_{WS2,j,b,d} + V_{WS3,j,b,d} + V_{WS4,j,b,d}
+\tag{17}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS1,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（洗面）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS2,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（シャワー）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS3,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（厨房）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS4,j,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（その他）, L/d</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（洗面）<span class="math notranslate nohighlight">\(V_{WS1,j,b,d}\)</span>、日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（シャワー）<span class="math notranslate nohighlight">\(V_{WS2,j,b,d}\)</span>、日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（厨房）<span class="math notranslate nohighlight">\(V_{WS3,j,b,d}\)</span>、及び日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の日積算標準使用湯量（その他）<span class="math notranslate nohighlight">\(V_{WS4,j,b,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS1,j,b,d} = V_{WS1,r,b,d} \cdot r_{W,r,j}
+\tag{18a}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS2,j,b,d} = V_{WS2,r,b,d} \cdot r_{W,r,j}
+\tag{18b}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS3,j,b,d} = V_{WS3,r,b,d} \cdot r_{W,r,j}
+\tag{18c}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS4,j,b,d} = V_{WS4,r,b,d} \cdot r_{W,r,j}
+\tag{18d}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS1,r,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（洗面）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS2,r,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（シャワー）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS3,r,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（厨房）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS4,r,b,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の標日積算標準使用湯量（その他）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{W,r,j}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量のうち給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が分担する割合</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（洗面）<span class="math notranslate nohighlight">\(V_{WS1,r,b,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（シャワー）<span class="math notranslate nohighlight">\(V_{WS2,r,b,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（厨房）<span class="math notranslate nohighlight">\(V_{WS3,r,b,d}\)</span>、及び日付<span class="math notranslate nohighlight">\(d\)</span>における建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（その他）<span class="math notranslate nohighlight">\(V_{WS4,r,b,d}\)</span>は、給湯対象室<span class="math notranslate nohighlight">\(r\)</span>がどの建築物<span class="math notranslate nohighlight">\(b\)</span>に属しているかに応じて、日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（洗面）<span class="math notranslate nohighlight">\(V_{WS1,r,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（シャワー）<span class="math notranslate nohighlight">\(V_{WS2,r,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（厨房）<span class="math notranslate nohighlight">\(V_{WS3,r,d}\)</span>、及び日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（その他）<span class="math notranslate nohighlight">\(V_{WS4,r,d}\)</span>に等しいとし、その値は付録Eに定める。</p>
+<p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量のうち給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が分担する割合<span class="math notranslate nohighlight">\(r_{W,r,j}\)</span>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{W,r,j} = \frac{Q_{W,r,j}}{\sum_{j}^{}Q_{W,r,j}}
+\tag{19}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,r,j}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>に接続する給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器の定格加熱能力, kW</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>に接続する給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器の定格加熱能力<span class="math notranslate nohighlight">\(Q_{W,r,j}\)</span>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{W,r,j} = \left\{ \begin{matrix} Q_{W,j} &amp; \left( j = J_{r}：給湯箇所jが給湯対象室rに接続している場合 \right) \\ 0 &amp; \left( j \neq J_{r}：給湯箇所jが給湯対象室rに接続していない場合 \right) \end{matrix} \right.
+\tag{20}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,j}\)</span></dt><dd><p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器の定格加熱能力, kW</p>
+</dd>
+</dl>
+</div>
+<p>であり、<span class="math notranslate nohighlight">\(J_{r}\)</span>とは、給湯対象室<span class="math notranslate nohighlight">\(r\)</span>に接続する給湯箇所<span class="math notranslate nohighlight">\(j\)</span>を指す。</p>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>が接続する給湯機器の定格加熱能力<span class="math notranslate nohighlight">\(Q_{W,j}\)</span>は、次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{W,j} = \left. \ Q_{W,i} \right|_{i = I_{j}}
+\tag{21}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{W,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の定格加熱能力, kW</p>
+</dd>
+</dl>
+</div>
+<p>であり、<span class="math notranslate nohighlight">\(I_{j}\)</span>とは、給湯箇所<span class="math notranslate nohighlight">\(j\)</span>に接続する給湯機器<span class="math notranslate nohighlight">\(i\)</span>を表すものとする。</p>
+</section>
+<section id="a">
+<h2>付録A 太陽熱温水器<a class="headerlink" href="#a" title="Link to this heading">#</a></h2>
+<section id="a-1">
+<h3>A.1 日積算基準集熱量<a class="headerlink" href="#a-1" title="Link to this heading">#</a></h3>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の日積算基準集熱量<span class="math notranslate nohighlight">\(Q_{SH,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+Q_{SH,i,d} = {\widehat{A}}_{SH,i} \cdot I_{SH,i,d} \cdot c_{W,eff} \cdot c_{W,solar} \cdot 10^{3}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(Q_{SH,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の日積算基準集熱量, kJ/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{A}}_{SH,i}\)</span></dt><dd><p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の有効集熱面積（入力値）, m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(I_{SH,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面日積算日射量, MJ/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(c_{W,eff}\)</span></dt><dd><p>太陽熱温水器の集熱効率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(c_{W,solar}\)</span></dt><dd><p>太陽熱温水器を補助熱源に接続した場合の配管ロスを考慮した効率, -</p>
+</dd>
+</dl>
+</div>
+<p>であり、太陽熱温水器の集熱効率<span class="math notranslate nohighlight">\(c_{W,eff}\)</span>は<span class="math notranslate nohighlight">\(0.4\)</span>とする。太陽熱温水器を補助熱源に接続した場合の配管ロスを考慮した効率<span class="math notranslate nohighlight">\(c_{W,solar}\)</span>は<span class="math notranslate nohighlight">\(0.85\)</span>とする。</p>
+</section>
+<section id="a-2">
+<h3>A.2 太陽熱温水器の集熱面日積算日射量<a class="headerlink" href="#a-2" title="Link to this heading">#</a></h3>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面日積算日射量<span class="math notranslate nohighlight">\(I_{SH,i,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+I_{SH,i,d} = \sum_{t}^{}\left( I_{SH,dn,i,d,t} + \ I_{SH,dh,i,d,t} \right) \cdot 3600 \cdot 10^{- 6}
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(I_{SH,i,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面日積算日射量, MJ/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(I_{SH,dn,i,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面直達日射量, W/m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(I_{SH,dh,i,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面天空日射量, W/m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面直達日射量<span class="math notranslate nohighlight">\(I_{SH,dn,i,d,t}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+I_{SH,dn,i,d,t} = I_{dn,d,t} \cdot \cos\theta_{SH,i,d,t}
+\tag{3}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(I_{dn,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における法線面直達日射量, W/m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\cos\theta_{SH,i,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面に対する直達日射の入射角の余弦, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面天空日射量<span class="math notranslate nohighlight">\(I_{SH,dh,i,d,t}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+I_{SH,dh,i,d,t} = I_{dh,d,t} \cdot \frac{1 + \cos\left( \psi_{SH,slp,i} \right)}{2} + \rho_{g} \cdot \left( I_{dh,d,t} + I_{dn,d,t} \cdot \sin h_{sun,d,t} \right) \cdot \frac{1 - \cos\left( \psi_{SH,slp,i} \right)}{2}
+\tag{4}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(I_{dh,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における水平面天空日射量, W/m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\psi_{SH,slp,i}\)</span></dt><dd><p>給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の傾斜角, rad</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(h_{sun,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における太陽高度, rad</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\rho_{g}\)</span></dt><dd><p>地面の日射反射率, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>地面の日射反射率<span class="math notranslate nohighlight">\(\rho_{g}\)</span>は、<span class="math notranslate nohighlight">\(0.8\)</span>とする。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯機器<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面に対する直達日射の入射角の余弦<span class="math notranslate nohighlight">\(\cos\theta_{SH,i,d,t}\)</span>は、次式により表される。</p>
+<p><span class="math notranslate nohighlight">\(h_{s,d,t} \neq \frac{\pi}{2}\)</span>の場合</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\cos\theta_{SH,i,d,t} = \sin h_{s,d,t} \cdot \cos\psi_{SH,slp,i} + \cos h_{s,d,t} \cdot \sin\psi_{SH,slp,i} \cdot \left( \cos a_{sun,d,t} \cdot \cos\psi_{SH,drct,i} + \sin a_{sun,d,t} \cdot \sin\psi_{SH,drct,i} \right)
+\tag{5-1}
+\end{equation*}\]</div>
+<p><span class="math notranslate nohighlight">\(h_{s,d,t} = \frac{\pi}{2}\)</span>の場合</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\cos\theta_{SH,i,d,t} = \cos\psi_{SH,slp,i}
+\tag{5-2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\psi_{SH,drct,i}\)</span></dt><dd><p>給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角, rad</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(a_{sun,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における太陽方位角, rad</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の傾斜角<span class="math notranslate nohighlight">\(\psi_{SH,slp,i}\)</span>及び給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角<span class="math notranslate nohighlight">\(\psi_{SH,drct,i}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\psi_{SH,slp,i} = {\widehat{\psi}}_{SH,slp,i} \cdot \frac{2\pi}{360}
+\tag{6}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\psi_{SH,drct,i} = {\widehat{\psi}}_{SH,drct,i} \cdot \frac{2\pi}{360}
+\tag{7}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\({\widehat{\psi}}_{SH,drct,i}\)</span></dt><dd><p>給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の方位角（入力値）, °</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{\psi}}_{SH,slp,i}\)</span></dt><dd><p>給湯設備<span class="math notranslate nohighlight">\(i\)</span>の太陽熱温水器の集熱面の傾斜角（入力値）, °</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における水平面天空日射量<span class="math notranslate nohighlight">\(I_{dh,d,t}\)</span>、日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における太陽高度<span class="math notranslate nohighlight">\(h_{s,d,t}\)</span>は、日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における法線面直達日射量<span class="math notranslate nohighlight">\(I_{dn,d,t}\)</span>、及び日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における太陽方位角<span class="math notranslate nohighlight">\(a_{sun,d,t}\)</span>は、第10章「その他」第2節「標準入力法」付録D「気象条件」に定める。</p>
+</section>
+</section>
+<section id="b">
+<h2>付録B 日平均給水温度<a class="headerlink" href="#b" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均給水温度<span class="math notranslate nohighlight">\(\theta_{W,in,d}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\theta_{W,in,d} = a_{w} \cdot \theta_{oa,d} + b_{w}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\theta_{W,in,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均給水温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{oa,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均外気温度, ℃</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>係数<span class="math notranslate nohighlight">\(a_{w}\)</span>及び<span class="math notranslate nohighlight">\(b_{w}\)</span>は次の表から求まる。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id35">
+<caption><span class="caption-text">表1 日平均給水温度を求める際の回帰係数の値</span><a class="headerlink" href="#id35" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>地域の区分</p></th>
+<th class="head"><p>係数<span class="math notranslate nohighlight">\(a_{w}\)</span></p></th>
+<th class="head"><p>係数<span class="math notranslate nohighlight">\(b_{w}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6639\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.466\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6639\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.466\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6054\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4.515\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6054\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4.515\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.8660\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.665\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.8516\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2.473\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9223\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2.097\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6921\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(7.167\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="c">
+<h2>付録C 配管の線熱損失係数及び配管周囲温度<a class="headerlink" href="#c" title="Link to this heading">#</a></h2>
+<section id="c-1">
+<h3>C.1 配管の線熱損失係数<a class="headerlink" href="#c-1" title="Link to this heading">#</a></h3>
+<p>給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管の線熱損失係数<span class="math notranslate nohighlight">\(k_{W,i}\)</span>は給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管の保温仕様<span class="math notranslate nohighlight">\(T_{ins,i}\)</span>及び給湯機器<span class="math notranslate nohighlight">\(i\)</span>の配管接続口径<span class="math notranslate nohighlight">\(l_{d,i}\)</span>から配管の保温仕様に応じて表1又は表2により求まる。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id36">
+<caption><span class="caption-text">表1 配管の熱損失係数（保温仕様1・2・3の場合）</span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>配管接続口径[mm]</p></th>
+<th class="head"><p>保温仕様1</p></th>
+<th class="head"><p>保温仕様2</p></th>
+<th class="head"><p>保温仕様3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>13以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.159\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.191\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.191\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>13を超えて20以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.189\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.213\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.231\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>20を超えて25以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.218\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.270\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.270\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>25を超えて30以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.242\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.303\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.303\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>30を超えて40以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.237\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.354\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.354\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>40を超えて50以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.257\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.388\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.388\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>50を超えて60以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.296\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.457\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.457\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>60を超えて75以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.346\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.472\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.548\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>75を超えて80以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.387\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.532\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.621\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>80を超えて100以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.466\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.651\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.651\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>100を超えて125以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.464\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.770\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.770\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>125を超える</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.528\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.774\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.889\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id37">
+<caption><span class="caption-text">表2 配管の熱損失係数（保温仕様A・B・C・D又は裸管の場合）</span><a class="headerlink" href="#id37" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>配管接続口径[mm]</p></th>
+<th class="head"><p>保温仕様A</p></th>
+<th class="head"><p>保温仕様B</p></th>
+<th class="head"><p>保温仕様C</p></th>
+<th class="head"><p>保温仕様D</p></th>
+<th class="head"><p>裸管</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>5以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.102\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.118\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.118\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.136\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.302\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>5を超えて8以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.109\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.128\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.128\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.147\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.359\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>8を超えて10以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.124\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.147\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.147\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.170\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.479\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>10を超えて13以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.138\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.166\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.166\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.191\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.599\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>13を超えて15以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.162\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.198\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.198\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.228\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.818\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>15を超えて16以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.163\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.200\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.200\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.230\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.829\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>16を超えて20以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.164\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.201\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.201\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.231\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.838\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>20を超えて25以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.189\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.235\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.235\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.270\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.077\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>25を超えて30以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.209\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.263\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.263\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.303\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.282\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>30を超えて40以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.205\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.242\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.308\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.354\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.610\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>40を超えて50以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.222\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.263\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.338\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.388\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.832\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>50を超えて60以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.256\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.306\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.399\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.457\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2.281\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>60を超えて75以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.299\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.299\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.478\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.548\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2.876\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>75を超えて80以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.335\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.335\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.542\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.621\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.359\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>80を超えて90以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.369\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.369\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.604\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.692\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.830\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>90を超えて100以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.403\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.403\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.566\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.651\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4.309\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>100を超えて125以下</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.471\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.471\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.670\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.770\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(5.270\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>125を超える</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.539\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.539\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.774\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.889\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6.228\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="c-2">
+<h3>C.2 配管の周囲温度<a class="headerlink" href="#c-2" title="Link to this heading">#</a></h3>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における配管周囲温度<span class="math notranslate nohighlight">\(\theta_{amb,d}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\theta_{amb,d} = \frac{\theta_{oa,ave,d} + \theta_{room,d}}{2}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\theta_{amb,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における配管周囲温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{oa,ave,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均外気温度, ℃</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{room,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均室温度, ℃</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における日平均室温度<span class="math notranslate nohighlight">\(\theta_{room,d}\)</span>は空調機の運転モードの設定に依存し、空調機の運転モードの設定が暖房期の場合は<span class="math notranslate nohighlight">\(22\)</span>℃、中間期の場合は<span class="math notranslate nohighlight">\(24\)</span>℃、冷房期の場合は<span class="math notranslate nohighlight">\(26\)</span>℃とする。</p>
+</section>
+</section>
+<section id="d">
+<h2>付録D 節湯器具による使用湯量削減率<a class="headerlink" href="#d" title="Link to this heading">#</a></h2>
+<p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の節湯措置に応じて、節湯器具による使用湯量削減率を次のように定める。ここで取りうる節湯措置は以下の3種類である。これらの定義は第1節に記載する。</p>
+<div class="indented docutils container">
+<p>・「自動給湯栓」を設置する場合</p>
+<p>・「節湯B1（小流量吐水機構）」を設置する場合</p>
+<p>・いずれも設置しない場合</p>
+</div>
+<p>「自動給湯栓」を設置する場合</p>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,a,j} = 0.6\]</div>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,b,j} = 1.0\]</div>
+<p>「節湯B1（小流量吐水機構）」を設置する場合<sup>注4</sup></p>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,a,j} = 1.0\]</div>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,b,j} = 0.75\]</div>
+<p>いずれも設置しない場合</p>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,a,j} = 1.0\]</div>
+<div class="math notranslate nohighlight">
+\[\varphi_{W,b,j} = 1.0\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\varphi_{W,a,j}\)</span></dt><dd><p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（自動給湯栓）による使用湯量削減率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\varphi_{W,b,j}\)</span></dt><dd><p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>における節湯器具（節湯B1）による使用湯量削減率, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+<section id="e">
+<h2>付録E 日積算標準使用湯量<a class="headerlink" href="#e" title="Link to this heading">#</a></h2>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（洗面）<span class="math notranslate nohighlight">\(V_{WS1,r,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（シャワー）<span class="math notranslate nohighlight">\(V_{WS2,r,d}\)</span>、 日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（厨房）<span class="math notranslate nohighlight">\(V_{WS3,r,d}\)</span>、及び日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（その他）<span class="math notranslate nohighlight">\(V_{WS4,r,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS1,r,d} = V_{WS1,r} \cdot \varphi_{WS,r,d} \cdot A_{f,r}
+\tag{1}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS2,r,d} = V_{WS2,r} \cdot \varphi_{WS,r,d} \cdot A_{f,r}
+\tag{2}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS3,r,d} = V_{WS3,r} \cdot \varphi_{WS,r,d} \cdot A_{f,r}
+\tag{3}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{WS4,r,d} = V_{WS4,r} \cdot \varphi_{WS,r,d} \cdot A_{f,r}
+\tag{4}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{WS1,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（洗面）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS2,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（シャワー）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS3,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（厨房）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS4,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の日積算標準使用湯量（その他）, L/d</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS1,r}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（洗面）, L/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS2,r}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（シャワー）, L/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS3,r}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（厨房）, L/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{WS4,r}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（その他）, L/(m<sup>2</sup> d)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\varphi_{WS,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の給湯利用の有無</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,r}\)</span></dt><dd><p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（洗面）<span class="math notranslate nohighlight">\(V_{WS1,r}\)</span>、給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（シャワー）<span class="math notranslate nohighlight">\(V_{WS2,r}\)</span>、給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（厨房）<span class="math notranslate nohighlight">\(V_{WS3,r}\)</span>、及び給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の単位面積あたりの日積算標準使用湯量（その他）<span class="math notranslate nohighlight">\(V_{WS4,r}\)</span>は、 給湯対象室の室用途に応じて表1の値とする。その際、単位がL/(人 d)の場合は単位あたりの日積算標準使用湯量の値に人密度の値を乗じて算出し、単位がL/(床 d)の場合は単位あたりの日積算標準使用湯量の値に床密度の値を乗じて算出し、単位が L/(m<sup>2</sup> d)の場合は単位あたりの日積算標準使用湯量の値そのものを採用する（「人・床密度」を乗じない）。</p>
+<div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id38">
+<caption><span class="caption-text">表1 日積算標準使用湯量及び人・床密度<sup>注5</sup></span><a class="headerlink" href="#id38" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室用途
+キー</p></th>
+<th class="head"><p>室用途
+大分類（建物用途名称）</p></th>
+<th class="head"><p>室用途
+小分類（室用途名称）</p></th>
+<th class="head"><p>単位あたりの
+日積算標準使用湯量
+（洗面）</p></th>
+<th class="head"><p>単位あたりの
+日積算標準使用湯量
+（シャワー）</p></th>
+<th class="head"><p>単位あたりの
+日積算標準使用湯量
+（厨房）</p></th>
+<th class="head"><p>単位あたりの
+日積算標準使用湯量
+（その他）</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>人・床密度
+人/m<sup>2</sup>
+床/m<sup>2</sup></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>O-1</p></td>
+<td><p>事務所等</p></td>
+<td><p>事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-2</p></td>
+<td><p>事務所等</p></td>
+<td><p>電子計算機器事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>O-3</p></td>
+<td><p>事務所等</p></td>
+<td><p>会議室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.25</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-4</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫茶室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>32</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>O-5</p></td>
+<td><p>事務所等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-6</p></td>
+<td><p>事務所等</p></td>
+<td><p>中央監視室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.15</p></td>
+</tr>
+<tr class="row-even"><td><p>O-7</p></td>
+<td><p>事務所等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-9</p></td>
+<td><p>事務所等</p></td>
+<td><p>ロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>H-1</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室</p></td>
+<td><p>0</p></td>
+<td><p>79</p></td>
+<td><p>0</p></td>
+<td><p>86</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.07</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-2</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室内の浴室等</p></td>
+<td><p>0</p></td>
+<td><p>79</p></td>
+<td><p>0</p></td>
+<td><p>86</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.07</p></td>
+</tr>
+<tr class="row-even"><td><p>H-4</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-6</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>H-9</p></td>
+<td><p>ホテル等</p></td>
+<td><p>宴会場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-10</p></td>
+<td><p>ホテル等</p></td>
+<td><p>会議室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.7</p></td>
+</tr>
+<tr class="row-even"><td><p>H-11</p></td>
+<td><p>ホテル等</p></td>
+<td><p>結婚式場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-12</p></td>
+<td><p>ホテル等</p></td>
+<td><p>レストラン</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>H-13</p></td>
+<td><p>ホテル等</p></td>
+<td><p>ラウンジ</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-14</p></td>
+<td><p>ホテル等</p></td>
+<td><p>バー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>H-15</p></td>
+<td><p>ホテル等</p></td>
+<td><p>店舗</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-16</p></td>
+<td><p>ホテル等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>H-17</p></td>
+<td><p>ホテル等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-19</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>H-21</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-1</p></td>
+<td><p>病院等</p></td>
+<td><p>病室</p></td>
+<td><p>0</p></td>
+<td><p>21</p></td>
+<td><p>0</p></td>
+<td><p>263.2</p></td>
+<td><p>L/(床 d)</p></td>
+<td><p>0.08</p></td>
+</tr>
+<tr class="row-even"><td><p>D-2</p></td>
+<td><p>病院等</p></td>
+<td><p>浴室等</p></td>
+<td><p>0</p></td>
+<td><p>21</p></td>
+<td><p>0</p></td>
+<td><p>263.2</p></td>
+<td><p>L/(床 d)</p></td>
+<td><p>0.08</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-3</p></td>
+<td><p>病院等</p></td>
+<td><p>看護職員室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>3.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>D-5</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-8</p></td>
+<td><p>病院等</p></td>
+<td><p>診察室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>3.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>D-9</p></td>
+<td><p>病院等</p></td>
+<td><p>待合室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>3.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-10</p></td>
+<td><p>病院等</p></td>
+<td><p>手術室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>6.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>D-11</p></td>
+<td><p>病院等</p></td>
+<td><p>検査室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>6.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-12</p></td>
+<td><p>病院等</p></td>
+<td><p>集中治療室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>6.3</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>D-13</p></td>
+<td><p>病院等</p></td>
+<td><p>解剖室等</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-14</p></td>
+<td><p>病院等</p></td>
+<td><p>レストラン</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>D-15</p></td>
+<td><p>病院等</p></td>
+<td><p>事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-16</p></td>
+<td><p>病院等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>D-18</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-1</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>大型店の売場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>S-2</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>専門店の売場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-3</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>スーパーマーケットの売場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>S-4</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>荷さばき場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-5</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>S-6</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-7</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>ロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>E-1</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校の教室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>6.2</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-2</p></td>
+<td><p>学校等</p></td>
+<td><p>高等学校の教室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-3</p></td>
+<td><p>学校等</p></td>
+<td><p>職員室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-4</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校又は高等学校の食堂</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>32</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>E-5</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の教室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-6</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の食堂</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>E-7</p></td>
+<td><p>学校等</p></td>
+<td><p>事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-8</p></td>
+<td><p>学校等</p></td>
+<td><p>研究室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>E-9</p></td>
+<td><p>学校等</p></td>
+<td><p>電子計算機器演習室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-10</p></td>
+<td><p>学校等</p></td>
+<td><p>実験室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-11</p></td>
+<td><p>学校等</p></td>
+<td><p>実習室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-12</p></td>
+<td><p>学校等</p></td>
+<td><p>講堂又は体育館</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.7</p></td>
+</tr>
+<tr class="row-even"><td><p>E-13</p></td>
+<td><p>学校等</p></td>
+<td><p>宿直室</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>103</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.07</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-14</p></td>
+<td><p>学校等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>E-16</p></td>
+<td><p>学校等</p></td>
+<td><p>ロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-1</p></td>
+<td><p>飲食店等</p></td>
+<td><p>レストランの客室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>R-2</p></td>
+<td><p>飲食店等</p></td>
+<td><p>軽食店の客室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>16</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-3</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫茶店の客室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>32</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>R-4</p></td>
+<td><p>飲食店等</p></td>
+<td><p>バー</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>32</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-6</p></td>
+<td><p>飲食店等</p></td>
+<td><p>事務室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>R-7</p></td>
+<td><p>飲食店等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-9</p></td>
+<td><p>飲食店等</p></td>
+<td><p>ロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-1</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の運動室</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-2</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-5</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用スケート場</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-6</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用体育館</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-7</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用スケート場</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-8</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用体育館</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-9</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用スケート場</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-10</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用体育館</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-11</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の客席</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-12</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-15</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の浴室</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>238</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-16</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の脱衣所</p></td>
+<td><p>0</p></td>
+<td><p>62</p></td>
+<td><p>0</p></td>
+<td><p>238</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-17</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の休憩室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-18</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-21</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の客席</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-22</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-25</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の図書室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-26</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-29</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の展示室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-30</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-33</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の楽屋</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-34</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の舞台</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-35</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の客席</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-36</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-39</p></td>
+<td><p>集会所等</p></td>
+<td><p>カラオケボックス</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-41</p></td>
+<td><p>集会所等</p></td>
+<td><p>ボーリング場</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-42</p></td>
+<td><p>集会所等</p></td>
+<td><p>ぱちんこ屋</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-43</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の客席</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-even"><td><p>M-46</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-49</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の本殿</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-50</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺のロビー</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-3</p></td>
+<td><p>共同住宅</p></td>
+<td><p>管理人室</p></td>
+<td><p>3.8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>L/(人 d)</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>A-4</p></td>
+<td><p>共同住宅</p></td>
+<td><p>集会室</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>1.5</p></td>
+<td><p>0</p></td>
+<td><p>L/(m<sup>2</sup> d)</p></td>
+<td><p>－</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の給湯利用の有無<span class="math notranslate nohighlight">\(\varphi_{WS,r,d}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\varphi_{WS,r,d} = \left\{ \begin{matrix} 0 &amp; \left( \sum_{t = 0}^{23}r_{WS,r,d,t} = 0 \right) \\ 1 &amp; \left( \sum_{t = 0}^{23}r_{WS,r,d,t} &gt; 0 \right) \end{matrix} \right.
+\tag{5}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\varphi_{WS,r,d}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の給湯利用の有無, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{WS,r,d,t}\)</span></dt><dd><p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の室同時使用率, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の室同時使用率<span class="math notranslate nohighlight">\(r_{WS,r,d,t}\)</span>は、給湯対象室<span class="math notranslate nohighlight">\(r\)</span>の室用途に応じて第10章「その他」「室使用条件」により求めた日付<span class="math notranslate nohighlight">\(d\)</span>の時刻<span class="math notranslate nohighlight">\(t\)</span>における室同時使用率<span class="math notranslate nohighlight">\(r_{RSU,d,t}\)</span>とする。</p>
+</section>
+<section id="f">
+<h2>付録F 注釈<a class="headerlink" href="#f" title="Link to this heading">#</a></h2>
+<p>注1：補正係数<span class="math notranslate nohighlight">\(C_{W}\)</span>の中にポンプの消費電力の影響は含まれている。</p>
+<p>注2：本評価では、評価・審査の簡略化の観点から、実際の配管長さを入力するのではなく、日積算使用湯量から推定することとしている。</p>
+<p>注3：<span class="math notranslate nohighlight">\(Ix\)</span>値は、総配管長を日積算使用湯量で除した値として定義されており、 旧基準においては、この値によってCEC/HWの基準値が定められていた。平成25年基準においては、申請及び審査の簡略化の観点から配管長を図面から読み取る作業を省略したが、 この基準設定<span class="math notranslate nohighlight">\(Ix\)</span>値<span class="math notranslate nohighlight">\(I_{x,SW}\)</span>を<span class="math notranslate nohighlight">\(7.0\)</span>と定め、給湯負荷によって仮想的な配管長が定まり、 この配管長下における熱損失量を算出することにした。 なお、基準一次エネルギー消費量を求める際の基準設定機器効率は、<span class="math notranslate nohighlight">\(Ix\)</span>値が<span class="math notranslate nohighlight">\(7.0\)</span>の場合の旧基準の基準値CEC/HW <span class="math notranslate nohighlight">\(= 1.5\)</span>から定めているため、旧基準とほぼ同レベルの基準となっている。</p>
+<p>注4：節水型シャワーノズル15%、サーモスタット10%で合わせて25%削減とする。</p>
+<p>注5：「ホテル等・客室」の「シャワー」用途の日積算使用湯量については、「<span class="math notranslate nohighlight">\(10.5\)</span>(分/人)<span class="math notranslate nohighlight">\(\times 10\)</span>L/分<span class="math notranslate nohighlight">\(\times 0.75\)</span>（同時使用率）<span class="math notranslate nohighlight">\(= 79\)</span>L/人」の想定で算出されている。「病院等・病室」の「シャワー」用途については、「<span class="math notranslate nohighlight">\(2.1\)</span>分/人<span class="math notranslate nohighlight">\(\times 10\)</span>L/分<span class="math notranslate nohighlight">\(\times 0.90\)</span>（同時使用率）<span class="math notranslate nohighlight">\(= 21\)</span>L/人」の想定で算出されている。ここででてきた値、1人あたりの使用時間<span class="math notranslate nohighlight">\(10.5\)</span>分/人・<span class="math notranslate nohighlight">\(2.1\)</span>分/人は、 巧水スタイル推進チームによる「日本国内のパブリック施設における節水効果について」による。</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="前のページ">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">前へ</p>
+        <p class="prev-next-title">第5章 給湯設備</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../changes.html"
+       title="次ページ">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">次へ</p>
+        <p class="prev-next-title">この版での変更点（Ver.3.8）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> このページでは
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2 計算に必要な項目</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2.1 入力項目の構造</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2.2 室</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1) 階</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">3) 基準設定仕様の設定</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2.3 給湯箇所</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2) 室の階</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">3) 室の名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">4) 節湯器具</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">5) 給湯機器の名称</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2.3 給湯機器</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">2) 燃料種類</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">3) 定格加熱能力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">4) 熱源効率</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">5) 配管保温仕様</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">6) 接続口径</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">7) 太陽熱利用の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">8) 太陽熱温水器の有効集熱面積</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">9) 太陽熱温水器の集熱面の方位角</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">10) 太陽熱温水器の集熱面の傾斜角</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">3 基準設定仕様の適用</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">4 設計一次エネルギー消費量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">5 太陽熱利用システムの日積算熱利用量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">6 太陽熱利用システムを考慮しない日積算給湯負荷</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">7 配管熱損失量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">8 供給湯量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">9 標準使用湯量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a">付録A 太陽熱温水器</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1">A.1 日積算基準集熱量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2">A.2 太陽熱温水器の集熱面日積算日射量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b">付録B 日平均給水温度</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c">付録C 配管の線熱損失係数及び配管周囲温度</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1">C.1 配管の線熱損失係数</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2">C.2 配管の周囲温度</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d">付録D 節湯器具による使用湯量削減率</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#e">付録E 日積算標準使用湯量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#f">付録F 注釈</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0 を使用して作成されました。
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0 で構築されています。
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

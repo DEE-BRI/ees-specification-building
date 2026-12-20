@@ -1,0 +1,3133 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="robots" content="noindex, nofollow">
+    <title>第2節 標準入力法 &#8212; 非住宅建築物の計算仕様書</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f9980d43" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=ac658e11"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch04/sec02';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/ees-specification-building/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/chapters/ch04/sec02.html" />
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="第5章 給湯設備" href="../ch05/index.html" />
+    <link rel="prev" title="第4章 照明設備" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ja"/>
+  <meta name="docsearch:version" content="3.8" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">本文へスキップ</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>トップに戻る</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="バージョン警告"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">これはベータ版です。正式な計算仕様書は、<a href="https://www.kenken.go.jp/becc/building.html#1">建築研究所のサイト（BECC）</a>で公開している PDF です。</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="サイトナビゲーション">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">非住宅建築物の計算仕様書</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="このページでは">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">サイドバーを閉じる</span>
+  <span class="pst-expand-sidebar-label">サイドバーを開く</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="セクションナビゲーション">
+  <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">第2節 標準入力法</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="パンくずリスト" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="ホーム">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">第4章 照明設備</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">第2節 標準入力法</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第2節 標準入力法<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<section id="id2">
+<h2>1 概要<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本節では、標準入力法（複数建築物の連携を含む）における照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L,b}\)</span>の計算方法を規定する。</p>
+</section>
+<section id="id3">
+<h2>2 計算に必要な項目<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>2.1 入力項目の構造<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>入力項目の構造を次図に示す。</p>
+<figure class="align-center" id="id29">
+<div class="graphviz"><object data="../../_images/graphviz-da4a189d28018ab69022dcc73351d491a2bffbae.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図1 入力項目の構造（第4章 第2節 2.1）。Word の図をテキストで描き直したもの。
+// 円柱は入力項目のまとまり、線の (A) は本文の説明に対応する。
+// 「一対多」は Word のまま（図2 では「1対多」）。
+graph inputs {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room  [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  light [label=&quot;照明器具\n名称（PK）\n室の階（FK）\n室の名称（FK）&quot;];
+
+  room -- light [label=&quot;(A)\n一対多&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図1 入力項目の構造</span><a class="headerlink" href="#id29" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="indented docutils container">
+<p>(A) 室と照明器具は1対多の関係である。１つの室に0以上の照明器具を指定する。1つの照明器具が複数の室を対象とすることはない。基準設定仕様を設定する室に対しては照明器具を指定することができない。</p>
+</div>
+</section>
+<section id="id5">
+<h3>2.2 室<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>室は「階」「名称」で指定する。</p>
+<section id="id6">
+<h4>1) 階<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の階である。</p>
+</section>
+<section id="id7">
+<h4>2) 名称<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の名称である。</p>
+</section>
+<section id="id8">
+<h4>3) 基準設定仕様の設定<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定の有無を表す。「設定する」又は「設定しない」のいずれかの値とする。基準設定仕様を設定する場合は、「3. 基準設定仕様の適用」節で示す方法により仮想的に照明器具がその室に設置されたものとして計算を行う。</p>
+</section>
+<section id="id9">
+<h4>4) 室指数の指定の有無と入力方法<a class="headerlink" href="#id9" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>である。「指定しない」、「直接指定する」又は「間口寸法・奥行寸法・天井高から推定する」のいずれかの値とする。</p>
+</section>
+<section id="id10">
+<h4>5) 室指数（直接指定）<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数（直接指定）（入力値）<span class="math notranslate nohighlight">\({\widehat{K}}_{L,specify,r}\)</span>（単位：無次元）である。室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「直接指定する」の場合のみ定義される。0より大の小数点以下3桁の数値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id11">
+<h4>6) 室の間口寸法<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の間口寸法（入力値）<span class="math notranslate nohighlight">\({\widehat{L}}_{r}\)</span>（単位：m）である。室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「間口寸法・奥行寸法・天井高から推定する」の場合のみ定義される。0より大の小数点以下1桁の数値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id12">
+<h4>7) 室の奥行寸法<a class="headerlink" href="#id12" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の奥行寸法（入力値） <span class="math notranslate nohighlight">\({\widehat{D}}_{r}\)</span>（単位：m）である。室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「間口寸法・奥行寸法・天井高から推定する」の場合のみ定義される。0より大の小数点以下1桁の数値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id13">
+<h4>8) 室の天井高<a class="headerlink" href="#id13" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の天井高（入力値）<span class="math notranslate nohighlight">\({\widehat{H}}_{r}\)</span>（単位：m）である。室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「間口寸法・奥行寸法・天井高から推定する」の場合のみ定義される。0より大の小数点以下1桁の数値とする。定義を第1節に記載する。</p>
+</section>
+</section>
+<section id="id14">
+<h3>2.3 照明器具<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<section id="id15">
+<h4>1) 名称<a class="headerlink" href="#id15" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の名称である。</p>
+</section>
+<section id="id16">
+<h4>2) 1台あたりの消費電力<a class="headerlink" href="#id16" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の1台あたりの消費電力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{L,i}\)</span>（単位：W/台）である。0以上の小数点以下2桁の数値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id17">
+<h4>3) 台数<a class="headerlink" href="#id17" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の台数（入力値）<span class="math notranslate nohighlight">\({\widehat{n}}_{L,i}\)</span>（単位：台）であり、0より大の整数とする。</p>
+</section>
+<section id="id18">
+<h4>4) 在室検知制御の方式<a class="headerlink" href="#id18" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span>であり、「下限調光方式」、「点滅方式」「減光方式」「無」「係数を直接入力する」から選択される。定義を第1節に記載する。</p>
+</section>
+<section id="id19">
+<h4>5) 在室検知制御の方式によって定められる係数<a class="headerlink" href="#id19" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数（入力値）<span class="math notranslate nohighlight">\({\widehat{F}}_{LC1,i}\)</span>（単位：無次元）である照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span>に「係数を直接入力する」が指定された場合のみ入力され、0以上の小数点以下2桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id20">
+<h4>6) 明るさ検知制御の方式<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC2,i}\)</span>である。「調光方式」、「調光方式BL」、「調光方式W15」、「調光方式W20」、「調光方式W20BL」、「調光方式W25」、「調光方式W25BL」、「点滅方式」、「無」から選択される。定義を第1節に記載する。</p>
+</section>
+<section id="id21">
+<h4>7) タイムスケジュール制御の方式<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC3,i}\)</span>であり、「減光方式」、「点滅方式」、「無」から選択される。定義を第1節に記載する。</p>
+</section>
+<section id="id22">
+<h4>8) 初期照度補正機能の方式<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC4,i}\)</span>であり、「タイマ方式（LED）」、「タイマ方式（蛍光灯）」、「センサ方式（LED）」、「センサ方式（蛍光灯）」、「無」から選択される。定義を第1節に記載する。</p>
+</section>
+</section>
+</section>
+<section id="id23">
+<h2>3 基準設定仕様の適用<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定が「設定する」の場合、本節で示す基準設定仕様で構成される照明器具を（入力された）照明器具に追加して評価する。</p>
+<figure class="align-center" id="id30">
+<div class="graphviz"><object data="../../_images/graphviz-d11f76af017f07499c5cffaf5af1a89ce716de19.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図2 基準設定仕様の適用（第4章 第2節 3）。Word の図をテキストで描き直したもの。
+// 室に基準設定仕様を設定する場合、入力された照明器具に、基準設定仕様で構成される照明器具を追加する。
+graph standard_light {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room     [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  light    [label=&quot;照明器具\n名称（PK）\n室の階（FK）\n室の名称（FK）&quot;];
+  stdlight [label=&quot;基準設定仕様で構成される照明器具\n名称（PK）&quot;];
+
+  room -- light [label=&quot;(A)\n1対多&quot;];
+  { rank=same; light; stdlight; }
+  light -- stdlight [label=&quot;＋ 追加&quot;, style=dashed];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図2 基準設定仕様の適用</span><a class="headerlink" href="#id30" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の名称は、基準設定仕様でない場合は入力された名称とし、基準設定仕様の場合は「基準設定仕様1」、「基準設定仕様2」・・・とする。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の1台あたりの消費電力<span class="math notranslate nohighlight">\(P_{L,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>の1台あたりの消費電力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{L,i}\)</span>とし、基準設定仕様の場合は次式により表される値とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+P_{L,i} = P_{L,std,r}' \cdot A_{r}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(P_{L,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の1台あたりの消費電力, W/台</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{L,std,r}'\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>に設置される照明器具の基準設定消費電力, W/(台 m<sup>2</sup>)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の床面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>であり、照明器具<span class="math notranslate nohighlight">\(i\)</span>は（基準設定仕様の場合の）室<span class="math notranslate nohighlight">\(r\)</span>に対応している。室<span class="math notranslate nohighlight">\(r\)</span>に設置される照明器具の基準設定消費電力<span class="math notranslate nohighlight">\(P_{L,std,r}'\)</span>は室<span class="math notranslate nohighlight">\(r\)</span>の室用途に応じて次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id31">
+<caption><span class="caption-text">表1 基準設定消費電力</span><a class="headerlink" href="#id31" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室用途
+キー</p></th>
+<th class="head"><p>室用途
+大分類（建物用途名称）</p></th>
+<th class="head"><p>室用途
+小分類（室用途名称）</p></th>
+<th class="head"><p>基準設定消費電力
+W/(m<sup>2</sup> 台)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>O-1</p></td>
+<td><p>事務所等</p></td>
+<td><p>事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-2</p></td>
+<td><p>事務所等</p></td>
+<td><p>電子計算機器事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>O-3</p></td>
+<td><p>事務所等</p></td>
+<td><p>会議室</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-4</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫茶室</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>O-5</p></td>
+<td><p>事務所等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-6</p></td>
+<td><p>事務所等</p></td>
+<td><p>中央監視室</p></td>
+<td><p>13.7</p></td>
+</tr>
+<tr class="row-even"><td><p>O-7</p></td>
+<td><p>事務所等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-8</p></td>
+<td><p>事務所等</p></td>
+<td><p>廊下</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>O-9</p></td>
+<td><p>事務所等</p></td>
+<td><p>ロビー</p></td>
+<td><p>17.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-10</p></td>
+<td><p>事務所等</p></td>
+<td><p>便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>O-11</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-12</p></td>
+<td><p>事務所等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-even"><td><p>O-13</p></td>
+<td><p>事務所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-14</p></td>
+<td><p>事務所等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>O-15</p></td>
+<td><p>事務所等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-16</p></td>
+<td><p>事務所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>O-17</p></td>
+<td><p>事務所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-18</p></td>
+<td><p>事務所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>O-19</p></td>
+<td><p>事務所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-1</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室</p></td>
+<td><p>10.8</p></td>
+</tr>
+<tr class="row-even"><td><p>H-2</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室内の浴室等</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-3</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるフロント</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>H-4</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-5</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>H-6</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-7</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>H-8</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-9</p></td>
+<td><p>ホテル等</p></td>
+<td><p>宴会場</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>H-10</p></td>
+<td><p>ホテル等</p></td>
+<td><p>会議室</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-11</p></td>
+<td><p>ホテル等</p></td>
+<td><p>結婚式場</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>H-12</p></td>
+<td><p>ホテル等</p></td>
+<td><p>レストラン</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-13</p></td>
+<td><p>ホテル等</p></td>
+<td><p>ラウンジ</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>H-14</p></td>
+<td><p>ホテル等</p></td>
+<td><p>バー</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-15</p></td>
+<td><p>ホテル等</p></td>
+<td><p>店舗</p></td>
+<td><p>17.9</p></td>
+</tr>
+<tr class="row-even"><td><p>H-16</p></td>
+<td><p>ホテル等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-17</p></td>
+<td><p>ホテル等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>H-18</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるフロント</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-19</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>H-20</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-21</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>H-22</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-23</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>H-24</p></td>
+<td><p>ホテル等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-25</p></td>
+<td><p>ホテル等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>H-26</p></td>
+<td><p>ホテル等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-27</p></td>
+<td><p>ホテル等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>H-28</p></td>
+<td><p>ホテル等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-29</p></td>
+<td><p>ホテル等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>H-30</p></td>
+<td><p>ホテル等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-31</p></td>
+<td><p>ホテル等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-1</p></td>
+<td><p>病院等</p></td>
+<td><p>病室</p></td>
+<td><p>10.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-2</p></td>
+<td><p>病院等</p></td>
+<td><p>浴室等</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>D-3</p></td>
+<td><p>病院等</p></td>
+<td><p>看護職員室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-4</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-5</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-6</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>D-7</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-8</p></td>
+<td><p>病院等</p></td>
+<td><p>診察室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>D-9</p></td>
+<td><p>病院等</p></td>
+<td><p>待合室</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-10</p></td>
+<td><p>病院等</p></td>
+<td><p>手術室</p></td>
+<td><p>32.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-11</p></td>
+<td><p>病院等</p></td>
+<td><p>検査室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-12</p></td>
+<td><p>病院等</p></td>
+<td><p>集中治療室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>D-13</p></td>
+<td><p>病院等</p></td>
+<td><p>解剖室等</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-14</p></td>
+<td><p>病院等</p></td>
+<td><p>レストラン</p></td>
+<td><p>12.2</p></td>
+</tr>
+<tr class="row-even"><td><p>D-15</p></td>
+<td><p>病院等</p></td>
+<td><p>事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-16</p></td>
+<td><p>病院等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-17</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-18</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>D-19</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-20</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-21</p></td>
+<td><p>病院等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-22</p></td>
+<td><p>病院等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>D-23</p></td>
+<td><p>病院等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-24</p></td>
+<td><p>病院等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>D-25</p></td>
+<td><p>病院等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-26</p></td>
+<td><p>病院等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>D-27</p></td>
+<td><p>病院等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-28</p></td>
+<td><p>病院等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>S-1</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>大型店の売場</p></td>
+<td><p>20.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-2</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>専門店の売場</p></td>
+<td><p>17.9</p></td>
+</tr>
+<tr class="row-even"><td><p>S-3</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>スーパーマーケットの売場</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-4</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>荷さばき場</p></td>
+<td><p>4.4</p></td>
+</tr>
+<tr class="row-even"><td><p>S-5</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-6</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>S-7</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>ロビー</p></td>
+<td><p>26.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-8</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>S-9</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-10</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-even"><td><p>S-11</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-12</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>S-13</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-14</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>S-15</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-16</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>S-17</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-1</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校の教室</p></td>
+<td><p>11.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-2</p></td>
+<td><p>学校等</p></td>
+<td><p>高等学校の教室</p></td>
+<td><p>11.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-3</p></td>
+<td><p>学校等</p></td>
+<td><p>職員室</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>E-4</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校又は高等学校の食堂</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-5</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の教室</p></td>
+<td><p>11.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-6</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の食堂</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-7</p></td>
+<td><p>学校等</p></td>
+<td><p>事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>E-8</p></td>
+<td><p>学校等</p></td>
+<td><p>研究室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-9</p></td>
+<td><p>学校等</p></td>
+<td><p>電子計算機器演習室</p></td>
+<td><p>16.6</p></td>
+</tr>
+<tr class="row-even"><td><p>E-10</p></td>
+<td><p>学校等</p></td>
+<td><p>実験室</p></td>
+<td><p>27.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-11</p></td>
+<td><p>学校等</p></td>
+<td><p>実習室</p></td>
+<td><p>20.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-12</p></td>
+<td><p>学校等</p></td>
+<td><p>講堂又は体育館</p></td>
+<td><p>14.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-13</p></td>
+<td><p>学校等</p></td>
+<td><p>宿直室</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>E-14</p></td>
+<td><p>学校等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-15</p></td>
+<td><p>学校等</p></td>
+<td><p>廊下</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>E-16</p></td>
+<td><p>学校等</p></td>
+<td><p>ロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-17</p></td>
+<td><p>学校等</p></td>
+<td><p>便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>E-18</p></td>
+<td><p>学校等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-19</p></td>
+<td><p>学校等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-even"><td><p>E-20</p></td>
+<td><p>学校等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-21</p></td>
+<td><p>学校等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>E-22</p></td>
+<td><p>学校等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-23</p></td>
+<td><p>学校等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>E-24</p></td>
+<td><p>学校等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-25</p></td>
+<td><p>学校等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>E-26</p></td>
+<td><p>学校等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-1</p></td>
+<td><p>飲食店等</p></td>
+<td><p>レストランの客室</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>R-2</p></td>
+<td><p>飲食店等</p></td>
+<td><p>軽食店の客室</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-3</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫茶店の客室</p></td>
+<td><p>17.6</p></td>
+</tr>
+<tr class="row-even"><td><p>R-4</p></td>
+<td><p>飲食店等</p></td>
+<td><p>バー</p></td>
+<td><p>6.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-5</p></td>
+<td><p>飲食店等</p></td>
+<td><p>フロント</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>R-6</p></td>
+<td><p>飲食店等</p></td>
+<td><p>事務室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-7</p></td>
+<td><p>飲食店等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>R-8</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廊下</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-9</p></td>
+<td><p>飲食店等</p></td>
+<td><p>ロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>R-10</p></td>
+<td><p>飲食店等</p></td>
+<td><p>便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-11</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>R-12</p></td>
+<td><p>飲食店等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-13</p></td>
+<td><p>飲食店等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>R-14</p></td>
+<td><p>飲食店等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-15</p></td>
+<td><p>飲食店等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>R-16</p></td>
+<td><p>飲食店等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-17</p></td>
+<td><p>飲食店等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>R-18</p></td>
+<td><p>飲食店等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-19</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-1</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の運動室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-2</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場のロビー</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>M-3</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-4</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-5</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用スケート場</p></td>
+<td><p>43.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-6</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用体育館</p></td>
+<td><p>29.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-7</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用スケート場</p></td>
+<td><p>21.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-8</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用体育館</p></td>
+<td><p>14.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-9</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用スケート場</p></td>
+<td><p>8.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-10</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用体育館</p></td>
+<td><p>5.8</p></td>
+</tr>
+<tr class="row-even"><td><p>M-11</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の客席</p></td>
+<td><p>2.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-12</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場のロビー</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>M-13</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-14</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-15</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の浴室</p></td>
+<td><p>13.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-16</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の脱衣所</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>M-17</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の休憩室</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-18</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場のロビー</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>M-19</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-20</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-21</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の客席</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-22</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-23</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-24</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-25</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の図書室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-26</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-27</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-28</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-29</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の展示室</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-30</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-31</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-32</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-33</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の楽屋</p></td>
+<td><p>12.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-34</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の舞台</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>M-35</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の客席</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-36</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-37</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-38</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-39</p></td>
+<td><p>集会所等</p></td>
+<td><p>カラオケボックス</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-41</p></td>
+<td><p>集会所等</p></td>
+<td><p>ボーリング場</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-even"><td><p>M-42</p></td>
+<td><p>集会所等</p></td>
+<td><p>ぱちんこ屋</p></td>
+<td><p>22</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-43</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の客席</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>M-44</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の券売場</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-45</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の店舗</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>M-46</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-47</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-48</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-49</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の本殿</p></td>
+<td><p>8.1</p></td>
+</tr>
+<tr class="row-even"><td><p>M-50</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺のロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-51</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の便所</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>M-52</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の喫煙室</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-53</p></td>
+<td><p>集会所等</p></td>
+<td><p>厨房</p></td>
+<td><p>16.5</p></td>
+</tr>
+<tr class="row-even"><td><p>M-54</p></td>
+<td><p>集会所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-55</p></td>
+<td><p>集会所等</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>M-56</p></td>
+<td><p>集会所等</p></td>
+<td><p>電気室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-57</p></td>
+<td><p>集会所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-even"><td><p>M-58</p></td>
+<td><p>集会所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-59</p></td>
+<td><p>集会所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-even"><td><p>M-60</p></td>
+<td><p>集会所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>F-1</p></td>
+<td><p>工場等</p></td>
+<td><p>倉庫</p></td>
+<td><p>7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>F-2</p></td>
+<td><p>工場等</p></td>
+<td><p>屋外駐車場又は駐輪場</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-1</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内廊下</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>A-2</p></td>
+<td><p>共同住宅</p></td>
+<td><p>ロビー</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-3</p></td>
+<td><p>共同住宅</p></td>
+<td><p>管理人室</p></td>
+<td><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td><p>A-4</p></td>
+<td><p>共同住宅</p></td>
+<td><p>集会室</p></td>
+<td><p>10.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-5</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋外廊下</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>A-6</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-7</p></td>
+<td><p>共同住宅</p></td>
+<td><p>機械室</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-even"><td><p>A-8</p></td>
+<td><p>共同住宅</p></td>
+<td><p>電気室</p></td>
+<td><p>3.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-9</p></td>
+<td><p>共同住宅</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3.6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の台数<span class="math notranslate nohighlight">\(n_{L,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>の台数（入力値）<span class="math notranslate nohighlight">\({\widehat{n}}_{L,i}\)</span>とし、基準設定仕様の場合は<span class="math notranslate nohighlight">\(1\)</span>とする。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式<span class="math notranslate nohighlight">\(T_{LC1,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式<span class="math notranslate nohighlight">\(T_{LC2,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC2,i}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式<span class="math notranslate nohighlight">\(T_{LC3,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC3,i}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式<span class="math notranslate nohighlight">\(T_{LC4,i}\)</span>は、基準設定仕様でない場合は照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC4,i}\)</span>とし、基準設定仕様の場合は「無」とする。</p>
+</section>
+<section id="id24">
+<h2>4 設計一次エネルギー消費量<a class="headerlink" href="#id24" title="Link to this heading">#</a></h2>
+<section id="id25">
+<h3>4.1 照明設備の設計一次エネルギー消費量<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p>照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{L} = \sum_{b}^{}E_{L,b}
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{L}\)</span></dt><dd><p>照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L,b}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{L,b} = \sum_{r}^{}\left. \ E_{L,r} \right|_{r \in \mathbf{r}_{b}} \cdot f_{prim,e} \cdot 10^{- 6}
+\tag{3}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{L,r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の照明設備の年間消費電力量, Wh/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>電気の量1キロワット時を熱量に換算する係数<span class="math notranslate nohighlight">\(f_{prim,e}\)</span>は第10章に定める。</p>
+<p>ここで、<span class="math notranslate nohighlight">\(\mathbf{r}_{b}\)</span>は建築物<span class="math notranslate nohighlight">\(b\)</span>に属する室<span class="math notranslate nohighlight">\(r\)</span>の集合であり、<span class="math notranslate nohighlight">\(r \in \mathbf{r}_{b}\)</span>は、当該室<span class="math notranslate nohighlight">\(r\)</span>が建築物<span class="math notranslate nohighlight">\(b\)</span>に属していることを表す。</p>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の照明設備の年間消費電力量<span class="math notranslate nohighlight">\(E_{L,r}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{L,r} = \sum_{i}^{}\left. \ \left( P_{L,i} \cdot n_{L,i} \cdot F_{L,i} \right) \right|_{i \in \mathbf{i}_{r}} \cdot C_{L,r} \cdot T_{L,r}
+\tag{4}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(P_{L,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の1台あたりの消費電力, W/台</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(n_{L,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の台数, 台</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(F_{L,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の制御等の方式に応じて定められる係数, －</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(C_{L,r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の形状によって定められる係数, －</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(T_{L,r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の照明設備の年間点灯時間, h/年</p>
+</dd>
+</dl>
+</div>
+<p>であり、<span class="math notranslate nohighlight">\(\mathbf{i}_{r}\)</span>は室<span class="math notranslate nohighlight">\(r\)</span>に属する照明器具を表す。</p>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の照明設備の年間点灯時間<span class="math notranslate nohighlight">\(T_{L,r}\)</span>は付録Aにより表される。</p>
+</section>
+<section id="id26">
+<h3>4.2 室の形状によって定められる係数<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「指定しない」の場合、室<span class="math notranslate nohighlight">\(r\)</span>の形状によって定められる係数<span class="math notranslate nohighlight">\(C_{L,r}\)</span>は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が、「直接指定する」又は「間口寸法・奥行寸法・天井高から推定する」の場合、室<span class="math notranslate nohighlight">\(r\)</span>の形状によって定められる係数<span class="math notranslate nohighlight">\(C_{L,r}\)</span>は、次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id32">
+<caption><span class="caption-text">表2 室の形状によって定められる係数</span><a class="headerlink" href="#id32" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数<span class="math notranslate nohighlight">\(K_{L,r}\)</span></p></th>
+<th class="head"><p>室<span class="math notranslate nohighlight">\(r\)</span>の形状によって定められる係数<span class="math notranslate nohighlight">\(C_{L,r}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(0.75\)</span>未満</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(0.75\)</span>以上<span class="math notranslate nohighlight">\(0.95\)</span>未満</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(0.95\)</span>以上<span class="math notranslate nohighlight">\(1.25\)</span>未満</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(1.25\)</span>以上<span class="math notranslate nohighlight">\(1.75\)</span>未満</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.8\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(1.75\)</span>以上<span class="math notranslate nohighlight">\(2.5\)</span>未満</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(2.5\)</span>以上</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数<span class="math notranslate nohighlight">\(K_{L,r}\)</span>は、次の2つの方法のいずれかにより設定する。</p>
+<section id="r-widehat-t-kl-r">
+<h4>室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「直接指定する」の場合<a class="headerlink" href="#r-widehat-t-kl-r" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数<span class="math notranslate nohighlight">\(K_{L,r}\)</span>を直接指定することができ、室<span class="math notranslate nohighlight">\(r\)</span>の室指数（直接指定）（入力値）とする。</p>
+</section>
+<section id="id27">
+<h4>室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「開口寸法・奥行き寸法・天井高から推定する」の場合<a class="headerlink" href="#id27" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の室指数<span class="math notranslate nohighlight">\(K_{L,r}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+K_{L,r} = \frac{{\widehat{L}}_{r} \cdot {\widehat{D}}_{r}}{{\widehat{H}}_{r} \cdot \left( {\widehat{L}}_{r} + {\widehat{D}}_{r} \right)}
+\tag{5}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\({\widehat{L}}_{r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の間口寸法（入力値）, m</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{D}}_{r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の奥行寸法（入力値）, m</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{H}}_{r}\)</span></dt><dd><p>室<span class="math notranslate nohighlight">\(r\)</span>の天井高（入力値）, m</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+</section>
+<section id="id28">
+<h3>4.3 制御等の方式に応じて定められる係数<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の制御等の方式に応じて定められる係数<span class="math notranslate nohighlight">\(F_{L,i}\)</span>は、次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+F_{L,i} = F_{LC1,i} \cdot F_{LC2,i} \cdot F_{LC3,i} \cdot F_{LC4,i}
+\tag{6}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(F_{LC1,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数, －</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(F_{LC2,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式によって定められる係数, －</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(F_{LC3,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式によって定められる係数, －</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(F_{LC4,i}\)</span></dt><dd><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式によって定められる係数, －</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC1,i}\)</span>は、照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span>が「係数を直接入力する」の場合は、照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数（入力値）<span class="math notranslate nohighlight">\({\widehat{F}}_{LC1,i}\)</span>とし、それ以外の場合は、照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span>に応じて次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id33">
+<caption><span class="caption-text">表3 照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC1,i}\)</span></span><a class="headerlink" href="#id33" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC1,i}\)</span></p></th>
+<th class="head text-center"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の在室検知制御の方式によって定められる係数 <span class="math notranslate nohighlight">\(F_{LC1,i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>下限調光方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.95\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>点滅方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>減光方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.8\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>無</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC2,i}\)</span>は、照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{LC2,i}\)</span>に応じて次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id34">
+<caption><span class="caption-text">表4 照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC2,i}\)</span></span><a class="headerlink" href="#id34" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式（入力値）  <span class="math notranslate nohighlight">\({\widehat{T}}_{LC2,i}\)</span></p></th>
+<th class="head text-center"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の明るさ検知制御の方式によって定められる係数 <span class="math notranslate nohighlight">\(F_{LC2,i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>調光方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.9\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>調光方式BL</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>調光方式W15</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.78\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>調光方式W20</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.8\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>調光方式W20BL</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>調光方式W25</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.75\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>調光方式W25BL</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.63\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>点滅方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.8\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>無</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC3,i}\)</span>は、照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC3,i}\)</span>に応じて次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id35">
+<caption><span class="caption-text">表5 照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC3,i}\)</span></span><a class="headerlink" href="#id35" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC3,i}\)</span></p></th>
+<th class="head text-center"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>のタイムスケジュール制御の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC3,i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>減光方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.95\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>点滅方式</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.90\ \)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>無</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1.0\ \)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC4,i}\)</span>は、照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC4,i}\)</span>に応じて次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id36">
+<caption><span class="caption-text">表6 照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC4,i}\)</span></span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{LC4,i}\)</span></p></th>
+<th class="head text-center"><p>照明器具<span class="math notranslate nohighlight">\(i\)</span>の初期照度補正機能の方式によって定められる係数<span class="math notranslate nohighlight">\(F_{LC4,i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>タイマ方式（LED）</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.95\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>タイマ方式（蛍光灯）</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>センサ方式（LED）</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.95\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>センサ方式（蛍光灯）</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>無</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1.0\ \)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="a">
+<h2>付録A 照明設備の年間点灯時間<a class="headerlink" href="#a" title="Link to this heading">#</a></h2>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の照明設備の年間点灯時間<span class="math notranslate nohighlight">\(T_{L,r}\)</span>は、室<span class="math notranslate nohighlight">\(r\)</span>の室用途に応じて、次表により表される。</p>
+<div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id37">
+<caption><span class="caption-text">表1 照明設備の年間点灯時間</span><a class="headerlink" href="#id37" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室用途
+キー</p></th>
+<th class="head"><p>室用途
+大分類（建物用途名称）</p></th>
+<th class="head"><p>室用途
+小分類（室用途名称）</p></th>
+<th class="head"><p>年間照明点灯時間
+h</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>O-1</p></td>
+<td><p>事務所等</p></td>
+<td><p>事務室</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-2</p></td>
+<td><p>事務所等</p></td>
+<td><p>電子計算機器事務室</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-even"><td><p>O-3</p></td>
+<td><p>事務所等</p></td>
+<td><p>会議室</p></td>
+<td><p>2169</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-4</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫茶室</p></td>
+<td><p>2169</p></td>
+</tr>
+<tr class="row-even"><td><p>O-5</p></td>
+<td><p>事務所等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>723</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-6</p></td>
+<td><p>事務所等</p></td>
+<td><p>中央監視室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>O-7</p></td>
+<td><p>事務所等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-8</p></td>
+<td><p>事務所等</p></td>
+<td><p>廊下</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-even"><td><p>O-9</p></td>
+<td><p>事務所等</p></td>
+<td><p>ロビー</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-10</p></td>
+<td><p>事務所等</p></td>
+<td><p>便所</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-even"><td><p>O-11</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-12</p></td>
+<td><p>事務所等</p></td>
+<td><p>厨房</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-13</p></td>
+<td><p>事務所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3500</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-14</p></td>
+<td><p>事務所等</p></td>
+<td><p>機械室</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>O-15</p></td>
+<td><p>事務所等</p></td>
+<td><p>電気室</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-16</p></td>
+<td><p>事務所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-17</p></td>
+<td><p>事務所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-18</p></td>
+<td><p>事務所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-19</p></td>
+<td><p>事務所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-1</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>H-2</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室内の浴室等</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-3</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるフロント</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-4</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される事務室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-5</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-6</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-7</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-8</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-9</p></td>
+<td><p>ホテル等</p></td>
+<td><p>宴会場</p></td>
+<td><p>4380</p></td>
+</tr>
+<tr class="row-even"><td><p>H-10</p></td>
+<td><p>ホテル等</p></td>
+<td><p>会議室</p></td>
+<td><p>4380</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-11</p></td>
+<td><p>ホテル等</p></td>
+<td><p>結婚式場</p></td>
+<td><p>4380</p></td>
+</tr>
+<tr class="row-even"><td><p>H-12</p></td>
+<td><p>ホテル等</p></td>
+<td><p>レストラン</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-13</p></td>
+<td><p>ホテル等</p></td>
+<td><p>ラウンジ</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>H-14</p></td>
+<td><p>ホテル等</p></td>
+<td><p>バー</p></td>
+<td><p>2190</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-15</p></td>
+<td><p>ホテル等</p></td>
+<td><p>店舗</p></td>
+<td><p>3650</p></td>
+</tr>
+<tr class="row-even"><td><p>H-16</p></td>
+<td><p>ホテル等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-17</p></td>
+<td><p>ホテル等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-18</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるフロント</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-19</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される事務室</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>H-20</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-21</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>H-22</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-23</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>H-24</p></td>
+<td><p>ホテル等</p></td>
+<td><p>厨房</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-25</p></td>
+<td><p>ホテル等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-26</p></td>
+<td><p>ホテル等</p></td>
+<td><p>機械室</p></td>
+<td><p>320</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-27</p></td>
+<td><p>ホテル等</p></td>
+<td><p>電気室</p></td>
+<td><p>320</p></td>
+</tr>
+<tr class="row-even"><td><p>H-28</p></td>
+<td><p>ホテル等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>1600</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-29</p></td>
+<td><p>ホテル等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>1600</p></td>
+</tr>
+<tr class="row-even"><td><p>H-30</p></td>
+<td><p>ホテル等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>1600</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-31</p></td>
+<td><p>ホテル等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>1600</p></td>
+</tr>
+<tr class="row-even"><td><p>D-1</p></td>
+<td><p>病院等</p></td>
+<td><p>病室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-2</p></td>
+<td><p>病院等</p></td>
+<td><p>浴室等</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>D-3</p></td>
+<td><p>病院等</p></td>
+<td><p>看護職員室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-4</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-5</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-6</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-7</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-8</p></td>
+<td><p>病院等</p></td>
+<td><p>診察室</p></td>
+<td><p>2818</p></td>
+</tr>
+<tr class="row-even"><td><p>D-9</p></td>
+<td><p>病院等</p></td>
+<td><p>待合室</p></td>
+<td><p>2818</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-10</p></td>
+<td><p>病院等</p></td>
+<td><p>手術室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>D-11</p></td>
+<td><p>病院等</p></td>
+<td><p>検査室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-12</p></td>
+<td><p>病院等</p></td>
+<td><p>集中治療室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-13</p></td>
+<td><p>病院等</p></td>
+<td><p>解剖室等</p></td>
+<td><p>2628</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-14</p></td>
+<td><p>病院等</p></td>
+<td><p>レストラン</p></td>
+<td><p>4380</p></td>
+</tr>
+<tr class="row-even"><td><p>D-15</p></td>
+<td><p>病院等</p></td>
+<td><p>事務室</p></td>
+<td><p>2628</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-16</p></td>
+<td><p>病院等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>2628</p></td>
+</tr>
+<tr class="row-even"><td><p>D-17</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-18</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>D-19</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-20</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>D-21</p></td>
+<td><p>病院等</p></td>
+<td><p>厨房</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-22</p></td>
+<td><p>病院等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-23</p></td>
+<td><p>病院等</p></td>
+<td><p>機械室</p></td>
+<td><p>550</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-24</p></td>
+<td><p>病院等</p></td>
+<td><p>電気室</p></td>
+<td><p>550</p></td>
+</tr>
+<tr class="row-even"><td><p>D-25</p></td>
+<td><p>病院等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>2800</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-26</p></td>
+<td><p>病院等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>2800</p></td>
+</tr>
+<tr class="row-even"><td><p>D-27</p></td>
+<td><p>病院等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>2800</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-28</p></td>
+<td><p>病院等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>2800</p></td>
+</tr>
+<tr class="row-even"><td><p>S-1</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>大型店の売場</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-2</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>専門店の売場</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>S-3</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>スーパーマーケットの売場</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-4</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>荷さばき場</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>S-5</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>事務室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-6</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>S-7</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>ロビー</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-8</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>S-9</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-10</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>厨房</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>S-11</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-12</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>機械室</p></td>
+<td><p>340</p></td>
+</tr>
+<tr class="row-even"><td><p>S-13</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>電気室</p></td>
+<td><p>340</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-14</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-even"><td><p>S-15</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-16</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-even"><td><p>S-17</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-1</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校の教室</p></td>
+<td><p>1568</p></td>
+</tr>
+<tr class="row-even"><td><p>E-2</p></td>
+<td><p>学校等</p></td>
+<td><p>高等学校の教室</p></td>
+<td><p>1568</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-3</p></td>
+<td><p>学校等</p></td>
+<td><p>職員室</p></td>
+<td><p>3590</p></td>
+</tr>
+<tr class="row-even"><td><p>E-4</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校又は高等学校の食堂</p></td>
+<td><p>588</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-5</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の教室</p></td>
+<td><p>1630</p></td>
+</tr>
+<tr class="row-even"><td><p>E-6</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の食堂</p></td>
+<td><p>3132</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-7</p></td>
+<td><p>学校等</p></td>
+<td><p>事務室</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-even"><td><p>E-8</p></td>
+<td><p>学校等</p></td>
+<td><p>研究室</p></td>
+<td><p>3504</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-9</p></td>
+<td><p>学校等</p></td>
+<td><p>電子計算機器演習室</p></td>
+<td><p>1928</p></td>
+</tr>
+<tr class="row-even"><td><p>E-10</p></td>
+<td><p>学校等</p></td>
+<td><p>実験室</p></td>
+<td><p>1928</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-11</p></td>
+<td><p>学校等</p></td>
+<td><p>実習室</p></td>
+<td><p>1928</p></td>
+</tr>
+<tr class="row-even"><td><p>E-12</p></td>
+<td><p>学校等</p></td>
+<td><p>講堂又は体育館</p></td>
+<td><p>723</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-13</p></td>
+<td><p>学校等</p></td>
+<td><p>宿直室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>E-14</p></td>
+<td><p>学校等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-15</p></td>
+<td><p>学校等</p></td>
+<td><p>廊下</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-even"><td><p>E-16</p></td>
+<td><p>学校等</p></td>
+<td><p>ロビー</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-17</p></td>
+<td><p>学校等</p></td>
+<td><p>便所</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-even"><td><p>E-18</p></td>
+<td><p>学校等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-19</p></td>
+<td><p>学校等</p></td>
+<td><p>厨房</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-even"><td><p>E-20</p></td>
+<td><p>学校等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3000</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-21</p></td>
+<td><p>学校等</p></td>
+<td><p>機械室</p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-even"><td><p>E-22</p></td>
+<td><p>学校等</p></td>
+<td><p>電気室</p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-23</p></td>
+<td><p>学校等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>600</p></td>
+</tr>
+<tr class="row-even"><td><p>E-24</p></td>
+<td><p>学校等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>600</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-25</p></td>
+<td><p>学校等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>600</p></td>
+</tr>
+<tr class="row-even"><td><p>E-26</p></td>
+<td><p>学校等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>600</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-1</p></td>
+<td><p>飲食店等</p></td>
+<td><p>レストランの客室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-2</p></td>
+<td><p>飲食店等</p></td>
+<td><p>軽食店の客室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-3</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫茶店の客室</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>R-4</p></td>
+<td><p>飲食店等</p></td>
+<td><p>バー</p></td>
+<td><p>1752</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-5</p></td>
+<td><p>飲食店等</p></td>
+<td><p>フロント</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-6</p></td>
+<td><p>飲食店等</p></td>
+<td><p>事務室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-7</p></td>
+<td><p>飲食店等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-8</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廊下</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-9</p></td>
+<td><p>飲食店等</p></td>
+<td><p>ロビー</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-10</p></td>
+<td><p>飲食店等</p></td>
+<td><p>便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-11</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-12</p></td>
+<td><p>飲食店等</p></td>
+<td><p>厨房</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-13</p></td>
+<td><p>飲食店等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>5000</p></td>
+</tr>
+<tr class="row-even"><td><p>R-14</p></td>
+<td><p>飲食店等</p></td>
+<td><p>機械室</p></td>
+<td><p>340</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-15</p></td>
+<td><p>飲食店等</p></td>
+<td><p>電気室</p></td>
+<td><p>340</p></td>
+</tr>
+<tr class="row-even"><td><p>R-16</p></td>
+<td><p>飲食店等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-17</p></td>
+<td><p>飲食店等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-even"><td><p>R-18</p></td>
+<td><p>飲食店等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-19</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>1700</p></td>
+</tr>
+<tr class="row-even"><td><p>M-1</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の運動室</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-2</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場のロビー</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-even"><td><p>M-3</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の便所</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-4</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の喫煙室</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-even"><td><p>M-5</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-6</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-7</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-8</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-9</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-10</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-11</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の客席</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-12</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場のロビー</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-13</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の便所</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-14</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の喫煙室</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-15</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の浴室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-16</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の脱衣所</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-17</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の休憩室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-18</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場のロビー</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-19</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の便所</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-20</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の喫煙室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-21</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の客席</p></td>
+<td><p>1095</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-22</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館のロビー</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>M-23</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の便所</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-24</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の喫煙室</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>M-25</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の図書室</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-26</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館のロビー</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-even"><td><p>M-27</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の便所</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-28</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の喫煙室</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-even"><td><p>M-29</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の展示室</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-30</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館のロビー</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-even"><td><p>M-31</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の便所</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-32</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の喫煙室</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-even"><td><p>M-33</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の楽屋</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-34</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の舞台</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-even"><td><p>M-35</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の客席</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-36</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場のロビー</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-even"><td><p>M-37</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の便所</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-38</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の喫煙室</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-even"><td><p>M-39</p></td>
+<td><p>集会所等</p></td>
+<td><p>カラオケボックス</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-41</p></td>
+<td><p>集会所等</p></td>
+<td><p>ボーリング場</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-42</p></td>
+<td><p>集会所等</p></td>
+<td><p>ぱちんこ屋</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-43</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の客席</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-even"><td><p>M-44</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の券売場</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-45</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の店舗</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-even"><td><p>M-46</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場のロビー</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-47</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の便所</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-even"><td><p>M-48</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の喫煙室</p></td>
+<td><p>2776</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-49</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の本殿</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-even"><td><p>M-50</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺のロビー</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-51</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の便所</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-even"><td><p>M-52</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の喫煙室</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-53</p></td>
+<td><p>集会所等</p></td>
+<td><p>厨房</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-54</p></td>
+<td><p>集会所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-55</p></td>
+<td><p>集会所等</p></td>
+<td><p>機械室</p></td>
+<td><p>400</p></td>
+</tr>
+<tr class="row-even"><td><p>M-56</p></td>
+<td><p>集会所等</p></td>
+<td><p>電気室</p></td>
+<td><p>400</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-57</p></td>
+<td><p>集会所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-58</p></td>
+<td><p>集会所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-59</p></td>
+<td><p>集会所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-60</p></td>
+<td><p>集会所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-odd"><td><p>F-1</p></td>
+<td><p>工場等</p></td>
+<td><p>倉庫</p></td>
+<td><p>3000</p></td>
+</tr>
+<tr class="row-even"><td><p>F-2</p></td>
+<td><p>工場等</p></td>
+<td><p>屋外駐車場又は駐輪場</p></td>
+<td><p>3000</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-1</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内廊下</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>A-2</p></td>
+<td><p>共同住宅</p></td>
+<td><p>ロビー</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-3</p></td>
+<td><p>共同住宅</p></td>
+<td><p>管理人室</p></td>
+<td><p>2322</p></td>
+</tr>
+<tr class="row-even"><td><p>A-4</p></td>
+<td><p>共同住宅</p></td>
+<td><p>集会室</p></td>
+<td><p>1066</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-5</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋外廊下</p></td>
+<td><p>4380</p></td>
+</tr>
+<tr class="row-even"><td><p>A-6</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-7</p></td>
+<td><p>共同住宅</p></td>
+<td><p>機械室</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>A-8</p></td>
+<td><p>共同住宅</p></td>
+<td><p>電気室</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-9</p></td>
+<td><p>共同住宅</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>8760</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="前のページ">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">前へ</p>
+        <p class="prev-next-title">第4章 照明設備</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch05/index.html"
+       title="次ページ">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">次へ</p>
+        <p class="prev-next-title">第5章 給湯設備</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> このページでは
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2 計算に必要な項目</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2.1 入力項目の構造</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2.2 室</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1) 階</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">3) 基準設定仕様の設定</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4) 室指数の指定の有無と入力方法</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">5) 室指数（直接指定）</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6) 室の間口寸法</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">7) 室の奥行寸法</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">8) 室の天井高</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2.3 照明器具</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">2) 1台あたりの消費電力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">3) 台数</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">4) 在室検知制御の方式</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">5) 在室検知制御の方式によって定められる係数</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">6) 明るさ検知制御の方式</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">7) タイムスケジュール制御の方式</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">8) 初期照度補正機能の方式</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">3 基準設定仕様の適用</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">4 設計一次エネルギー消費量</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">4.1 照明設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">4.2 室の形状によって定められる係数</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#r-widehat-t-kl-r">室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「直接指定する」の場合</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">室<span class="math notranslate nohighlight">\(r\)</span>の室指数の有無と入力方法（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{KL,r}\)</span>が「開口寸法・奥行き寸法・天井高から推定する」の場合</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">4.3 制御等の方式に応じて定められる係数</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a">付録A 照明設備の年間点灯時間</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0 を使用して作成されました。
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0 で構築されています。
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

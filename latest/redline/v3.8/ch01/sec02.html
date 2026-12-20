@@ -1,0 +1,3206 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="robots" content="noindex, nofollow">
+    <title>第2節 標準入力法 &#8212; 非住宅建築物の計算仕様書</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=f9980d43" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=ac658e11"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'redline/v3.8/ch01/sec02';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/ees-specification-building/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/redline/v3.8/ch01/sec02.html" />
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="検索" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ja"/>
+  <meta name="docsearch:version" content="3.8" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">本文へスキップ</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>トップに戻る</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="バージョン警告"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">これはベータ版です。正式な計算仕様書は、<a href="https://www.kenken.go.jp/becc/building.html#1">建築研究所のサイト（BECC）</a>で公開している PDF です。</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="サイトナビゲーション">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">非住宅建築物の計算仕様書</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="このページでは">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changes.html">
+    この版での変更点（Ver.3.8）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">サイドバーを閉じる</span>
+  <span class="pst-expand-sidebar-label">サイドバーを開く</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="セクションナビゲーション">
+  <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">第1章 全般</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">第2節 標準入力法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sec03.html">第3節 モデル建物法</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="パンくずリスト" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="ホーム">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">第2節 標準入力法</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第2節 標準入力法<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="redline-legend admonition">
+<p class="admonition-title">見え消しの見方</p>
+<p>Ver.3.7 から Ver.3.8 への変更を示す。<span class="ins">赤字（下線）</span>は追加・変更した箇所、<span class="del">赤の取り消し線</span>は削除した箇所。数式や表全体が変わった場合は、左に赤い線の付いた枠で示す。</p>
+</div>
+<section id="id2">
+<h2>1 概要<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本節では、計算結果として得られる値（表示される値）の計算方法を規定する。</p>
+</section>
+<section id="id3">
+<h2>2 計算に必要な項目と計算結果として得られる値<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>2.1 計算に必要な項目<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>計算に必要な項目は、第2章から第11章に記載する。</p>
+</section>
+<section id="id5">
+<h3>2.2 計算結果として得られる値<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>本項の項目のうち、【複数】と記述がある項目については、複数建築物の連携がある場合のみ表示する。</p>
+<section id="id6">
+<h4>1) 用途別設計一次エネルギー消費量および合計値<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<p>用途別設計一次エネルギー消費量の値（単位：GJ/年）は、表1の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<p>用途別設計一次エネルギー消費量（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表1の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位まで<span class="del">ｎお</span><span class="ins">の</span>値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id48">
+<caption><span class="caption-text">表1 表示項目と参照する値（用途別設計一次エネルギー消費量）</span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>空調設備の設計一次エネルギー消費量</p></td>
+<td><p>空調設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{AC}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>機械換気設備の設計一次エネルギー消費量</p></td>
+<td><p>機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>照明設備の設計一次エネルギー消費量</p></td>
+<td><p>照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>給湯設備の設計一次エネルギー消費量</p></td>
+<td><p>給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>昇降機の設計一次エネルギー消費量</p></td>
+<td><p>昇降機の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{EV}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>太陽光発電設備による設計一次エネルギー消費量の削減量</p></td>
+<td><p>太陽光発電設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{PV}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>コージェネレーション設備による設計一次エネルギー消費量の削減量</p></td>
+<td><p>コージェネレーション設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{CGS}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>その他の設計一次エネルギー消費量</p></td>
+<td><p>その他の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の空調設備の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空調設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{AC,\ b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{EV,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の太陽光発電設備による設計一次エネルギー消費量の削減量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の太陽光発電設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{PV,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>のコージェネレーション設備による設計一次エネルギー消費量の削減量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のコージェネレーション設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{CGS,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の設計一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>設計一次エネルギー消費量の合計の値（単位：GJ/年）は、表2の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>設計一次エネルギー消費量の合計（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表2の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id49">
+<caption><span class="caption-text">表2 表示項目と参照する値（設計一次エネルギー消費量の合計）</span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）</p></td>
+<td><p>設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,PV - CGS}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>設計一次エネルギー消費量の合計（CGSを対象とする場合）</p></td>
+<td><p>設計一次エネルギー消費量の合計（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,CGS}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）</p></td>
+<td><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,PV - CGS}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）</p></td>
+<td><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,CGS}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物bの設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,PV - CGS,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物bの設計一次エネルギー消費量の合計（CGSを対象とする場合）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,CGS,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,PV - CGS,b}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,CGS,b}'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id7">
+<h4>2) 用途別基準一次エネルギー消費量および合計値<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
+<p>用途別基準一次エネルギー消費量の値（単位：GJ/年）は、表3の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<p>用途別基準一次エネルギー消費量（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表3の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位未満</u>の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id50">
+<caption><span class="caption-text">表3 表示項目と参照する値（用途別基準一次エネルギー消費量）</span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>参照する値</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>空調設備の基準一次エネルギー消費量</p></td>
+<td><p>空調設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>機械換気設備の基準一次エネルギー消費量</p></td>
+<td><p>機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>照明設備の基準一次エネルギー消費量</p></td>
+<td><p>照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>給湯設備の基準一次エネルギー消費量</p></td>
+<td><p>給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>昇降機の基準一次エネルギー消費量</p></td>
+<td><p>昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>その他の基準一次エネルギー消費量</p></td>
+<td><p>その他の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SM}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の空調設備の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空調設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の基準一次エネルギー消費量</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SM,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>基準一次エネルギー消費量の合計の値（単位：GJ/年）は、表4の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>設計一次エネルギー消費量の合計（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表4の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id51">
+<caption><span class="caption-text">表4 表示項目と参照する値（基準一次エネルギー消費量の合計）</span><a class="headerlink" href="#id51" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>基準一次エネルギー消費量の合計</p></td>
+<td><p>基準一次エネルギー消費量の合計<span class="math notranslate nohighlight">\(E_{ST}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）</p></td>
+<td><p>基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物bの基準一次エネルギー消費量の合計</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計<span class="math notranslate nohighlight">\(E_{ST,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(E_{std,b}'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="pal">
+<h4>3) 年間熱負荷係数（PAL*）基準の達成／非達成<a class="headerlink" href="#pal" title="Link to this heading">#</a></h4>
+<p>次の項目は、本章本節の「3.1 年間熱負荷係数（PAL*）基準の達成／非達成」で示される。</p>
+<div class="indented docutils container">
+<p>・年間熱負荷係数（PAL*）基準の達成／非達成</p>
+<p>・建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）基準の達成／非達成</p>
+</div>
+</section>
+<section id="bpi">
+<h4>4) BPI<a class="headerlink" href="#bpi" title="Link to this heading">#</a></h4>
+<p>BPI（単位：無次元）は表5の「参照する値」（単位：無次元）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id52">
+<caption><span class="caption-text">表5 表示項目と参照する値（BPI）</span><a class="headerlink" href="#id52" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BPI</p></td>
+<td><p>BPI<span class="math notranslate nohighlight">\(f_{BPI}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>のBPI</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のBPI<span class="math notranslate nohighlight">\(f_{BPI,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id8">
+<h4>5) 年間熱負荷係数（PAL*）<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
+<p>年間熱負荷係数（PAL*）（単位：MJ/(m<sup>2</sup> 年)）は表6の「参照する値」（単位：MJ/(m<sup>2</sup> 年)）と<span class="ins">し、小数第1位以下の端数があるときは、年間熱負荷係数（PAL*）の設計値及び建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値についてはこれを切り上げた整数の値とし、年間熱負荷係数（PAL*）の基準値及び建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値についてはこれを切り下げた整数の値と</span>する。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id53">
+<caption><span class="caption-text">表6 表示項目と参照する値（年間熱負荷係数（PAL*））</span><a class="headerlink" href="#id53" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>年間熱負荷係数（PAL*）の設計値</p></td>
+<td><p>年間熱負荷係数（PAL*）の設計値<span class="math notranslate nohighlight">\(f_{PAL*,dsn}\)</span>とする。</p></td>
+</tr>
+<tr class="row-odd"><td><p>年間熱負荷係数（PAL*）の基準値</p></td>
+<td><p>年間熱負荷係数（PAL*）の基準値<span class="math notranslate nohighlight">\(f_{PAL*,std}\)</span>とする。</p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値<span class="math notranslate nohighlight">\(f_{PAL*,dsn,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値<span class="math notranslate nohighlight">\(f_{PAL*,std,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id9">
+<h4>6) 一次エネルギー消費量基準の達成／非達成<a class="headerlink" href="#id9" title="Link to this heading">#</a></h4>
+<p>次の項目は、本章本節の「4.1 一次エネルギー消費量基準の達成／非達成」で示される。</p>
+<div class="indented docutils container">
+<p>・建築物エネルギー消費性能基準（H28.4以降）の達成／非達成</p>
+<p>・建築物エネルギー消費性能基準（H28.4現存）の達成／非達成</p>
+<p>・大規模建築物エネルギー消費性能基準（R6.4以降）の達成／非達成<sup>※</sup></p>
+<p>・大規模建築物エネルギー消費性能基準（R6.4現存）の達成／非達成<sup>※</sup></p>
+<p>・大規模建築物エネルギー消費性能基準（H28.4現存）の達成／非達成<sup>※</sup></p>
+<p>・建築物エネルギー消費性能誘導基準（R4.10以降）の達成／非達成</p>
+<p>・建築物エネルギー消費性能誘導基準（R4.10現存）の達成／非達成</p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能基準（H28.4以降）の達成／非達成</p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能基準（H28.4現存）の達成／非達成</p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（R6.4以降）の達成／非達成<sup>※</sup></p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（R6.4現存）の達成／非達成<sup>※</sup></p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（H28.4現存）の達成／非達成<sup>※</sup></p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能誘導基準（R4.10以降）の達成／非達成</p>
+<p>・【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能誘導基準（R4.10現存）の達成／非達成</p>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="id10">
+<h4>7) 設計一次エネルギー消費量<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p>設計一次エネルギー消費量の値（単位：GJ/年）は、表7の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>設計一次エネルギー消費量（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表7の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id54">
+<caption><span class="caption-text">表7 表示項目と参照する値（設計一次エネルギー消費量）</span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>設計一次エネルギー消費量（建築物エネルギー消費性能基準）</p></td>
+<td><p>設計一次エネルギー消費量（建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）※</p></td>
+<td><p>設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）</p></td>
+<td><p>設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物の設計一次エネルギー消費量（建築物エネルギー消費性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物の設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）※</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物の設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="id11">
+<h4>8) 基準一次エネルギー消費量<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
+<p>基準一次エネルギー消費量の値は、表8の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>基準一次エネルギー消費量（延べ面積あたり）の値（単位：MJ/(m<sup>2</sup> 年)）は、表8の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id55">
+<caption><span class="caption-text">表8 表示項目と参照する値（基準一次エネルギー消費量）</span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<span class="math notranslate nohighlight">\(E_{std,L1,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<span class="math notranslate nohighlight">\(E_{std,L1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="bei">
+<h4>9) BEI<a class="headerlink" href="#bei" title="Link to this heading">#</a></h4>
+<p>BEIの値（単位：無次元）は、表9の「参照する値」（単位：無次元）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id56">
+<caption><span class="caption-text">表9 表示項目と参照する値（BEI）</span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>設計BEI（建築物エネルギー性能基準）</p></td>
+<td><p>設計BEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>設計BEI（大規模建築物エネルギー性能基準）<sup>※</sup></p></td>
+<td><p>設計BEI（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,L1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>設計BEI（建築物エネルギー性能誘導基準）</p></td>
+<td><p>設計BEI（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準BEI（建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td><p>基準BEI（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,1,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準BEI（建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td><p>基準BEI（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<sup>※</sup></p></td>
+<td><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<sup>※</sup></p></td>
+<td><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<sup>※</sup></p></td>
+<td><p>基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
+<td><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（大規模建築物エネルギー性能基準）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,L1,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能誘導基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,2,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="id12">
+<h4>10) 設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）<a class="headerlink" href="#id12" title="Link to this heading">#</a></h4>
+<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）の値（GJ/年）は、表10の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（延べ面積あたり）の値（MJ/(m<sup>2</sup> 年)）は、表10の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id57">
+<caption><span class="caption-text">表10 表示項目と参照する値（設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）</span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）</p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<sup>※</sup></p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）</p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,b}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1,b}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2,b}'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="id13">
+<h4>11) 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<a class="headerlink" href="#id13" title="Link to this heading">#</a></h4>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の値（GJ/年）は、表11の「参照する値」（単位：MJ/年）に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位</u>未満の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（延べ面積あたり）の値（MJ/(m<sup>2</sup> 年)）は、表10の「参照する値」（単位：MJ/年）を<u>延べ面積で除した値</u>とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id58">
+<caption><span class="caption-text">表11 表示項目と参照する値（基準一次エネルギー消費量（その他の一次エネルギー消費量を除く））</span><a class="headerlink" href="#id58" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<sup>※</sup></p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（<s>新築</s>R4.10以降）</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（<s>新築</s>R4.10以降）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new,b}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\({E'}_{std,L1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<sup>※</sup></p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\({E'}_{std,2,new,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="beibei">
+<h4>12) 既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEIおよび面積<a class="headerlink" href="#beibei" title="Link to this heading">#</a></h4>
+<p>既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEIの値は、表12の「参照する値」とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id59">
+<caption><span class="caption-text">表12 表示項目と参照する値 （既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEI）</span><a class="headerlink" href="#id59" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>既存建築物全体のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>既存建築物全体のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>既存建築物増改築部分のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>既存建築物増改築部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>既存建築物既存部分のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>既存建築物既存部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分のBEI（建築物エネルギー性能基準）</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合の面積（単位：m<sup>2</sup>）は、表13の「参照する値」（単位：m<sup>2</sup>）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値とする。</u></p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id60">
+<caption><span class="caption-text">表13 表示項目と参照する値 （既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合の面積）</span><a class="headerlink" href="#id60" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値と表示する際の値の丸め方</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>既存建築物全体の床面積</p></td>
+<td><p>既存建築物全体の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - all}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>既存建築物増改築部分の床面積</p></td>
+<td><p>既存建築物増改築部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - part}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>既存建築物既存部分の床面積</p></td>
+<td><p>既存建築物既存部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体の床面積</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - all,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分の床面積</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - part,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分の床面積</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id14">
+<h4><span class="ins">13) （参考）用途別BEI</span><a class="headerlink" href="#id14" title="Link to this heading">#</a></h4>
+<p><span class="ins">用途別BEIの値は、表14の「参照する値とし、</span><u><span class="ins">小数第2位</span></u><span class="ins">未満の端数があるときは、これを</span><u><span class="ins">切り上げた小数第2位までの値</span></u><span class="ins">とする。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id61">
+<caption><span class="caption-text">表5 表示項目と参照する値（用途別BEIm）</span><a class="headerlink" href="#id61" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>表示項目</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>空気調和設備のBEI/AC</p></td>
+<td><p>空気調和設備のBEI/AC<span class="math notranslate nohighlight">\(f_{BEI,AC}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>機械換気設備のBEI/V</p></td>
+<td><p>機械換気設備のBEI/V <span class="math notranslate nohighlight">\(f_{BEIm,V}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>照明設備のBEI/L</p></td>
+<td><p>照明設備のBEIm/L <span class="math notranslate nohighlight">\(f_{BEI,L}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>給湯設備のBEI/HW</p></td>
+<td><p>給湯設備のBEIm/HW <span class="math notranslate nohighlight">\(f_{BEI,HW}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>昇降機のBEI/EV</p></td>
+<td><p>昇降機のBEIm/EV <span class="math notranslate nohighlight">\(f_{BEI,EV}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備のBEI/AC</p></td>
+<td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備のBEI/AC <span class="math notranslate nohighlight">\(f_{BEI,AC,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備のBEIm/V</p></td>
+<td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備のBEI/V <span class="math notranslate nohighlight">\(f_{BEIm,V,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備のBEIm/L</p></td>
+<td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備のBEI/L <span class="math notranslate nohighlight">\(f_{BEIm,L,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備のBEIm/HW</p></td>
+<td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備のBEI/HW <span class="math notranslate nohighlight">\(f_{BEIm,HW,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機のBEIm/EV</p></td>
+<td><p>【複数】建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機のBEI/EV <span class="math notranslate nohighlight">\(f_{BEIm,EV,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="pal-bpi">
+<h2>3 年間熱負荷係数（PAL*）基準の達成／非達成・BPI<a class="headerlink" href="#pal-bpi" title="Link to this heading">#</a></h2>
+<section id="id15">
+<h3>3.1 年間熱負荷係数（PAL*）基準の達成／非達成<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>年間熱負荷係数（PAL*）の基準は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{PAL*,dsn} \leq f_{PAL*,std}
+\tag{1}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,dsn}\)</span></dt><dd><p>年間熱負荷係数（PAL*）の設計値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,std}\)</span></dt><dd><p>年間熱負荷係数（PAL*）の基準値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{PAL*,dsn,b} \leq f_{PAL*,std,b}
+\tag{2}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,dsn,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,std,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="id16">
+<h3>3.2 BPI<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p>BPI<span class="math notranslate nohighlight">\(f_{BPI}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BPI} = \frac{f_{PAL*,dsn}}{f_{PAL*,std}}
+\tag{3}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BPI}\)</span></dt><dd><p>BPI, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,dsn}\)</span></dt><dd><p>年間熱負荷係数（PAL*）の設計値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,std}\)</span></dt><dd><p>年間熱負荷係数（PAL*）の基準値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>のBPI<span class="math notranslate nohighlight">\(f_{BPI,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BPI,b} = \frac{f_{PAL*,dsn,b}}{f_{PAL*,std,b}}
+\tag{4}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BPI,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のBPI, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,dsn,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{PAL*,std,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値, MJ/(m<sup>2</sup> 年)</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+<section id="id17">
+<h2>4 一次エネルギー消費量基準の達成／非達成および一次エネルギー消費量<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<section id="id18">
+<h3>4.1 一次エネルギー消費量基準の達成／非達成<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p>建築物エネルギー消費性能基準（H28.4以降）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,1} \leq {\widehat{E}}_{std,1,new}
+\tag{5}
+\end{equation*}\]</div>
+<p>建築物エネルギー消費性能基準（H28.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,1} \leq {\widehat{E}}_{std,1,H28ext}
+\tag{6}
+\end{equation*}\]</div>
+<p>大規模建築物エネルギー消費性能基準（R6.4以降）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1} \leq {\widehat{E}}_{std,L1,new}
+\tag{7}
+\end{equation*}\]</div>
+<p>大規模建築物エネルギー消費性能基準（R6.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1} \leq {\widehat{E}}_{std,L1,R6ext}
+\tag{8}
+\end{equation*}\]</div>
+<p>大規模建築物エネルギー消費性能基準（H28.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1} \leq {\widehat{E}}_{std,L1,H28ext}
+\tag{9}
+\end{equation*}\]</div>
+<p>建築物エネルギー消費性能誘導基準(R4.10以降)は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,2} \leq {\widehat{E}}_{std,2,new}
+\tag{10}
+\end{equation*}\]</div>
+<p>建築物エネルギー消費性能誘導基準（R4.10現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,2} &lt; {\widehat{E}}_{std,2,R4ext}
+\tag{11}
+\end{equation*}\]</div>
+<p>ここで、式中の記号は次表における参照する値に<span class="math notranslate nohighlight">\(0.001\)</span>を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id62">
+<caption><span class="caption-text">表<span class="del">14</span><span class="ins">15</span> 式中の記号と参照する値</span><a class="headerlink" href="#id62" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>式中の記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能基準（H28.4以降）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,1,b} \leq {\widehat{E}}_{std,1,new,b}
+\tag{12}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能基準（H28.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,1,b} \leq {\widehat{E}}_{std,1,H28ext,b}
+\tag{13}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（R6.4以降）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1,b} \leq {\widehat{E}}_{std,L1,new,b}
+\tag{14}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（R6.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1,b} &lt; {\widehat{E}}_{std,L1,R6ext,b}
+\tag{15}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の大規模建築物エネルギー消費性能基準（H28.4現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,L1,b} &lt; {\widehat{E}}_{std,L1,H28ext,b}
+\tag{16}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能誘導基準（R4.10以降）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,2,b} \leq {\widehat{E}}_{std,2,new,b}
+\tag{17}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の建築物エネルギー消費性能誘導基準（R4.10現存）は次の式を満たす場合を「達成」とし、満たさない場合を「非達成」とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\widehat{E}}_{dsn,2,b} &lt; {\widehat{E}}_{std,2,R4ext,b}
+\tag{18}
+\end{equation*}\]</div>
+<p>ここで、式中の記号は次表における参照値に<span class="math notranslate nohighlight">\(0.001\)</span>を乗じた値とし、小数第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id63">
+<caption><span class="caption-text">表<span class="del">15</span><span class="ins">16</span> 式中の記号と参照する値</span><a class="headerlink" href="#id63" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>式中の記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,1,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1,b}\)</span>※</p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new,b}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext,b}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext,b}\)</span><sup>※</sup></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext,b}\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext,b}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+</section>
+<section id="id19">
+<h3>4.2 設計一次エネルギー消費量<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<p>設計一次エネルギー消費量（建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,1} = E_{T,PV - CGS}
+\tag{19}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,L1} = E_{T,PV - CGS}
+\tag{20}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,2} = E_{T,CGS}
+\tag{21}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{dsn,1}\)</span></dt><dd><p>設計一次エネルギー消費量（建築物エネルギー消費性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,L1}\)</span></dt><dd><p>設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,2}\)</span></dt><dd><p>設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,PV - CGS}\)</span></dt><dd><p>設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,CGS}\)</span></dt><dd><p>設計一次エネルギー消費量の合計（CGSを対象とする場合）, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,1,b} = E_{T,PV - CGS,b}
+\tag{22}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,L1,b} = E_{T,PV - CGS,b}
+\tag{23}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,2,b} = E_{T,CGS,b}
+\tag{24}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{dsn,1,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,L1,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（大規模建築物エネルギー消費性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,2,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（建築物エネルギー消費性能誘導基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,PV - CGS,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,CGS,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（CGSを対象とする場合）, MJ/年</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="id20">
+<h3>4.3 基準一次エネルギー消費量<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,new} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} + E_{M,u} \right)
+\tag{25}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,H28ext} = \sum_{u}^{}\left( \left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} \right) \cdot 1.1 + E_{M,u} \right)
+\tag{26}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<span class="math notranslate nohighlight">\(E_{std,L1,new}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,new} = \sum_{u}^{}\left( \left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} \right) \cdot {BL}_{u} + E_{M,u} \right)
+\tag{27}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,R6ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} + E_{M,u} \right)
+\tag{28}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,H28ext} = \sum_{u}^{}\left( \left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} \right) \cdot 1.1 + E_{M,u} \right)
+\tag{29}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,2,new} = \sum_{u}^{}\left( \left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} \right) \cdot B_{u} + E_{M,u} \right)
+\tag{30}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,2,R4ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} + E_{M,u} \right)
+\tag{31}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{std,1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,R6ext}\)</span></dt><dd><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,2,new}\)</span></dt><dd><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,2,R4ext}\)</span></dt><dd><p>基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({BL}_{u}\)</span></dt><dd><p>用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,new,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} + E_{M,b,u} \right)
+\tag{32}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,1,H28ext,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,H28ext,b} = \sum_{u}^{}\left( \left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} \right) \cdot 1.1 + E_{M,b,u} \right)
+\tag{33}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）<span class="math notranslate nohighlight">\(E_{std,L1,new,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,new,b} = \sum_{u}^{}\left( \left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} \right) \cdot {BL}_{u} + E_{M,b,u} \right)
+\tag{34}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,R6ext,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} + E_{M,b,u} \right)
+\tag{35}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,H28ext,b} = \sum_{u}^{}\left( \left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} \right) \cdot 1.1 + E_{M,b,u} \right)
+\tag{36}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,2,new,b} = \sum_{u}^{}\left( \left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} \right) \cdot B_{u} + E_{M,b,u} \right)
+\tag{37}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,2,R4ext,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} + E_{M,b,u} \right)
+\tag{38}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{std,1,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,1,H28ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能基準・H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,R6ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・R6.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,H28ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（大規模建築物エネルギー消費性能基準・H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,2,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,2,R4ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（建築物エネルギー消費性能誘導基準・R4.10現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({BL}_{u}\)</span></dt><dd><p>用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{u}\)</span></dt><dd><p>用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+<section id="id21">
+<h2>5 BEI<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<section id="id22">
+<h3>5.1 既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEIおよび面積<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<p>既存建築物全体のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,rnv - all} = f_{BEI,dsn,1,rnv - part} \cdot \frac{A_{f,rnv - part}}{A_{f,rvn - all}} + f_{BEI,dsn,1,rnv - ext} \cdot \frac{A_{f,rnv - ext}}{A_{f,rvn - all}}
+\tag{39}
+\end{equation*}\]</div>
+<p>既存建築物全体の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - all}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+A_{f,rnv - all} = A_{f,rnv - part} + A_{f,rnv - ext}
+\tag{40}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all}\)</span></dt><dd><p>既存建築物全体のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part}\)</span></dt><dd><p>既存建築物増改築部分のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext}\)</span></dt><dd><p>既存建築物既存部分のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rvn - all}\)</span></dt><dd><p>既存建築物全体の床面積, m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rnv - part}\)</span></dt><dd><p>既存建築物増改築部分の床面積, m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rnv - ext}\)</span></dt><dd><p>既存建築物既存部分の床面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>既存建築物既存部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext}\)</span>は、当面の間、<span class="math notranslate nohighlight">\(1.2\)</span>とする。</p>
+<p>既存建築物増改築部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,rnv - part} = f_{BEI,dsn,1}
+\tag{41}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,1}\)</span></dt><dd><p>BEI（建築物エネルギー性能基準）</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,rnv - all,b} = f_{BEI,dsn,1,rnv - part,b} \cdot \frac{A_{f,rnv - part,b}}{A_{f,rnv - all,b}} + f_{BEI,dsn,1,rnv - ext,b} \cdot \frac{A_{f,rnv - ext,b}}{A_{f,rnv - all,b}}
+\tag{42}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - all,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+A_{f,rnv - all,b} = A_{f,rnv - part,b} + A_{f,rnv - ext,b}
+\tag{43}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - all,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分のBEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rvn - all,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物全体の床面積, m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rnv - part,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分の床面積, m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,rnv - ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分の床面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物既存部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - ext,b}\)</span>は、当面の間、<span class="math notranslate nohighlight">\(1.2\)</span>とする。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物増改築部分のBEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,rnv - part,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,rnv - part,b} = f_{BEI,dsn,1,b}
+\tag{44}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能基準）</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="id23">
+<h3>5.2 BEI<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<p>設計BEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1} = \frac{E_{dsn,1}'}{E_{std}'}
+\tag{45}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1} = \frac{{\widehat{E}}_{dsn,1}'}{{\widehat{E}}_{std}'}
+\tag{45}
+\end{equation*}\]</div>
+</div>
+<p>設計BEI（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,L1}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,L1} = \frac{E_{dsn,L1}'}{E_{std}'}
+\tag{46}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,L1} = \frac{{\widehat{E}}_{dsn,L1}'}{{\widehat{E}}_{std}'}
+\tag{46}
+\end{equation*}\]</div>
+</div>
+<p>設計BEI（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,2}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,2} = \frac{E_{dsn,2}'}{E_{std}'}
+\tag{47}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,2} = \frac{{\widehat{E}}_{dsn,2}'}{{\widehat{E}}_{std}'}
+\tag{47}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,1,new}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,new} = \frac{E_{std,1,new}'}{E_{std}'}( = 1.0)
+\tag{48}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,new} = \frac{{\widehat{E}}_{std,1,new}'}{{\widehat{E}}_{std}'}( = 1.0)
+\tag{48}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,H28ext} = \frac{E_{std,1,H28ext}'}{E_{std}'}( = 1.1)
+\tag{49}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,H28ext} = \frac{{\widehat{E}}_{std,1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
+\tag{49}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,new} = \frac{E_{std,L1,new}'}{E_{std}'}
+\tag{50}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,new} = \frac{{\widehat{E}}_{std,L1,new}'}{{\widehat{E}}_{std}'}
+\tag{50}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,R6ext} = \frac{E_{std,L1,R6ext}'}{E_{std}'}( = 1.0)
+\tag{51}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,R6ext} = \frac{{\widehat{E}}_{std,L1,R6ext}'}{{\widehat{E}}_{std}'}( = 1.0)
+\tag{51}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,H28ext} = \frac{E_{std,L1,H28ext}'}{E_{std}'}( = 1.1)
+\tag{52}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,H28ext} = \frac{{\widehat{E}}_{std,L1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
+\tag{52}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,new} = \frac{E_{std,2,new}'}{E_{std}'}
+\tag{53}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,new} = \frac{{\widehat{E}}_{std,2,new}'}{{\widehat{E}}_{std}'}
+\tag{53}
+\end{equation*}\]</div>
+</div>
+<p>基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,R4ext} = \frac{E_{std,2,R4ext}'}{E_{std}'}( = 1.0)
+\tag{54}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,R4ext} = \frac{{\widehat{E}}_{std,2,R4ext}'}{{\widehat{E}}_{std}'}( = 1.0)
+\tag{54}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,1}\)</span></dt><dd><p>設計BEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,L1}\)</span></dt><dd><p>設計BEI（大規模建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,2}\)</span></dt><dd><p>設計BEI（建築物エネルギー性能誘導基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,1,new}\)</span></dt><dd><p>基準BEI（建築物エネルギー性能基準）（H28.4以降）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext}\)</span></dt><dd><p>基準BEI（建築物エネルギー性能基準）（H28.4現存）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,L1,new}\)</span></dt><dd><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext}\)</span></dt><dd><p>基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext}\)</span></dt><dd><p>基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,2,new}\)</span></dt><dd><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext}\)</span></dt><dd><p>基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）</p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,1}'\)</span></span></dt><dd><p><span class="del">設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span></span></dt><dd><p><span class="del">設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></span></dt><dd><p><span class="del">設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{std}'\)</span></span></dt><dd><p><span class="del">基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）, MJ/年</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="ins">であり、式中の右辺の記号は次表における「参照する値」に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id64">
+<caption><span class="caption-text">表17 式中の記号と参照する値</span><a class="headerlink" href="#id64" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>式中の記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,1,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,b} = \frac{E_{dsn,1,b}'}{E_{std,b}'}
+\tag{55}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,1,b} = \frac{{\widehat{E}}_{dsn,1,b}'}{{\widehat{E}}_{std,b}'}
+\tag{55}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,L1,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,L1,b} = \frac{E_{dsn,L1,b}'}{E_{std,b}'}
+\tag{56}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,L1,b} = \frac{{\widehat{E}}_{dsn,L1,b}'}{{\widehat{E}}_{std,b}'}
+\tag{56}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEI,dsn,2,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,2,b} = \frac{E_{dsn,2,b}'}{E_{std,b}'}
+\tag{57}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,dsn,2,b} = \frac{{\widehat{E}}_{dsn,2,b}'}{{\widehat{E}}_{std,b}'}
+\tag{57}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,1,new,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,new,b} = \frac{E_{std,1,new,b}'}{E_{std,b}'}( = 1.0)
+\tag{58}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,new,b} = \frac{{\widehat{E}}_{std,1,new,b}'}{{\widehat{E}}_{std,b}'}( = 1.0)
+\tag{58}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,H28ext,b} = \frac{E_{std,1,H28ext,b}'}{E_{std,b}'}( = 1.1)
+\tag{59}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,1,H28ext,b} = \frac{{\widehat{E}}_{std,1,H28ext,b}'}{{\widehat{E}}_{std,b}'}( = 1.1)
+\tag{59}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,new,b} = \frac{E_{std,L1,new,b}'}{E_{std,b}'}
+\tag{60}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,new,b} = \frac{{\widehat{E}}_{std,L1,new,b}'}{{\widehat{E}}_{std,b}'}
+\tag{60}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,R6ext,b} = \frac{E_{std,L1,R6ext,b}'}{E_{std,b}'}( = 1.0)
+\tag{61}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,R6ext,b} = \frac{{\widehat{E}}_{std,L1,R6ext,b}'}{{\widehat{E}}_{std,b}'}( = 1.0)
+\tag{61}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,H28ext,b} = \frac{E_{std,L1,H28ext,b}'}{E_{std,b}'}( = 1.1)
+\tag{62}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,L1,H28ext,b} = \frac{{\widehat{E}}_{std,L1,H28ext,b}'}{{\widehat{E}}_{std,b}'}( = 1.1)
+\tag{62}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,new,b} = \frac{E_{std,2,new,b}'}{E_{std,b}'}
+\tag{63}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,new,b} = \frac{{\widehat{E}}_{std,2,new,b}'}{{\widehat{E}}_{std,b}'}
+\tag{63}
+\end{equation*}\]</div>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext,b}\)</span>は次式で表される。</p>
+<div class="redline-block redline-del docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,R4ext,b} = \frac{E_{std,2,R4ext,b}'}{E_{std,b}'}( = 1.0)
+\tag{64}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,std,2,R4ext,b} = \frac{{\widehat{E}}_{std,2,R4ext,b}'}{{\widehat{E}}_{std,b}'}( = 1.0)
+\tag{64}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,1,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,L1,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（大規模建築物エネルギー性能基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,dsn,2,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計BEI（建築物エネルギー性能誘導基準）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,1,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4以降）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能基準）（H28.4現存）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,L1,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4以降）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（R6.4現存）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（大規模建築物エネルギー性能基準）（H28.4現存）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEI,std,2,new,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10以降）</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準BEI（建築物エネルギー性能誘導基準）（R4.10現存）</p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,1,b}'\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,L1,b}'\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{dsn,2,b}'\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{std,1,new,b}'\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,1,H28ext,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,new,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,2,new,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,b}\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/年</span></p>
+</dd>
+<dt><span class="del"><span class="math notranslate nohighlight">\(E_{std,b}'\)</span></span></dt><dd><p><span class="del">建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）, MJ/年</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="ins">であり、式中の右辺の記号は次表における参照する値に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id65">
+<caption><span class="caption-text">表18 式中の記号と参照する値</span><a class="headerlink" href="#id65" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>式中の記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>参照する値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1,b}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2,b}'\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new,b}'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new,b}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,b}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,b}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,b}'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="id24">
+<h3>5.3 設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,1}' = E_{dsn,PV - CGS}'
+\tag{65}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,L1}' = E_{dsn,PV - CGS}'
+\tag{66}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,2}' = E_{dsn,CGS}'
+\tag{67}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{dsn,1}'\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能誘導基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,PV - CGS}'\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,CGS}'\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,1,b}' = E_{dsn,PV - CGS,b}'
+\tag{68}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1,b}'\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,L1,b}' = E_{dsn,PV - CGS,b}'
+\tag{69}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,2,b}' = E_{dsn,CGS,b}'
+\tag{70}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{dsn,1,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,L1,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,2,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消性能誘導基準）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,PV - CGS,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,CGS,b}'\)</span></dt><dd><p>築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）, MJ/年</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="id25">
+<h3>5.4 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,new}' = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right)
+\tag{71}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,1,H28ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right) \cdot 1.1
+\tag{72}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,new} = \sum_{u}^{}\left\{ \left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right) \cdot {BL}_{u} \right\}
+\tag{73}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,R6ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right)
+\tag{74}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,H28ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right) \cdot 1.1
+\tag{75}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,2,new} = \sum_{u}^{}\left\{ \left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right) \cdot B_{u} \right\}
+\tag{76}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,2,R4ext} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right)
+\tag{77}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,L1,new}'\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,\ u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,\ u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,\ u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,\ u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({BL}_{u}\)</span></dt><dd><p>用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,1,new,b}' = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right)
+\tag{78}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,1,H28ext,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right) \cdot 1.1
+\tag{79}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\({E'}_{std,L1,new,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,new,b} = \sum_{u}^{}\left\{ \left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right) \cdot {BL}_{u} \right\}
+\tag{80}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,R6ext,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right)
+\tag{81}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,b}\)</span>は次式で表される。ただし、建築物の用途に「共同住宅共用部」が含まれる場合は定義しない。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,H28ext,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right) \cdot 1.1
+\tag{82}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\({E'}_{std,2,new,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,2,new,b} = \sum_{u}^{}\left\{ \left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right) \cdot B_{u} \right\}
+\tag{83}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,2,R4ext,b}' = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right)
+\tag{84}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,\ b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,\ b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,\ b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,\ b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({BL}_{u}\)</span></dt><dd><p>用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+<section id="id26">
+<h2>6 一次エネルギー消費量<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<section id="id27">
+<h3>6.1 設計一次エネルギー消費量<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<p>設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,PV - CGS}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{T,PV - CGS} = E_{AC} + E_{V} + E_{L} + E_{HW} + E_{EV} - E_{PV} - E_{CGS} + E_{M}
+\tag{85}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量の合計（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,CGS}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{T,CGS} = E_{AC} + E_{V} + E_{L} + E_{HW} + E_{EV} - E_{CGS} + E_{M}
+\tag{86}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,PV - CGS}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,PV - CGS}' = E_{AC} + E_{V} + E_{L} + E_{HW} + E_{EV} - E_{PV} - E_{CGS}
+\tag{87}
+\end{equation*}\]</div>
+<p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,CGS}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,CGS}' = E_{AC} + E_{V} + E_{L} + E_{HW} + E_{EV} - E_{CGS}
+\tag{88}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{T,PV - CGS}\)</span></dt><dd><p>設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,CGS}\)</span></dt><dd><p>設計一次エネルギー消費量の合計（CGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,PV - CGS}'\)</span></dt><dd><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,CGS}'\)</span></dt><dd><p>設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{AC}\)</span></dt><dd><p>空気調和設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V}\)</span></dt><dd><p>機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L}\)</span></dt><dd><p>照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW}\)</span></dt><dd><p>給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{EV}\)</span></dt><dd><p>昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{CGS}\)</span></dt><dd><p>コージェネレーション設備による設計一次エネルギー消費量の削減量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{PV}\)</span></dt><dd><p>太陽光発電設備による設計一次エネルギー消費量の削減量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M}\)</span></dt><dd><p>その他の一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,PV - CGS,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{T,PV - CGS,b} = E_{AC,b} + E_{V,b} + E_{L,b} + E_{HW,b} + E_{EV,b} - E_{PV,b} - E_{CGS,b} + E_{M,b}
+\tag{89}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{T,CGS,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{T,CGS,b} = E_{AC,b} + E_{V,b} + E_{L,b} + E_{HW,b} + E_{EV,b} - E_{CGS,b} + E_{M,b}
+\tag{90}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,PV - CGS,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,PV - CGS,b}' = E_{AC,b} + E_{V,b} + E_{L,b} + E_{HW,b} + E_{EV,b} - E_{PV,b} - E_{CGS,b}
+\tag{91}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,CGS,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{dsn,CGS,b}' = E_{AC,b} + E_{V,b} + E_{L,b} + E_{HW,b} + E_{EV,b} - E_{CGS,b}
+\tag{92}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{T,PV - CGS,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{T,CGS,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量の合計（CGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,PV - CGS,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{dsn,CGS,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{AC,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{EV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{PV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の太陽光発電設備による設計一次エネルギー消費量の削減量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{CGS,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のコージェネレーション設備による設計一次エネルギー消費量の削減量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="id28">
+<h3>6.2 基準一次エネルギー消費量<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<p>基準一次エネルギー消費量の合計<span class="math notranslate nohighlight">\(E_{ST}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{ST} = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,u} + E_{SL,u} + E_{SHW,u} + E_{SEV,u} + E_{M,u} \right)
+\tag{93}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(E_{std}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std}' = \sum_{u}^{}\left( E_{SAC,u} + E_{SV,\ u} + E_{SL,\ u} + E_{SHW,\ u} + E_{SEV,\ u} \right)
+\tag{94}
+\end{equation*}\]</div>
+<p>空気調和設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SAC} = \sum_{u}^{}E_{SAC,u}
+\tag{95}
+\end{equation*}\]</div>
+<p>機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SV} = \sum_{u}^{}E_{SV,u}
+\tag{96}
+\end{equation*}\]</div>
+<p>照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SL} = \sum_{u}^{}E_{SL,u}
+\tag{97}
+\end{equation*}\]</div>
+<p>給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SHW} = \sum_{u}^{}E_{SHW,u}
+\tag{98}
+\end{equation*}\]</div>
+<p>昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SEV} = \sum_{u}^{}E_{SEV,u}
+\tag{99}
+\end{equation*}\]</div>
+<p>その他の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SM}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SM} = \sum_{u}^{}E_{M,u}
+\tag{100}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{ST}\)</span></dt><dd><p>基準一次エネルギー消費量の合計, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std}'\)</span></dt><dd><p>基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC}\)</span></dt><dd><p>空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV}\)</span></dt><dd><p>機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL}\)</span></dt><dd><p>照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW}\)</span></dt><dd><p>給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV}\)</span></dt><dd><p>昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SM}\)</span></dt><dd><p>その他の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計<span class="math notranslate nohighlight">\(E_{ST,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{ST,b} = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,u} + E_{SL,b,u} + E_{SHW,b,u} + E_{SEV,b,u} + E_{M,b,u} \right)
+\tag{101}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(E_{std,b}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,b}' = \sum_{u}^{}\left( E_{SAC,b,u} + E_{SV,b,\ u} + E_{SL,b,\ u} + E_{SHW,b,\ u} + E_{SEV,b,\ u} \right)
+\tag{102}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SAC,b} = \sum_{u}^{}E_{SAC,b,u}
+\tag{103}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SV,b} = \sum_{u}^{}E_{SV,b,u}
+\tag{104}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SL,b} = \sum_{u}^{}E_{SL,b,u}
+\tag{105}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SHW,b} = \sum_{u}^{}E_{SHW,b,u}
+\tag{106}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SEV,b} = \sum_{u}^{}E_{SEV,b,u}
+\tag{107}
+\end{equation*}\]</div>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SM,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{SM,b} = \sum_{u}^{}E_{M,b,u}
+\tag{108}
+\end{equation*}\]</div>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{ST,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{std,b}'\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の基準一次エネルギー消費量の合計（その他の一次エネルギー消費量を除く）, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SM,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{M,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+<section id="id29">
+<h2>7 <span class="del">計算に必要な項目</span><span class="ins">用途別BEI</span><a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<p><span class="ins">空気調和設備のBEI/AC<span class="math notranslate nohighlight">\(f_{BEI,AC}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,AC} = \frac{E_{AC}}{\sum_{u}^{}E_{SAC,u}}
+\tag{109}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,AC}\)</span></dt><dd><p>空気調和設備のBEI/AC, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{AC}\)</span></dt><dd><p>空気調和設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備のBEI/AC<span class="math notranslate nohighlight">\(f_{BEI,AC,b}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,AC,b} = \frac{E_{AC,b}}{\sum_{u}^{}E_{SAC,b,u}}
+\tag{110}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,AC,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備のBEI/AC, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{AC,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">機械換気設備のBEI/V<span class="math notranslate nohighlight">\(f_{BEI,V}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,V} = \frac{E_{V}}{\sum_{u}^{}E_{SV,u}}
+\tag{111}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,V}\)</span></dt><dd><p>機械換気設備のBEI/V, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V}\)</span></dt><dd><p>機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備のBEI/V<span class="math notranslate nohighlight">\(f_{BEI,V,b}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,V,b} = \frac{E_{V,b}}{\sum_{u}^{}E_{SV,b,u}}
+\tag{112}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,V,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備のBEI/V, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">照明設備のBEI/L<span class="math notranslate nohighlight">\(f_{BEI,L}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,L} = \frac{E_{L}}{\sum_{u}^{}E_{SL,u}}
+\tag{113}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,L}\)</span></dt><dd><p>照明設備のBEI/L, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L}\)</span></dt><dd><p>照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備のBEI/L<span class="math notranslate nohighlight">\(f_{BEI,L,b}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,L,b} = \frac{E_{L,b}}{\sum_{u}^{}E_{SL,b,u}}
+\tag{114}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,L,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備のBEI/L, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">給湯設備のBEI/HW<span class="math notranslate nohighlight">\(f_{BEI,HW}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,HW} = \frac{E_{HW}}{\sum_{u}^{}E_{SHW,u}}
+\tag{115}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,HW}\)</span></dt><dd><p>給湯設備のBEI/HW, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW}\)</span></dt><dd><p>給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備のBEI/HW<span class="math notranslate nohighlight">\(f_{BEI,HW,b}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,HW,b} = \frac{E_{HW,b}}{\sum_{u}^{}E_{SHW,b,u}}
+\tag{116}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,HW,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備のBEI/HW, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">昇降機のBEI/EV<span class="math notranslate nohighlight">\(f_{BEI,EV}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,EV} = \frac{E_{EV}}{\sum_{u}^{}E_{SEV,u}}
+\tag{117}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,EV}\)</span></dt><dd><p>昇降機のBEI/EV, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{EV}\)</span></dt><dd><p>昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,u}\)</span></dt><dd><p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機のBEI/EV<span class="math notranslate nohighlight">\(f_{BEI,EV,b}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEI,EV,b} = \frac{E_{EV,b}}{\sum_{u}^{}E_{SEV,b,u}}
+\tag{118}
+\end{equation*}\]</div>
+</div>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{BEI,EV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機のBEI/EV, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{EV,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SEV,b,u}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+</div>
+</section>
+<section id="id30">
+<h2><span class="ins">8 計算に必要な項目</span><a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
+<section id="id31">
+<h3><span class="del">7</span><span class="ins">8</span>.1 年間熱負荷係数（PAL*）の設計値<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
+<p>年間熱負荷係数（PAL*）の設計値<span class="math notranslate nohighlight">\(f_{PAL*,dsn}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の設計値<span class="math notranslate nohighlight">\(f_{PAL*,dsn,b}\)</span>は、第2章第2節で定義する。</p>
+</section>
+<section id="id32">
+<h3><span class="del">7</span><span class="ins">8</span>.2 年間熱負荷係数（PAL*）の基準値<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<p>年間熱負荷係数（PAL*）の基準値<span class="math notranslate nohighlight">\(f_{PAL*,std}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の年間熱負荷係数（PAL*）の基準値<span class="math notranslate nohighlight">\(f_{PAL*,std,b}\)</span>は、第2章第<span class="del">2</span><span class="ins">4</span>節で定義する。</p>
+</section>
+<section id="id33">
+<h3><span class="del">7</span><span class="ins">8</span>.3 空気調和設備の設計一次エネルギー消費量<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<p>空気調和設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{AC}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の空気調和設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{AC,b}\)</span>は、第2章第2節で定義する。</p>
+</section>
+<section id="id34">
+<h3><span class="del">7</span><span class="ins">8</span>.4 機械換気設備の設計一次エネルギー消費量<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
+<p>機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V,b}\)</span>は、第3章第2節で定義する。</p>
+</section>
+<section id="id35">
+<h3><span class="del">7</span><span class="ins">8</span>.5 照明設備の設計一次エネルギー消費量<a class="headerlink" href="#id35" title="Link to this heading">#</a></h3>
+<p>照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L,b}\)</span>は、第4章第2節で定義する。</p>
+</section>
+<section id="id36">
+<h3><span class="del">7</span><span class="ins">8</span>.6 給湯設備の設計一次エネルギー消費量<a class="headerlink" href="#id36" title="Link to this heading">#</a></h3>
+<p>給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW,b}\)</span>は、第5章第2節で定義する。</p>
+</section>
+<section id="id37">
+<h3><span class="del">7</span><span class="ins">8</span>.7 昇降機の設計一次エネルギー消費量<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
+<p>昇降機の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{EV}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の昇降機の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{EV,b}\)</span>は、第6章第2節で定義する。</p>
+</section>
+<section id="id38">
+<h3><span class="del">7</span><span class="ins">8</span>.8 太陽光発電設備による設計一次エネルギー消費量の削減量<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<p>太陽光発電設備の設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{PV}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の太陽光発電設備の設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{PV,b}\)</span>は、第7章第2節で定義する。</p>
+</section>
+<section id="id39">
+<h3><span class="del">7</span><span class="ins">8</span>.9 コージェネレーション設備による設計一次エネルギー消費量の削減量<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<p>コージェネレーション設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{CGS}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>のコージェネレーション設備による設計一次エネルギー消費量の削減量<span class="math notranslate nohighlight">\(E_{CGS,b}\)</span>は、第8章第2節で定義する。</p>
+</section>
+<section id="id40">
+<h3><span class="del">7</span><span class="ins">8</span>.10 空気調和設備の基準一次エネルギー消費量<a class="headerlink" href="#id40" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC,u}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の空気調和設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC,b,u}\)</span>は、第2章第4節で定義する。</p>
+</section>
+<section id="id41">
+<h3><span class="del">7</span><span class="ins">8</span>.11 機械換気設備の基準一次エネルギー消費量<a class="headerlink" href="#id41" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV,u}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV,b,u}\)</span>は、第3章第4節で定義する。</p>
+</section>
+<section id="id42">
+<h3><span class="del">7</span><span class="ins">8</span>.12 照明設備の基準一次エネルギー消費量<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL,u}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL,b,u}\)</span>は、第4章第4節で定義する。</p>
+</section>
+<section id="id43">
+<h3><span class="del">7</span><span class="ins">8</span>.13 給湯設備の基準一次エネルギー消費量<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW,u}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW,b,u}\)</span>は、第5章第4節で定義する。</p>
+</section>
+<section id="id44">
+<h3><span class="del">7</span><span class="ins">8</span>.14 昇降機の基準一次エネルギー消費量<a class="headerlink" href="#id44" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV,u}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>の昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV,b,u}\)</span>は、第6章第4節で定義する。</p>
+</section>
+<section id="id45">
+<h3><span class="del">7</span><span class="ins">8</span>.15 その他の一次エネルギー消費量<a class="headerlink" href="#id45" title="Link to this heading">#</a></h3>
+<p>その他の一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M}\)</span>、建築物の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M,u}\)</span>、建築物<span class="math notranslate nohighlight">\(b\)</span>のその他の一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M,b}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の用途<span class="math notranslate nohighlight">\(u\)</span>のその他の一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{M,b,u}\)</span>は、第9章第2節で定義する。</p>
+</section>
+<section id="id46">
+<h3><span class="del">7</span><span class="ins">8</span>.16 既存建築物の増改築を行う場合の増改築部分の床面積<a class="headerlink" href="#id46" title="Link to this heading">#</a></h3>
+<p>既存建築物の増改築を行う場合の増改築部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - part}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物の増改築を行う場合の増改築部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - part,b}\)</span>は、第10章で定義する。</p>
+</section>
+<section id="id47">
+<h3><span class="del">7</span><span class="ins">8</span>.17 既存建築物の増改築を行う場合の既存部分の床面積<a class="headerlink" href="#id47" title="Link to this heading">#</a></h3>
+<p>既存建築物の増改築を行う場合の既存部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - ext}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の既存建築物の増改築を行う場合の既存部分の床面積<span class="math notranslate nohighlight">\(A_{f,rnv - ext,b}\)</span>は、第10章で定義する。</p>
+</section>
+</section>
+<section id="a">
+<h2>付録A 建築物の用途<a class="headerlink" href="#a" title="Link to this heading">#</a></h2>
+<section id="a-1">
+<h3>A.1 建築物の用途<a class="headerlink" href="#a-1" title="Link to this heading">#</a></h3>
+<p>建築物の非住宅部分の用途は次に示す8通りである。</p>
+<ul class="simple">
+<li><p>事務所等</p></li>
+<li><p>ホテル等</p></li>
+<li><p>病院等</p></li>
+<li><p>百貨店等</p></li>
+<li><p>学校等</p></li>
+<li><p>飲食店等</p></li>
+<li><p>集会所等</p></li>
+<li><p>工場等</p></li>
+</ul>
+<p>建築物の住宅部分の用途は次に示す1通りである。</p>
+<ul class="simple">
+<li><p>共同住宅共用部</p></li>
+</ul>
+</section>
+<section id="a-2">
+<h3>A.2 建築物の用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<a class="headerlink" href="#a-2" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\({BL}_{u}\)</span>の割合は、表A.1に示される値とする。</p>
+<p>表A.1 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する<br />
+大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>建築物の用途</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\({BL}_{u}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>事務所等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.80\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ホテル等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.80\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>病院等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>百貨店等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.80\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>学校等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.80\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>飲食店等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>集会所等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.85\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>工場等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.75\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>※建築物の用途が共同住宅共用部の場合は定義しない。</p>
+</section>
+<section id="a-3">
+<h3>A.3 建築物の用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<a class="headerlink" href="#a-3" title="Link to this heading">#</a></h3>
+<p>建築物の用途<span class="math notranslate nohighlight">\(u\)</span>の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(B_{u}\)</span>の割合は、表A.2に示される値とする。</p>
+<p>表A.2 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する<br />
+誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>建築物の用途</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(B_{u}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>事務所等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ホテル等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>病院等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>百貨店等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>学校等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>飲食店等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>集会所等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>工場等</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>共同住宅共用部</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.8\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> このページでは
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2 計算に必要な項目と計算結果として得られる値</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2.1 計算に必要な項目</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2.2 計算結果として得られる値</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1) 用途別設計一次エネルギー消費量および合計値</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2) 用途別基準一次エネルギー消費量および合計値</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pal">3) 年間熱負荷係数（PAL*）基準の達成／非達成</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bpi">4) BPI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">5) 年間熱負荷係数（PAL*）</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">6) 一次エネルギー消費量基準の達成／非達成</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">7) 設計一次エネルギー消費量</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">8) 基準一次エネルギー消費量</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bei">9) BEI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">10) 設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">11) 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beibei">12) 既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEIおよび面積</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14"><span class="ins">13) （参考）用途別BEI</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pal-bpi">3 年間熱負荷係数（PAL*）基準の達成／非達成・BPI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">3.1 年間熱負荷係数（PAL*）基準の達成／非達成</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">3.2 BPI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">4 一次エネルギー消費量基準の達成／非達成および一次エネルギー消費量</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">4.1 一次エネルギー消費量基準の達成／非達成</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">4.2 設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">4.3 基準一次エネルギー消費量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">5 BEI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">5.1 既存建築物全体の評価を既存部分に特定のBEIを与えて評価を行う場合のBEIおよび面積</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">5.2 BEI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">5.3 設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">5.4 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">6 一次エネルギー消費量</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">6.1 設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">6.2 基準一次エネルギー消費量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">7 <span class="del">計算に必要な項目</span><span class="ins">用途別BEI</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30"><span class="ins">8 計算に必要な項目</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31"><span class="del">7</span><span class="ins">8</span>.1 年間熱負荷係数（PAL*）の設計値</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32"><span class="del">7</span><span class="ins">8</span>.2 年間熱負荷係数（PAL*）の基準値</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33"><span class="del">7</span><span class="ins">8</span>.3 空気調和設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34"><span class="del">7</span><span class="ins">8</span>.4 機械換気設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35"><span class="del">7</span><span class="ins">8</span>.5 照明設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36"><span class="del">7</span><span class="ins">8</span>.6 給湯設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37"><span class="del">7</span><span class="ins">8</span>.7 昇降機の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38"><span class="del">7</span><span class="ins">8</span>.8 太陽光発電設備による設計一次エネルギー消費量の削減量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39"><span class="del">7</span><span class="ins">8</span>.9 コージェネレーション設備による設計一次エネルギー消費量の削減量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40"><span class="del">7</span><span class="ins">8</span>.10 空気調和設備の基準一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41"><span class="del">7</span><span class="ins">8</span>.11 機械換気設備の基準一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42"><span class="del">7</span><span class="ins">8</span>.12 照明設備の基準一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43"><span class="del">7</span><span class="ins">8</span>.13 給湯設備の基準一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44"><span class="del">7</span><span class="ins">8</span>.14 昇降機の基準一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45"><span class="del">7</span><span class="ins">8</span>.15 その他の一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46"><span class="del">7</span><span class="ins">8</span>.16 既存建築物の増改築を行う場合の増改築部分の床面積</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47"><span class="del">7</span><span class="ins">8</span>.17 既存建築物の増改築を行う場合の既存部分の床面積</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a">付録A 建築物の用途</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1">A.1 建築物の用途</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2">A.2 建築物の用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3">A.3 建築物の用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0 を使用して作成されました。
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0 で構築されています。
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
