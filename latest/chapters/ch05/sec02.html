@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f9980d43" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a2711371" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=ac658e11"></script>
+    <script src="../../_static/documentation_options.js?v=c8aa5e55"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/translations.js?v=4755f45a"></script>
@@ -59,11 +59,11 @@
     <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/chapters/ch05/sec02.html" />
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
-    <link rel="next" title="この版での変更点（Ver.3.8）" href="../../changes.html" />
+    <link rel="next" title="この版での変更点（Ver.3.9）" href="../../changes.html" />
     <link rel="prev" title="第5章 給湯設備" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ja"/>
-  <meta name="docsearch:version" content="3.8" />
+  <meta name="docsearch:version" content="3.9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -178,7 +178,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.8）
+    この版での変更点（Ver.3.9）
   </a>
 </li>
 
@@ -312,7 +312,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.8）
+    この版での変更点（Ver.3.9）
   </a>
 </li>
 
@@ -473,8 +473,8 @@ graph inputs {
 </figcaption>
 </figure>
 <div class="indented docutils container">
-<p>(A) 室と給湯箇所は1対多の関係である。ある室において、基準設定仕様の設定が「有」の場合は、給湯箇所を指定することができない。基準設定仕様が「無」の場合は、1以上の給湯箇所が対応する。1つの給湯箇所が複数の給湯対象室を対象とすることはない。</p>
-<p>(B) 給湯機器と給湯箇所は1対多の関係である。1つの給湯機器に1以上の給湯箇所を接続することができる。1つの給湯箇所に複数の給湯機器が接続されることはない。</p>
+<p class="item"><span class="item-label">(A)</span>室と給湯箇所は1対多の関係である。ある室において、基準設定仕様の設定が「有」の場合は、給湯箇所を指定することができない。基準設定仕様が「無」の場合は、1以上の給湯箇所が対応する。1つの給湯箇所が複数の給湯対象室を対象とすることはない。</p>
+<p class="item"><span class="item-label">(B)</span>給湯機器と給湯箇所は1対多の関係である。1つの給湯機器に1以上の給湯箇所を接続することができる。1つの給湯箇所に複数の給湯機器が接続されることはない。</p>
 </div>
 </section>
 <section id="id5">
@@ -1449,9 +1449,9 @@ I_{SH,dh,i,d,t} = I_{dh,d,t} \cdot \frac{1 + \cos\left( \psi_{SH,slp,i} \right)}
 <h2>付録D 節湯器具による使用湯量削減率<a class="headerlink" href="#d" title="Link to this heading">#</a></h2>
 <p>給湯箇所<span class="math notranslate nohighlight">\(j\)</span>の節湯措置に応じて、節湯器具による使用湯量削減率を次のように定める。ここで取りうる節湯措置は以下の3種類である。これらの定義は第1節に記載する。</p>
 <div class="indented docutils container">
-<p>・「自動給湯栓」を設置する場合</p>
-<p>・「節湯B1（小流量吐水機構）」を設置する場合</p>
-<p>・いずれも設置しない場合</p>
+<p class="item dot"><span class="item-label dot">・</span>「自動給湯栓」を設置する場合</p>
+<p class="item dot"><span class="item-label dot">・</span>「節湯B1（小流量吐水機構）」を設置する場合</p>
+<p class="item dot"><span class="item-label dot">・</span>いずれも設置しない場合</p>
 </div>
 <p>「自動給湯栓」を設置する場合</p>
 <div class="math notranslate nohighlight">
@@ -2602,7 +2602,7 @@ V_{WS4,r,d} = V_{WS4,r} \cdot \varphi_{WS,r,d} \cdot A_{f,r}
        title="次ページ">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">次へ</p>
-        <p class="prev-next-title">この版での変更点（Ver.3.8）</p>
+        <p class="prev-next-title">この版での変更点（Ver.3.9）</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

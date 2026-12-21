@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="robots" content="noindex, nofollow">
+    <title>第1節 共通事項 &#8212; 非住宅建築物の計算仕様書</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a2711371" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=c8aa5e55"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'redline/v3.9/ch03/sec01';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/ees-specification-building/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/redline/v3.9/ch03/sec01.html" />
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="検索" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ja"/>
+  <meta name="docsearch:version" content="3.9" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">本文へスキップ</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>トップに戻る</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="バージョン警告"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">これはベータ版です。正式な計算仕様書は、<a href="https://www.kenken.go.jp/becc/building.html#1">建築研究所のサイト（BECC）</a>で公開している PDF です。</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="サイトナビゲーション">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">非住宅建築物の計算仕様書</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changes.html">
+    この版での変更点（Ver.3.9）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="このページでは">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch03/index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../chapters/ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changes.html">
+    この版での変更点（Ver.3.9）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">サイドバーを閉じる</span>
+  <span class="pst-expand-sidebar-label">サイドバーを開く</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="セクションナビゲーション">
+  <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">第3章 機械換気設備</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#"><span class="ins">第1節 共通事項</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sec02.html">第2節 標準入力法</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="パンくずリスト" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="ホーム">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="ins">第1節 共通事項</span></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1><span class="ins">第1節 共通事項</span><a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="redline-legend admonition">
+<p class="admonition-title">見え消しの見方</p>
+<p>Ver.3.8 から Ver.3.9 への変更を示す。<span class="ins">赤字（下線）</span>は追加・変更した箇所、<span class="del">赤の取り消し線</span>は削除した箇所。数式や表全体が変わった場合は、左に赤い線の付いた枠で示す。</p>
+</div>
+<section id="id2">
+<h2><span class="ins">1 概要</span><a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><span class="ins">本節では、標準入力法・モデル建物法・モデル建物法（小規模版）において共通の事項について解説する。</span></p>
+</section>
+<section id="id3">
+<h2><span class="ins">2 引用規格</span><a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p><span class="ins">JIS B8330:2000 送風機の試験及び検査方法</span></p>
+<p><span class="ins">JIS C9603:2006 換気扇</span></p>
+<p><span class="ins">JIS C4212:2000 高効率低圧三相かご形誘導電動機</span></p>
+<p><span class="ins">JIS C4213:2014 低圧三相かご形誘導電動機―低圧トップランナーモータ</span></p>
+</section>
+<section id="id4">
+<h2><span class="ins">3 評価の対象として扱う機器</span><a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<div class="redline-block redline-ins docutils container">
+<div class="indented docutils container">
+<p class="item"><span class="item-label">a)</span>主として排熱、除湿または脱臭を目的として、外気を室内に給気するためもしくは室内空気を室外に排気するためまたは室内空気の移動を促進するために設けられる送風機。空調対象室に設置された外気を取り入れるための送風機は、機械換気設備とはせず空気調和設備として扱う。例えば、パッケージ型空調機等と併用される全熱交換型換気設備は、外気を取り入れるための設備であるため空気調和設備とする。非空調室の外気導入用換気は機械換気設備として評価対象とする。ただし、モデル建物法においては、単位外気導入量あたりの電動機出力（W/(m<sup>3</sup>/h)）を算出し、これを指標として評価を行っているため、サーキュレーターや天井カセット型エアコン等の室内機ファンなど、外気の給気や排気に直接関わらない送風機は入力の対象としない。外気導入用ダクトの途中に設置されるブースターファン等については入力の対象とする。</p>
+<p class="item"><span class="item-label">b)</span>モデル建物法では、単相の送風機については入力を省略してもよい。</p>
+<p class="item"><span class="item-label">c)</span>電気室やエレベータ機械室などのように、一般に機械換気設備により排熱するところを、機械換気設備を設けずに（もしくは機械換気設備と併用して）冷房することで代替する際の冷房設備。ただし、モデル建物法においては、給気と排気のための送風機動力のみを入力対象とする（給気を冷却あるいは加熱するための機器等については入力の対象としない。）。モデル建物法においては、「電気室」に設置された冷房設備及び機械換気設備は入力の対象としない。</p>
+<p class="item"><span class="item-label">d)</span>厨房については、給気空気を冷却あるいは加熱するためのエネルギーは評価対象外とし、厨房の給気、排気、循環用の送風機動力（空気循環用送風機も含む）のみを評価対象とする。</p>
+<p class="item"><span class="item-label">e)</span>建築基準法で階数算入対象とならない塔屋について、当該塔屋が機械室であり機械換気設備が設置される場合は、機械換気設備の仕様を入力して評価をすることが必要となる。</p>
+<p class="item"><span class="item-label">f)</span>駐車場について、入力の対象とするのは「屋内駐車場」のみとする。ここで、第１種換気設備が設置されているものを「屋内駐車場」とし、それ以外であれば「屋外駐車場」として扱う。</p>
+</div>
+</div>
+</section>
+<section id="id5">
+<h2><span class="ins">4 評価の対象として扱わない機器</span><a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<div class="redline-block redline-ins docutils container">
+<div class="indented docutils container">
+<p class="item"><span class="item-label">a)</span>実験室などにおける局所換気設備（スクラバー、ドラフトチャンバー等）</p>
+<p class="item"><span class="item-label">b)</span>常時運転されない送風機。非常用発電機室の送風機、会議室に設置されるタバコの煙を排気するための送風機、排煙機等。常時運転されないとは、年間稼働時間が50時間程度（1週間に1時間程度）以下であるものを目安とする。</p>
+</div>
+</div>
+</section>
+<section id="id6">
+<h2><span class="ins">5 入力項目の定義</span><a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3><span class="ins">5.1 室と換気送風機の接続の種類および室と換気代替空調機の接続の種類</span><a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p><span class="ins">「給気」、「排気」、「循環」、又は「空調」から選択する。</span></p>
+<p><span class="ins">「給気」は給気送風機を設置する場合、「排気」は排気送風機を設置する場合、「循環」は空気の拡散用の循環送風機を設置する場合、「空調」は電気室等の発熱のある室を空調機により冷房を行う場合に適用する。</span></p>
+<p><span class="ins">電気室などの変圧器発熱負荷処理としてパッケージ型空調機を使用するなど、冷房を行う場合は「空調」とする。</span></p>
+<p><span class="ins">厨房の調理器具からの発熱負荷処理空調機は「循環」、厨房給気の外気処理空調機は「給気」、厨房の排気送風機は「排気」とする。</span></p>
+<p><span class="ins">この値は、一次エネルギー消費量の算出には用いられないが、審査者図面と照合する際に必要となるため、必ず指定する。</span></p>
+</section>
+<section id="id8">
+<h3><span class="ins">5.2 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の送風量</span><a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p><span class="ins">給排気送風機の設計風量または定格風量（単位：m<sup>3</sup>/h）である。整数とする。</span></p>
+</section>
+<section id="id9">
+<h3><span class="ins">5.3 換気送風機の電動機出力</span><a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気送風機の電動機出力（単位：kW）は、以下の値とする。</span></p>
+<ul class="simple">
+<li><p><span class="ins">JIS B8330:2000「送風機の試験及び検査方法」で規定された「電動機出力」</span></p></li>
+<li><p><span class="ins">JIS B8330:2000「送風機の試験及び検査方法」で規定された「電動機出力」（製造者が定める最大風量条件下の値）に電動機効率（<span class="math notranslate nohighlight">\(0.75\)</span>）を乗じた値</span></p></li>
+<li><p><span class="ins">JIS C9603:2006「換気扇」で規定された「消費電力」に電動機効率（<span class="math notranslate nohighlight">\(0.75\)</span>）を乗じた値</span></p></li>
+</ul>
+<p><span class="ins">電動機直動形については、電動機出力ではなく消費電力が図面に記載されることが多いため、記載された消費電力に電動機効率（<span class="math notranslate nohighlight">\(0.75\)</span>）を乗じた値とすることができる。ただし、電動機出力を消費電力から計算した場合はその旨を明記すること。</span></p>
+<p><span class="ins">本評価方法では、電動機効率を一律<span class="math notranslate nohighlight">\(0.75\)</span>としている。従って、上式で算出した値を入力すれば、カタログ等に記載されている定格消費電力の値で一次エネルギー消費量を算出することとなる。</span></p>
+<p><span class="ins">大規模建築物の熱源機械室等、天井が高い空間のための機械換気設備については、当面の間、次式で仮想的な電動機定格出力を算出し、この値を入力してもよいものとする。次式の補正を行った場合はその旨を明記すること。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{P'}_{V,fan} = P_{V,fan} \cdot \frac{H_{std}}{H}
+\tag{1}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\({P'}_{V,fan}\)</span></dt><dd><p>天井高補正をした換気送風機の電動機出力, W</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{V,fan}\)</span></dt><dd><p>換気送風機の電動機出力, W</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(H_{std}\)</span></dt><dd><p>機械換気設備の基準一次エネルギー消費量を決定した際に想定した天井高, m</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(H\)</span></dt><dd><p>当該換気対象室の天井高, m</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">である。機械換気設備の基準一次エネルギー消費量を決定した際に想定した天井高<span class="math notranslate nohighlight">\(H_{std}\)</span>は<span class="math notranslate nohighlight">\(2.7\)</span>mとする。</span></p>
+<p><span class="ins">機械換気設備の基準一次エネルギー消費量を決定した際に想定した天井高<span class="math notranslate nohighlight">\(H_{std}\)</span>（<span class="math notranslate nohighlight">\(= 2.7\)</span>m）と当該換気対象室の天井高に大きな差がある場合は、換気設備の性能以外の要素が要因となって厳しい評価となるため、これを回避するために、当面の間、電動機定格出力を補正してもよいこととする。</span></p>
+</section>
+<section id="id10">
+<h3><span class="ins">5.4 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の高効率電動機の有無</span><a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気送風機の電動機がJIS C4212:2000「高効率低圧三相かご形誘導電動機」又はJIS C4213:2014「低圧三相かご形誘導電動機―低圧トップランナーモータ」に準拠している場合、換気送風機の高効率電動機の有無を「有」とする。採用されていない場合は「無」とする。</span></p>
+</section>
+<section id="id11">
+<h3><span class="ins">5.5 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機のインバータの有無</span><a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気送風機にインバータが設置されている場合（自動制御が行われておらず固定周波数で運用する場合（施工後の風量調整のためにインバータを使用する場合）も含む）、換気送風機のインバータの有無を「有」とする。設置されていない場合は「無」とする。</span></p>
+</section>
+<section id="id12">
+<h3><span class="ins">5.6 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の送風量制御の種類</span><a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気送風機の送風量制御の種類として、「CO・CO<sub>2</sub>濃度制御」と「温度制御」を評価する。</span></p>
+<p><span class="ins">駐車場などにおいてCO濃度やCO<sub>2</sub>濃度により送風機制御を行っている場合、換気送風機の送風量制御の種類は「CO・CO<sub>2</sub>濃度制御」とする。</span></p>
+<p><span class="ins">電気室などにおいて室内温度により送風機制御を行っている場合、換気送風機の送風量制御の種類は「温度制御」とする。</span></p>
+<p><span class="ins">上記以外の場合は、換気送風機の送風量制御の種類は「無」とする。</span></p>
+</section>
+<section id="id13">
+<h3><span class="ins">5.7 換気代替空調機の対象室の用途</span><a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<p><span class="ins">電気室（それに準じる室を含む）、機械室（それに準じる室を含む）、エレベータ機械室（それに準じる室を含む）、又は「その他」のいずれかとする。</span></p>
+</section>
+<section id="id14">
+<h3><span class="ins">5.8 換気代替空調機の必要冷却能力</span><a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気代替空調機の定格冷却能力または設計図の機器リストに記載された必要冷却能力（単位：kW）である。</span></p>
+<p><span class="ins">設置される機器の能力に余裕を見込んでいる場合は、別途、必要とされる能力を算出し、この値を採用してもよい。例えば故障時の対応として必要冷房能力100％の機器が2台設置されている場合は、1台分の能力を採用してもよい。エレベータ機械室については、昇降機メーカー等が算出した設計発熱量を用いても良い。ただし、この必要能力の算出根拠は別途示す必要がある。</span></p>
+<p><span class="ins">必要冷却能力の具体的算出方法を付録Aに示す。</span></p>
+</section>
+<section id="id15">
+<h3><span class="ins">5.9 換気代替空調機の熱源効率（一次エネルギー換算）</span><a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p><span class="ins">熱源システム効率（熱源機本体、一次ポンプ、蓄熱関係ポンプ、冷却水ポンプ、冷却塔等のエネルギー消費量すべてを考慮したシステム効率）を一次エネルギー換算した値であり、次式で表される。</span></p>
+<p><span class="ins">パッケージ型空調機の場合</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\eta_{Vac,ref} = \frac{q_{PAC,rtd}}{P_{PAC,rtd}}
+\tag{2}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">電気式熱源の場合</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\eta_{Vac,ref} = \frac{q_{Vac,ref,rtd}}{P_{Vac,ref,rtd}} \cdot \frac{f_{prim,e}}{3600}
+\tag{3}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(\eta_{Vac,ref}\)</span></dt><dd><p>換気代替空調機の熱源効率（一次エネルギー換算）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(q_{PAC,rtd}\)</span></dt><dd><p>パッケージ型空調機の定格冷却能力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{PAC,rtd}\)</span></dt><dd><p>パッケージ型空調機の室外機のエネルギー消費量（圧縮機、熱交換ファン等のエネルギー消費量の合計）（一次）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(q_{EH,rtd}\)</span></dt><dd><p>電気式熱源の定格冷却能力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{EH,rtd}\)</span></dt><dd><p>電気式熱源の定格消費電力（二次）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">である。</span></p>
+</section>
+<section id="id16">
+<h3><span class="ins">5.10 換気代替空調機に付属するポンプの電動機定格出力</span><a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気代替空調機に付属するポンプの電動機定格出力（単位：kW）である。</span></p>
+<p><span class="ins">中央熱源方式の場合、二次冷水ポンプの電動機定格出力とする。二次冷水ポンプが他の空調機と兼用の場合は、当該空調機分のみを入力する（二次冷水ポンプの電動機出力を各空調機の冷却能力で按分する）。</span></p>
+<p><span class="ins">換気代替空調機がパッケージ型空調機の場合は「0」とする。</span></p>
+</section>
+<section id="id17">
+<h3><span class="ins">5.11 換気代替空調機の年平均負荷率</span><a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気代替空調機の年間平均負荷率は、換気代替空調機の対象室の用途に応じて予め定められた値を用いる。ただし、換気代替空調機の対象室の用途が「電気室」の場合、「電気室における換気代替空調機の必要冷却能力及び年間平均負荷率に関する任意評定ガイドライン」に定める方法により算定された値を用いてもよい。</span></p>
+</section>
+<section id="id18">
+<h3><span class="ins">5.12 換気代替空調機に付属する送風機又は併設される換気送風機の種類</span><a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p><span class="ins">換気代替空調機に付属する送風機又は併設される換気送風機の種類は以下の種類のいずれかとする。</span></p>
+<p><span class="ins">・「空調」：換気代替空調機に属し、冷熱を供給するための送風機</span></p>
+<p><span class="ins">・「給気」：換気代替空調機と同じ室に併設され連動して動く送風機のうち給気が主な役割であるもの</span></p>
+<p><span class="ins">・「排気」：換気代替空調機と同じ室に併設され連動して動く送風機のうち排気が主な役割であるもの</span></p>
+<p><span class="ins">・「循環」：換気代替空調機と同じ室に併設され連動して動く送風機のうち空気の循環が主な役割であるもの</span></p>
+</section>
+</section>
+<section id="a">
+<h2><span class="ins">付録A 電気室における換気代替空調機の必要冷却能力の算出方法</span><a class="headerlink" href="#a" title="Link to this heading">#</a></h2>
+<p><span class="ins">換気代替空調機の必要冷却能力について、予備機を設置する場合は、設計図の機器リストに予備機であることを明示したうえで、予備機を除く機器の定格冷却能力の合計値（又は必要冷却能力）を採用できる。</span></p>
+<p><span class="ins">本付録では、必要冷却能力の算出方法を示す。ただし、明確に算出過程及び根拠を提示できる場合は、ここで示す方法以外の方法によって求めた必要冷却能力を使用してもよい。</span></p>
+<section id="a-1">
+<h3><span class="ins">A.1 必要冷却能力</span><a class="headerlink" href="#a-1" title="Link to this heading">#</a></h3>
+<p><span class="ins">必要冷却能力<span class="math notranslate nohighlight">\(q\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+q = 0.15H + 0.85H \cdot r_{L}^{2}
+\tag{1}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(q\)</span></dt><dd><p>必要冷却能力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(H\)</span></dt><dd><p>電気室の発熱量, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{L}\)</span></dt><dd><p>想定平均負荷率, -</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">である。式中の係数<span class="math notranslate nohighlight">\(0.15\)</span>は無負荷損率である。</span></p>
+</section>
+<section id="a-2">
+<h3><span class="ins">A.2 電気室の発熱量</span><a class="headerlink" href="#a-2" title="Link to this heading">#</a></h3>
+<p><span class="ins">電気室の発熱量<span class="math notranslate nohighlight">\(H\)</span>は最大発熱量（負荷率が100%の時の値）とし、変圧器容量から次表等に基づき計算する。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id19">
+<caption><span class="caption-text">表1 特定機器対応第1種変圧器の発熱量（単位：kW）</span><a class="headerlink" href="#id19" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="2" rowspan="2"></th>
+<th class="head" colspan="9"><p>変圧器容量, kVA</p></th>
+</tr>
+<tr class="row-even"><th class="head"><p>20</p></th>
+<th class="head"><p>30</p></th>
+<th class="head"><p>50</p></th>
+<th class="head"><p>75</p></th>
+<th class="head"><p>100</p></th>
+<th class="head"><p>150</p></th>
+<th class="head"><p>200</p></th>
+<th class="head"><p>300</p></th>
+<th class="head"><p>500</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td rowspan="2"><p>油入</p></td>
+<td><p>単相</p></td>
+<td><p>0.4</p></td>
+<td><p>0.6</p></td>
+<td><p>0.9</p></td>
+<td><p>1.1</p></td>
+<td><p>1.5</p></td>
+<td><p>2.1</p></td>
+<td><p>2.7</p></td>
+<td><p>3.7</p></td>
+<td><p>−</p></td>
+</tr>
+<tr class="row-even"><td><p>三相</p></td>
+<td><p>0.5</p></td>
+<td><p>0.7</p></td>
+<td><p>1.2</p></td>
+<td><p>1.4</p></td>
+<td><p>1.7</p></td>
+<td><p>2.5</p></td>
+<td><p>3.1</p></td>
+<td><p>4.4</p></td>
+<td><p>6.6</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>モールド</p></td>
+<td><p>単相</p></td>
+<td><p>0.6</p></td>
+<td><p>0.7</p></td>
+<td><p>1.0</p></td>
+<td><p>1.4</p></td>
+<td><p>1.7</p></td>
+<td><p>2.3</p></td>
+<td><p>2.8</p></td>
+<td><p>4.0</p></td>
+<td><p>−</p></td>
+</tr>
+<tr class="row-even"><td><p>三相</p></td>
+<td><p>0.8</p></td>
+<td><p>1.1</p></td>
+<td><p>1.4</p></td>
+<td><p>1.9</p></td>
+<td><p>2.2</p></td>
+<td><p>2.9</p></td>
+<td><p>3.5</p></td>
+<td><p>4.7</p></td>
+<td><p>6.6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span class="ins">出典：国土交通省大臣官房官庁営繕部設備・環境課監修「建築設備設計基準（平成27年版）」の第4編空気調和設備, 第4章換気設備, 表5-3「特定機器対応第1種変圧器の発熱量H」</span></p>
+</section>
+<section id="a-3">
+<h3><span class="ins">A.3 想定平均負荷率</span><a class="headerlink" href="#a-3" title="Link to this heading">#</a></h3>
+<p><span class="ins">想定平均負荷率<span class="math notranslate nohighlight">\(r_{L}\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{L} = \frac{P}{Q}
+\tag{2}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(r_{L}\)</span></dt><dd><p>想定平均負荷率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P\)</span></dt><dd><p>想定契約電力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(Q\)</span></dt><dd><p>副電気室の合計変圧器容量, kW</p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">である。</span></p>
+</section>
+<section id="a-4">
+<h3><span class="ins">A.4 想定契約電力</span><a class="headerlink" href="#a-4" title="Link to this heading">#</a></h3>
+<p><span class="ins">想定契約電力<span class="math notranslate nohighlight">\(P\)</span>は次式で表される。</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+P = p \cdot A
+\tag{3}
+\end{equation*}\]</div>
+</div>
+<p><span class="ins">ここで、</span></p>
+<div class="redline-block redline-ins docutils container">
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(P\)</span></dt><dd><p>想定契約電力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(p\)</span></dt><dd><p>単位床面積あたりの契約電力平均値, kW/m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A\)</span></dt><dd><p>計算対象建物の延べ面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+</div>
+<p><span class="ins">である。単位床面積あたりの契約電力平均値は、「建築設備士2009年12月号建築設備情報年鑑」によれば<span class="math notranslate nohighlight">\(0.0812\)</span> kW/m<sup>2</sup>であるため、ここでは<span class="math notranslate nohighlight">\(0.082\)</span> kW/m<sup>2</sup>とする。</span></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> このページでは
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2"><span class="ins">1 概要</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3"><span class="ins">2 引用規格</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4"><span class="ins">3 評価の対象として扱う機器</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5"><span class="ins">4 評価の対象として扱わない機器</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6"><span class="ins">5 入力項目の定義</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7"><span class="ins">5.1 室と換気送風機の接続の種類および室と換気代替空調機の接続の種類</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8"><span class="ins">5.2 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の送風量</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9"><span class="ins">5.3 換気送風機の電動機出力</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10"><span class="ins">5.4 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の高効率電動機の有無</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11"><span class="ins">5.5 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機のインバータの有無</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12"><span class="ins">5.6 換気送風機・換気代替空調機に付属する送風機・換気代替空調機に併設される送風機の送風量制御の種類</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13"><span class="ins">5.7 換気代替空調機の対象室の用途</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14"><span class="ins">5.8 換気代替空調機の必要冷却能力</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15"><span class="ins">5.9 換気代替空調機の熱源効率（一次エネルギー換算）</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16"><span class="ins">5.10 換気代替空調機に付属するポンプの電動機定格出力</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17"><span class="ins">5.11 換気代替空調機の年平均負荷率</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18"><span class="ins">5.12 換気代替空調機に付属する送風機又は併設される換気送風機の種類</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a"><span class="ins">付録A 電気室における換気代替空調機の必要冷却能力の算出方法</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1"><span class="ins">A.1 必要冷却能力</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2"><span class="ins">A.2 電気室の発熱量</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3"><span class="ins">A.3 想定平均負荷率</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-4"><span class="ins">A.4 想定契約電力</span></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0 を使用して作成されました。
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0 で構築されています。
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

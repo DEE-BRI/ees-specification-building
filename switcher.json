@@ -1,9 +1,14 @@
 [
   {
-    "name": "Ver.3.8（最新版）",
+    "name": "Ver.3.9（最新版）",
     "version": "latest",
     "url": "/ees-specification-building/latest/",
     "preferred": true
+  },
+  {
+    "name": "Ver.3.8",
+    "version": "3.8",
+    "url": "/ees-specification-building/v3.8/"
   },
   {
     "name": "Ver.3.7",

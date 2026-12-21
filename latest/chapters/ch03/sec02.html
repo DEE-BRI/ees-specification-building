@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f9980d43" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a2711371" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=ac658e11"></script>
+    <script src="../../_static/documentation_options.js?v=c8aa5e55"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/translations.js?v=4755f45a"></script>
@@ -60,10 +60,10 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
     <link rel="next" title="第4章 照明設備" href="../ch04/index.html" />
-    <link rel="prev" title="第3章 機械換気設備" href="index.html" />
+    <link rel="prev" title="第1節 共通事項" href="sec01.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ja"/>
-  <meta name="docsearch:version" content="3.8" />
+  <meta name="docsearch:version" content="3.9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -178,7 +178,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.8）
+    この版での変更点（Ver.3.9）
   </a>
 </li>
 
@@ -312,7 +312,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.8）
+    この版での変更点（Ver.3.9）
   </a>
 </li>
 
@@ -379,6 +379,7 @@
      aria-label="セクションナビゲーション">
   <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sec01.html">第1節 共通事項</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">第2節 標準入力法</a></li>
 </ul>
 </div>
@@ -476,10 +477,10 @@ graph inputs {
 </figcaption>
 </figure>
 <div class="indented docutils container">
-<p>(A) 換気送風機と室とは多対多の関係である。１つの室を0以上の複数の換気送風機に分担させることができる。ただし、基準設定仕様を設定する室に対しては換気送風機を指定することができない。また、1つの換気送風機は1以上の複数の室を分担することができる。</p>
-<p>(B) 換気代替空調機と室とは多対多の関係である。1つの室を0以上の複数の換気代替空調機に分担させることができる。また、1つの換気代替空調機は1以上の複数の室を分担することができる。</p>
-<p>(C) 換気代替空調機と換気代替空調機に付属する送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に付属する送風機を持つ。</p>
-<p>(D) 換気代替空調機と（換気代替空調機に併設され連動して動く）換気送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に併設する換気送風機を持つ。</p>
+<p class="item"><span class="item-label">(A)</span>換気送風機と室とは多対多の関係である。１つの室を0以上の複数の換気送風機に分担させることができる。ただし、基準設定仕様を設定する室に対しては換気送風機を指定することができない。また、1つの換気送風機は1以上の複数の室を分担することができる。</p>
+<p class="item"><span class="item-label">(B)</span>換気代替空調機と室とは多対多の関係である。1つの室を0以上の複数の換気代替空調機に分担させることができる。また、1つの換気代替空調機は1以上の複数の室を分担することができる。</p>
+<p class="item"><span class="item-label">(C)</span>換気代替空調機と換気代替空調機に付属する送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に付属する送風機を持つ。</p>
+<p class="item"><span class="item-label">(D)</span>換気代替空調機と（換気代替空調機に併設され連動して動く）換気送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に併設する換気送風機を持つ。</p>
 </div>
 </section>
 <section id="id5">
@@ -495,7 +496,7 @@ graph inputs {
 </section>
 <section id="id8">
 <h4>3) 基準設定仕様の設定<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
-<p>基準設定仕様の設定の有無を表す。「設定する」又は「設定しない」のいずれかの値とする。基準設定仕様を設定する場合は、「3. 基準設定仕様の適用」節で示す方法により仮想的に換気送風機がその室に設置されたものとして計算を行う。</p>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定の有無を表す。「設定する」又は「設定しない」のいずれかの値とする。基準設定仕様を設定する場合は、「3. 基準設定仕様の適用」節で示す方法により仮想的に換気送風機がその室に設置されたものとして計算を行う。</p>
 </section>
 </section>
 <section id="id9">
@@ -526,7 +527,7 @@ graph inputs {
 </section>
 <section id="id16">
 <h4>7) 送風量制御の種類<a class="headerlink" href="#id16" title="Link to this heading">#</a></h4>
-<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,vc,i}\)</span>である。「CO・CO~2~濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,vc,i}\)</span>である。「CO・CO<sub>2</sub>濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
 </section>
 <section id="id17">
 <h4>8) 換気代替空調機との連動の有無<a class="headerlink" href="#id17" title="Link to this heading">#</a></h4>
@@ -596,13 +597,13 @@ graph inputs {
 </section>
 <section id="id34">
 <h4>7) 送風量制御の種類<a class="headerlink" href="#id34" title="Link to this heading">#</a></h4>
-<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,vc,attch,j,k}\)</span>である。「CO・CO~2~濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,vc,attch,j,k}\)</span>である。「CO・CO<sub>2</sub>濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
 </section>
 </section>
 </section>
 <section id="id35">
 <h2>3 基準設定仕様の適用<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
-<p>室<span class="math notranslate nohighlight">\(r\)</span>に基準設定仕様の換気送風機を設置するが選択された場合は、本付録で計算される値で構成される基準設定仕様で構成される換気送風機を（入力された）換気送風機に追加して評価する。</p>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定が「設定する」の場合、本節で示す基準設定仕様で構成される換気送風機を（入力された）換気送風機に追加して評価する。</p>
 <figure class="align-center" id="id53">
 <div class="graphviz"><object data="../../_images/graphviz-369b2e647e3bfe209cfffea3b2093c06d817ca79.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">// 図1 基準設定仕様で構成される換気送風機の追加（第3章 第2節 3）。Word の図をテキストで描き直したもの。
@@ -625,6 +626,7 @@ graph standard_fan {
 <p><span class="caption-text">図1 基準設定仕様で構成される換気送風機の追加</span><a class="headerlink" href="#id53" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の名称は、基準設定仕様でない場合は入力された値とし、基準設定仕様の場合は順番に「基準設定仕様1」、「基準設定仕様2」・・・とする。</p>
 <p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量<span class="math notranslate nohighlight">\(V_{fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力<span class="math notranslate nohighlight">\(P_{V,fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{V,fan,hieff,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無<span class="math notranslate nohighlight">\(B_{V,fan,ivt,i}\)</span>、及び換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\(T_{V,fan,vc,i}\)</span>は、次式で表される。</p>
 <p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が基準設定仕様でない場合</p>
 <div class="amsmath math notranslate nohighlight">
@@ -880,6 +882,7 @@ E_{Vac,fan,attch,j} = \sum_{k}^{}{\left( \frac{{\widehat{P}}_{Vac,fan,rated,attc
 r_{V,e,i,b} = \frac{\sum_{r}^{}A_{f,i,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,i,r,b}}}
 \tag{8}
 \end{equation*}\]</div>
+<p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
 <dt><span class="math notranslate nohighlight">\(r_{V,e,i,b}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
@@ -888,12 +891,14 @@ r_{V,e,i,b} = \frac{\sum_{r}^{}A_{f,i,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,i,r,b}}}
 </dd>
 </dl>
 </div>
+<p>である。</p>
 <p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数<span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 r_{Vac,e,j,b} = \frac{\sum_{r}^{}A_{f,j,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,j,r,b}}}
 \tag{9}
 \end{equation*}\]</div>
+<p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
 <dt><span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
@@ -902,6 +907,7 @@ r_{Vac,e,j,b} = \frac{\sum_{r}^{}A_{f,j,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,j,r,b}
 </dd>
 </dl>
 </div>
+<p>である。</p>
 <p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積<span class="math notranslate nohighlight">\(A_{f,i,r,b}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積<span class="math notranslate nohighlight">\(A_{f,j,r,b}\)</span>は、第10章で計算される。なお、室<span class="math notranslate nohighlight">\(r\)</span>は1つの建築物にのみ属し、複数の建築物に属することはない。従って、ある室<span class="math notranslate nohighlight">\(r\)</span>が与えられた場合に面積が計上される建築物<span class="math notranslate nohighlight">\(b\)</span>は1つだけであり、<span class="math notranslate nohighlight">\(\left. \ A_{f,i,r,b} \right|_{i = given,r = given} &gt; 0\)</span>を満たす<span class="math notranslate nohighlight">\(b\)</span>は必ず1である。</p>
 </section>
 <section id="id45">
@@ -958,7 +964,7 @@ f_{ctrl} = f_{ctrl,hieff} \cdot f_{ctrl,ivt} \cdot f_{ctrl,vc}
 <p>である。</p>
 <p>換気送風機の高効率電動機の有無によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,hieff}\)</span>は、換気送風機の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{hieff}\)</span>が「有」の場合は<span class="math notranslate nohighlight">\(0.95\)</span>とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
 <p>換気送風機のインバータの有無によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,ivt}\)</span>は、換気送風機のインバータの有無<span class="math notranslate nohighlight">\(B_{ivt}\)</span>が「有」の場合は<span class="math notranslate nohighlight">\(0.6\)</span>とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
-<p>換気送風機の送風量制御の種類によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,vc}\)</span>は、換気送風機の送風量制御の種類<span class="math notranslate nohighlight">\(T_{vc}\)</span>が「CO・CO~2~濃度制御」の場合は<span class="math notranslate nohighlight">\(0.6\)</span>、「温度制御」の場合は<span class="math notranslate nohighlight">\(0.7\)</span>、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+<p>換気送風機の送風量制御の種類によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,vc}\)</span>は、換気送風機の送風量制御の種類<span class="math notranslate nohighlight">\(T_{vc}\)</span>が「CO・CO<sub>2</sub>濃度制御」の場合は<span class="math notranslate nohighlight">\(0.6\)</span>、「温度制御」の場合は<span class="math notranslate nohighlight">\(0.7\)</span>、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
 </section>
 </section>
 <section id="b">
@@ -2178,6 +2184,7 @@ V_{Vac,oacool,j} = \frac{1000 \cdot {\widehat{q}}_{Vac,ref,j}}{0.33 \cdot \left(
 {\dot{P}}_{V,fan,i} = p_{V,fan,default,i} \cdot A_{f,r}
 \tag{2}
 \end{equation*}\]</div>
+<p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
 <dt><span class="math notranslate nohighlight">\({\dot{V}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（基準設定仕様）, m<sup>3</sup>/h</p>
@@ -2192,6 +2199,7 @@ V_{Vac,oacool,j} = \frac{1000 \cdot {\widehat{q}}_{Vac,ref,j}}{0.33 \cdot \left(
 </dd>
 </dl>
 </div>
+<p>である。</p>
 <p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の基準設定換気風量<span class="math notranslate nohighlight">\(v_{V,fan,default,i}\)</span>、及び基準設定送風機軸動力<span class="math notranslate nohighlight">\(p_{v,fan,default}\)</span>は、室用途に応じて表1の基準設定送風機軸動力とする。表に無い室用途については、該当する室用途に応じた換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,i,r}\)</span>が<span class="math notranslate nohighlight">\(0\)</span>時間であるため、基準設定仕様が存在しないことを表す。</p>
 <div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id57">
 <caption><span class="caption-text">表1 基準設定仕様</span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
@@ -3053,12 +3061,12 @@ kW/m<sup>2</sup></p></th>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="sec01.html"
        title="前のページ">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">前へ</p>
-        <p class="prev-next-title">第3章 機械換気設備</p>
+        <p class="prev-next-title">第1節 共通事項</p>
       </div>
     </a>
     <a class="right-next"

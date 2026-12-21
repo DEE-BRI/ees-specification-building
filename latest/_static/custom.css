@@ -37,12 +37,31 @@
   content: "：";
 }
 
-/* 字下げした箇条（「・」で始まる項目の並び） */
+/* 字下げした箇条（「・」「a)」「(A)」で始まる項目の並び）。
+   元の Word と同じく、見出し記号を1文字下げた位置に置き、2行目以降は見出し記号の後ろの文字の位置にそろえる（ぶら下げ）。
+   見出し記号は conf.py が item-label で囲む */
 .bd-article .indented {
-  margin: 0.5rem 0 1.5rem 2em;
+  margin: 0.5rem 0 1.5rem 1em;
 }
 .indented p {
   margin: 0.2rem 0;
+}
+.indented p.item {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+.indented .item-label {
+  display: inline-block;
+  min-width: 2em;
+  text-indent: 0;
+}
+/* 「・」は元の Word のように後を空けずに続ける */
+.indented p.item.dot {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+.indented .item-label.dot {
+  min-width: 1em;
 }
 
 /* 見え消し（tools/redline.py が作るページ） */

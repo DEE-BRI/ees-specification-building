@@ -1,0 +1,3237 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="robots" content="noindex, nofollow">
+    <title>第2節 標準入力法 &#8212; 非住宅建築物の計算仕様書</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a2711371" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=c8aa5e55"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch03/sec02';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/ees-specification-building/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dee-bri.github.io/ees-specification-building/latest/chapters/ch03/sec02.html" />
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="第4章 照明設備" href="../ch04/index.html" />
+    <link rel="prev" title="第1節 共通事項" href="sec01.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ja"/>
+  <meta name="docsearch:version" content="3.9" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">本文へスキップ</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>トップに戻る</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="バージョン警告"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">これはベータ版です。正式な計算仕様書は、<a href="https://www.kenken.go.jp/becc/building.html#1">建築研究所のサイト（BECC）</a>で公開している PDF です。</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="サイトナビゲーション">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">非住宅建築物の計算仕様書</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.9）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="検索" aria-label="検索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">検索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="このページでは">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch01/index.html">
+    第1章 全般
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    第3章 機械換気設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch04/index.html">
+    第4章 照明設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../ch05/index.html">
+    第5章 給湯設備
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changes.html">
+    この版での変更点（Ver.3.9）
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="カラーモード">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="カラーモード" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="ライト"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="ダーク"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="システム設定に合わせる"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>システム設定に合わせる</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>ライト</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>ダーク</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">サイドバーを閉じる</span>
+  <span class="pst-expand-sidebar-label">サイドバーを開く</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="セクションナビゲーション">
+  <p class="bd-links__title" role="heading" aria-level="1">セクションナビゲーション</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sec01.html">第1節 共通事項</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">第2節 標準入力法</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="パンくずリスト" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="ホーム">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">第3章 機械換気設備</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">第2節 標準入力法</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第2節 標準入力法<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<section id="id2">
+<h2>1 概要<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本節では、標準入力法（複数建築物の連携を含む）における機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V}\)</span>及び建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V,b}\)</span>の計算方法を規定する。</p>
+</section>
+<section id="id3">
+<h2>2 計算に必要な項目<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>2.1 入力項目の構造<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>入力項目の構造を次図に示す。</p>
+<figure class="align-center" id="id52">
+<div class="graphviz"><object data="../../_images/graphviz-04047ddf8b0b4d4390d66fea3a37ec0803da5061.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図1 入力項目の構造（第3章 第2節 2.1）。Word の図をテキストで描き直したもの。
+// 円柱は入力項目のまとまり、線の (A)〜(D) は本文の説明に対応する。
+graph inputs {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room   [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  vac    [label=&quot;換気代替空調機\n名称（PK）&quot;];
+  fan    [label=&quot;換気送風機\n名称（PK）&quot;];
+  vacfan [label=&quot;換気代替空調機に付属する送風機\n名称（PK）\n換気代替空調機の名称（FK）&quot;];
+
+  room -- fan    [label=&quot;(A)\n多対多&quot;];
+  room -- vac    [label=&quot;(B)\n多対多&quot;];
+  vac  -- vacfan [label=&quot;(C)\n1対多&quot;];
+  vac  -- fan    [label=&quot;(D)\n1対多&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図1 入力項目の構造</span><a class="headerlink" href="#id52" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="indented docutils container">
+<p class="item"><span class="item-label">(A)</span>換気送風機と室とは多対多の関係である。１つの室を0以上の複数の換気送風機に分担させることができる。ただし、基準設定仕様を設定する室に対しては換気送風機を指定することができない。また、1つの換気送風機は1以上の複数の室を分担することができる。</p>
+<p class="item"><span class="item-label">(B)</span>換気代替空調機と室とは多対多の関係である。1つの室を0以上の複数の換気代替空調機に分担させることができる。また、1つの換気代替空調機は1以上の複数の室を分担することができる。</p>
+<p class="item"><span class="item-label">(C)</span>換気代替空調機と換気代替空調機に付属する送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に付属する送風機を持つ。</p>
+<p class="item"><span class="item-label">(D)</span>換気代替空調機と（換気代替空調機に併設され連動して動く）換気送風機は1対多の関係である。1つの換気代替空調機は0以上の換気代替空調機に併設する換気送風機を持つ。</p>
+</div>
+</section>
+<section id="id5">
+<h3>2.2 室<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>室は「階」「名称」で指定する。</p>
+<section id="id6">
+<h4>1) 階<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の階である。</p>
+</section>
+<section id="id7">
+<h4>2) 名称<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の名称である。</p>
+</section>
+<section id="id8">
+<h4>3) 基準設定仕様の設定<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定の有無を表す。「設定する」又は「設定しない」のいずれかの値とする。基準設定仕様を設定する場合は、「3. 基準設定仕様の適用」節で示す方法により仮想的に換気送風機がその室に設置されたものとして計算を行う。</p>
+</section>
+</section>
+<section id="id9">
+<h3>2.3 換気送風機<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h4>1) 名称<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の名称である。</p>
+</section>
+<section id="id11">
+<h4>2) 種類<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,type,i}\)</span>である。「空調」、「給気」、「排気」又は「循環」のいずれかの値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id12">
+<h4>3) 送風量<a class="headerlink" href="#id12" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（入力値） <span class="math notranslate nohighlight">\({\widehat{V}}_{V,fan,i}\)</span>（単位：m<sup>3</sup>/h）である。0より大の整数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id13">
+<h4>4) 電動機出力<a class="headerlink" href="#id13" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（入力値） <span class="math notranslate nohighlight">\({\widehat{P}}_{V,fan,i}\)</span>（単位：kW）である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id14">
+<h4>5) 高効率電動機の有無<a class="headerlink" href="#id14" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,fan,hieff,i}\)</span>である。定義を第1節に記載する。</p>
+</section>
+<section id="id15">
+<h4>6) インバータの有無<a class="headerlink" href="#id15" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,fan,ivt,i}\)</span>である。定義を第1節に記載する。</p>
+</section>
+<section id="id16">
+<h4>7) 送風量制御の種類<a class="headerlink" href="#id16" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,vc,i}\)</span>である。「CO・CO<sub>2</sub>濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id17">
+<h4>8) 換気代替空調機との連動の有無<a class="headerlink" href="#id17" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の換気代替空調機との連動の有無（入力値 ）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,Vac,annex,i}\)</span>である。</p>
+</section>
+<section id="id18">
+<h4>9) 連動する換気代替空調機の名称<a class="headerlink" href="#id18" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が連動する換気代替空調機の名称である。換気送風機<span class="math notranslate nohighlight">\(i\)</span>の換気代替空調機との連動の有無（入力値 ）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,Vac,annex,i}\)</span>が「有」の場合のみ指定される。</p>
+</section>
+</section>
+<section id="id19">
+<h3>2.4 換気代替空調機<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<section id="id20">
+<h4>1) 名称<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の名称である。</p>
+</section>
+<section id="id21">
+<h4>2) 対象室の用途<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の対象室の用途（入力値）<span class="math notranslate nohighlight">\({\widehat{U}}_{Vac,j}\)</span>である。「電気室」、「機械室」、「エレベータ機械室」、又は「その他」のいずれかの値とし、定義を第1節に記載する。</p>
+</section>
+<section id="id22">
+<h4>3) 必要冷却能力<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の必要冷却能力（入力値）<span class="math notranslate nohighlight">\({\widehat{q}}_{Vac,ref,j}\)</span>（単位：kW）である。0より大の小数点以下2桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id23">
+<h4>4) 熱源効率（一次エネルギー換算）<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の熱源効率（一次エネルギー換算）（入力値）<span class="math notranslate nohighlight">\({\widehat{\eta}}_{Vac,ref,j}\)</span>である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id24">
+<h4>5) ポンプの電動機定格出力<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>のポンプの電動機出力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,ref,pump,j}\)</span>（単位：kW）である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id25">
+<h4>6) 年平均負荷率の指定の有無<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率の指定の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j}\)</span>である。換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の対象室の用途<span class="math notranslate nohighlight">\({\widehat{U}}_{Vac,j}\)</span>が「電気室」の場合のみ「有」を選択できる。</p>
+</section>
+<section id="id26">
+<h4>7) 年平均負荷率<a class="headerlink" href="#id26" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率（入力値）<span class="math notranslate nohighlight">\({\widehat{x}}_{Vac,pos,j}\)</span>である。換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率の指定の有無<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j}\)</span>が「有」の場合のみ定義される。0より大の小数点以下1桁の小数とする。定義を第1節に記載する。</p>
+</section>
+</section>
+<section id="id27">
+<h3>2.5 換気代替空調機に付属する送風機<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<section id="id28">
+<h4>1) 名称<a class="headerlink" href="#id28" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の名称である。</p>
+</section>
+<section id="id29">
+<h4>2) 種類<a class="headerlink" href="#id29" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,attch,type,j,k}\)</span>である。「空調」、「給気」、「排気」又は「循環」のいずれかの値とする。定義を第1節に記載する。</p>
+</section>
+<section id="id30">
+<h4>3) 換気代替空調機に付属する送風機又は併設される換気送風機の送風量<a class="headerlink" href="#id30" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量（入力値）<span class="math notranslate nohighlight">\({\widehat{V}}_{Vac,fan,attch,j,k}\)</span>（単位：m<sup>3</sup>/h）である。0より大の整数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id31">
+<h4>4) 電動機出力<a class="headerlink" href="#id31" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の電動機出力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,fan,attch,j,k}\)</span>（単位：kW）である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
+</section>
+<section id="id32">
+<h4>5) 高効率電動機の有無<a class="headerlink" href="#id32" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の高効率電動機の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,hieff,attch,j,k}\)</span>である。定義を第1節に記載する。</p>
+</section>
+<section id="id33">
+<h4>6) インバータの有無<a class="headerlink" href="#id33" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>のインバータの有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,ivt,attch,j,k}\)</span>である。定義を第1節に記載する。</p>
+</section>
+<section id="id34">
+<h4>7) 送風量制御の種類<a class="headerlink" href="#id34" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,vc,attch,j,k}\)</span>である。「CO・CO<sub>2</sub>濃度制御」、「温度制御」、又は「無」のいずれかの値とする。定義を第1節に記載する。</p>
+</section>
+</section>
+</section>
+<section id="id35">
+<h2>3 基準設定仕様の適用<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
+<p>室<span class="math notranslate nohighlight">\(r\)</span>の基準設定仕様の設定が「設定する」の場合、本節で示す基準設定仕様で構成される換気送風機を（入力された）換気送風機に追加して評価する。</p>
+<figure class="align-center" id="id53">
+<div class="graphviz"><object data="../../_images/graphviz-369b2e647e3bfe209cfffea3b2093c06d817ca79.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">// 図1 基準設定仕様で構成される換気送風機の追加（第3章 第2節 3）。Word の図をテキストで描き直したもの。
+// 室に基準設定仕様の換気送風機を設置する場合、入力された換気送風機に、基準設定仕様で構成される換気送風機を追加する。
+graph standard_fan {
+  graph [rankdir=LR, nodesep=0.5, ranksep=1.6, fontname=&quot;sans-serif&quot;];
+  node  [shape=cylinder, style=filled, fillcolor=&quot;#d9d9d9&quot;, color=&quot;#404040&quot;,
+         fontname=&quot;sans-serif&quot;, fontsize=11, margin=&quot;0.15,0.1&quot;];
+  edge  [fontname=&quot;sans-serif&quot;, fontsize=10];
+
+  room   [label=&quot;室\n階（PK）\n名称（PK）&quot;];
+  fan    [label=&quot;換気送風機\n名称（PK）&quot;];
+  stdfan [label=&quot;基準設定仕様で構成される換気送風機\n名称（PK）&quot;];
+
+  room -- fan [label=&quot;(A)\n多対多&quot;];
+  { rank=same; fan; stdfan; }
+  fan -- stdfan [label=&quot;＋ 追加&quot;, style=dashed];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">図1 基準設定仕様で構成される換気送風機の追加</span><a class="headerlink" href="#id53" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の名称は、基準設定仕様でない場合は入力された値とし、基準設定仕様の場合は順番に「基準設定仕様1」、「基準設定仕様2」・・・とする。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量<span class="math notranslate nohighlight">\(V_{fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力<span class="math notranslate nohighlight">\(P_{V,fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{V,fan,hieff,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無<span class="math notranslate nohighlight">\(B_{V,fan,ivt,i}\)</span>、及び換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\(T_{V,fan,vc,i}\)</span>は、次式で表される。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が基準設定仕様でない場合</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{V,fan,i} = {\widehat{V}}_{V,fan,i}
+\tag{1a}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+P_{V,fan,i} = {\widehat{P}}_{V,fan,i}
+\tag{1b}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+B_{V,fan,hieff,i} = {\widehat{B}}_{V,fan,hieff,i}
+\tag{1c}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+B_{V,fan,ivt,i} = {\widehat{B}}_{V,fan,ivt,i}
+\tag{1d}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+T_{V,fan,vc,i} = {\widehat{T}}_{V,fan,vc,i}
+\tag{1e}
+\end{equation*}\]</div>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が基準設定仕様の場合</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{V,fan,i} = {\dot{V}}_{V,fan,i}
+\tag{1f}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+P_{V,fan,i} = {\dot{P}}_{V,fan,i}
+\tag{1g}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+B_{V,fan,hieff,i} = {\dot{B}}_{V,fan,hieff,i}
+\tag{1h}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+B_{V,fan,ivt,i} = {\dot{B}}_{V,fan,ivt,i}
+\tag{1i}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+T_{V,fan,vc,i} = {\dot{T}}_{V,fan,vc,i}
+\tag{1j}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{V}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（入力値）, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{V}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（基準設定仕様）, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{P}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（入力値）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{P}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（基準設定仕様）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{V,fan,hieff,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{B}}_{V,fan,hieff,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無（入力値）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{B}}_{V,fan,hieff,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無（基準設定仕様）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{V,fan,ivt,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{B}}_{V,fan,ivt,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無（入力値）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{B}}_{V,fan,ivt,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無（基準設定仕様）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(T_{V,fan,vc,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,vc,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類 （入力値）</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{T}}_{V,fan,vc,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類 （基準設定仕様）</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（基準設定仕様）<span class="math notranslate nohighlight">\({\dot{V}}_{V,fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（基準設定仕様）<span class="math notranslate nohighlight">\({\dot{P}}_{V,fan,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無（基準設定仕様）<span class="math notranslate nohighlight">\({\dot{B}}_{V,fan,hieff,i}\)</span>、及び換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類 （基準設定仕様）<span class="math notranslate nohighlight">\({\dot{T}}_{V,fan,vc,i}\)</span>は付録Eに定める。</p>
+</section>
+<section id="id36">
+<h2>4 設計一次エネルギー消費量<a class="headerlink" href="#id36" title="Link to this heading">#</a></h2>
+<section id="id37">
+<h3>4.1 機械換気設備の設計一次エネルギー消費量<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
+<p>機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{V} = \sum_{b}^{}E_{V,b}
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{V}\)</span></dt><dd><p>機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{V,b} = \left( \sum_{i}^{}E_{V,i,b} + \sum_{j}^{}E_{Vac,j,b} \right) \cdot 10^{- 3}
+\tag{3}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{V,i,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+<section id="id38">
+<h3>4.2 換気送風機の年間消費電力量<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量<span class="math notranslate nohighlight">\(E_{V,i,b}\)</span>は次式で表される。ただし、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{V,i,b} = 0\)</span>とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{V,i,b} = \frac{P_{V,fan,i}}{\eta_{m}} \cdot f_{V,ctrl,i} \cdot \max_{r}\left( T_{V,i,r} \right) \cdot r_{V,e,i,b} \cdot f_{prim,e} \cdot r_{V,opr,i}
+\tag{4}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{V,i,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(P_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\eta_{m}\)</span></dt><dd><p>電動機効率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{V,ctrl,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>に採用される制御方法に応じて定められる係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(T_{V,i,r}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間, h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{V,e,i,b}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{V,opr,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間稼働率, -</p>
+</dd>
+</dl>
+</div>
+<p>である。換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間稼働率<span class="math notranslate nohighlight">\(r_{V,opr,i}\)</span>は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の換気代替空調機との連動の有無（入力値 ）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,Vac,annex,i}\)</span>が「有」の場合は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が連動する換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>と併設され連動して動く換気送風機の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,annex,j}\)</span>の値とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+</section>
+<section id="id39">
+<h3>4.3 換気代替空調機の消費電力量<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量<span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span>は次式で表される。ただし、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{Vac,j,b} = 0\)</span>とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{Vac,j,b} = \left( E_{Vac,ref,j} + E_{Vac,fan,attch,j} \right) \cdot \max_{r}\left( T_{V,j,r} \right) \cdot r_{Vac,e,j,b}
+\tag{5}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間一次エネルギー消費量, kJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の1時間あたりの一次エネルギー消費量, kJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{Vac,fan,attch,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機の1時間あたりの一次エネルギー消費量, kJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(T_{V,j,r}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間, h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間電力消費量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の1時間あたりの一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{Vac,ref,j}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{Vac,ref,j} = \left( \frac{{\widehat{q}}_{Vac,ref,j} \cdot x_{Vac,ref,j}}{{\widehat{\eta}}_{Vac,ref,j}} \cdot \frac{f_{prim,e}}{2.71} + \frac{{\widehat{P}}_{Vac,ref,pump,j}}{\eta_{m}} \cdot f_{prim,e} \right) \cdot r_{Vac,opr,j}
+\tag{6}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\({\widehat{q}}_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の必要冷却能力（入力値）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(x_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{\eta}}_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の熱源効率（一次エネルギー換算）（入力値）, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,ref,pump,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>のポンプの電動機出力（入力値）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\eta_{m}\)</span></dt><dd><p>電動機効率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機の1時間あたりの一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{Vac,fan,attch,j}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{Vac,fan,attch,j} = \sum_{k}^{}{\left( \frac{{\widehat{P}}_{Vac,fan,rated,attch,j,k}}{\eta_{m}} \cdot f_{Vac,fan,ctrl,\ attch,j,k} \cdot f_{prim,e} \right) \cdot r_{Vac,opr,j}}
+\tag{7}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,fan,attch,j,k}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の電動機出力（入力値）, kW</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{Vac,fan,ctrl,attch,j,k}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>に採用される制御方法に応じて定められる係数, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+</section>
+<section id="id40">
+<h2>5 電気の量1キロワット時を熱量に換算する係数<a class="headerlink" href="#id40" title="Link to this heading">#</a></h2>
+<p>電気の量1キロワット時を熱量に換算する係数<span class="math notranslate nohighlight">\(f_{prim,e}\)</span>は、第10章「その他」で定義される。</p>
+</section>
+<section id="id41">
+<h2>6 電動機効率<a class="headerlink" href="#id41" title="Link to this heading">#</a></h2>
+<p>電動機効率<span class="math notranslate nohighlight">\(\eta_{m}\)</span>は<span class="math notranslate nohighlight">\(0.75\)</span>とする。</p>
+</section>
+<section id="id42">
+<h2>7 制御方式に応じて定められる係数<a class="headerlink" href="#id42" title="Link to this heading">#</a></h2>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{V,ctrl,i}\)</span>は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{V,fan,hieff,i}\)</span>、換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無<span class="math notranslate nohighlight">\(B_{V,fan,ivt,i}\)</span>及び換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\(T_{V,fan,vc,i}\)</span>に応じて付録Aにより決定される。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{Vac,ref,ctrl,attch,j,k}\)</span>は、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の高効率電動機の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,hieff,attch,j,k}\)</span>、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>のインバータの有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,ivt,attch,j,k}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量制御の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,vc,attch,j,k}\)</span>に応じて付録Aにより決定される。</p>
+</section>
+<section id="id43">
+<h2>8 年間運転時間<a class="headerlink" href="#id43" title="Link to this heading">#</a></h2>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,i,r}\)</span>は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>に応じて付録Bに定める。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,j,r}\)</span>は、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>に応じて付録Bに定める。</p>
+</section>
+<section id="id44">
+<h2>9 換気送風機及び換気代替空調機の年間消費電力量を建築物ごとに按分する係数<a class="headerlink" href="#id44" title="Link to this heading">#</a></h2>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数<span class="math notranslate nohighlight">\(r_{V,e,i,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{V,e,i,b} = \frac{\sum_{r}^{}A_{f,i,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,i,r,b}}}
+\tag{8}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(r_{V,e,i,b}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,i,r,b}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数<span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{Vac,e,j,b} = \frac{\sum_{r}^{}A_{f,j,r,b}}{\sum_{r}^{}{\sum_{b}^{}A_{f,j,r,b}}}
+\tag{9}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,j,r,b}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積<span class="math notranslate nohighlight">\(A_{f,i,r,b}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の建築物<span class="math notranslate nohighlight">\(b\)</span>における床面積<span class="math notranslate nohighlight">\(A_{f,j,r,b}\)</span>は、第10章で計算される。なお、室<span class="math notranslate nohighlight">\(r\)</span>は1つの建築物にのみ属し、複数の建築物に属することはない。従って、ある室<span class="math notranslate nohighlight">\(r\)</span>が与えられた場合に面積が計上される建築物<span class="math notranslate nohighlight">\(b\)</span>は1つだけであり、<span class="math notranslate nohighlight">\(\left. \ A_{f,i,r,b} \right|_{i = given,r = given} &gt; 0\)</span>を満たす<span class="math notranslate nohighlight">\(b\)</span>は必ず1である。</p>
+</section>
+<section id="id45">
+<h2>10 年平均負荷率<a class="headerlink" href="#id45" title="Link to this heading">#</a></h2>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率<span class="math notranslate nohighlight">\(x_{Vac,ref,j}\)</span>は、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の対象室の用途（入力値） <span class="math notranslate nohighlight">\({\widehat{U}}_{Vac,j}\)</span>、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率の指定の有無（入力値） <span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率（入力値）<span class="math notranslate nohighlight">\({\widehat{x}}_{Vac,pos,j}\)</span>（<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j} = 「有」\)</span>の場合のみ）を用いて付録Cにより計算される。</p>
+</section>
+<section id="id46">
+<h2>11 年間稼働率<a class="headerlink" href="#id46" title="Link to this heading">#</a></h2>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>と併設され連動して動く換気送風機の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,annex,j}\)</span>は、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の種類（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,attch,type,j,k}\)</span>、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に併設され連動する換気送風機<span class="math notranslate nohighlight">\(i\)</span>の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,type,i}\)</span>、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量（入力値）<span class="math notranslate nohighlight">\({\widehat{V}}_{Vac,fan,attch,j,k}\)</span>、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に併設され連動する換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（入力値） <span class="math notranslate nohighlight">\({\widehat{V}}_{V,fan,i}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の必要冷却能力 <span class="math notranslate nohighlight">\({\widehat{q}}_{Vac,ref,j}\)</span>に応じて付録Dで計算される。</p>
+</section>
+<section id="a">
+<h2>付録A 換気送風機・換気代替空調機に付属する送風機・換気代替空調機と併設される換気送風機の制御方法に応じて定められる係数<a class="headerlink" href="#a" title="Link to this heading">#</a></h2>
+<section id="a-1">
+<h3>A.1 定義<a class="headerlink" href="#a-1" title="Link to this heading">#</a></h3>
+<p>ここで計算される換気送風機<span class="math notranslate nohighlight">\(i\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{V,ctrl,i}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{Vac,ref,ctrl,attch,j,k}\)</span>の計算方法は同じであるため、本節では記述の簡単のために計算に用いる記号を次のように定義する。</p>
+<section id="id47">
+<h4>1) 換気送風機の制御方法に応じて定められる係数<a class="headerlink" href="#id47" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{V,ctrl,i}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>に採用される制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{Vac,ref,ctrl,attch,j,k}\)</span>は、換気送風機の制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{ctrl}\)</span>と記す。</p>
+</section>
+<section id="id48">
+<h4>2) 換気送風機の高効率電動機の有無<a class="headerlink" href="#id48" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{V,fan,hieff,i}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の高効率電動機の有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,hieff,attch,j,k}\)</span>は、換気送風機の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{hieff}\)</span>と記す。</p>
+</section>
+<section id="id49">
+<h4>3) 換気送風機のインバータの有無<a class="headerlink" href="#id49" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>のインバータの有無<span class="math notranslate nohighlight">\(B_{V,fan,ivt,i}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>のインバータの有無（入力値）<span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,fan,ivt,attch,j,k}\)</span>は、換気送風機のインバータの有無<span class="math notranslate nohighlight">\(B_{ivt}\)</span>と記す。</p>
+</section>
+<section id="id50">
+<h4>4) 換気送風機の送風量制御の種類<a class="headerlink" href="#id50" title="Link to this heading">#</a></h4>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量制御の種類<span class="math notranslate nohighlight">\(T_{V,fan,vc,i}\)</span>、及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量制御の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,vc,attch,j,k}\)</span>は、換気送風機の送風量制御の種類<span class="math notranslate nohighlight">\(T_{vc}\)</span>と記す。</p>
+</section>
+</section>
+<section id="a-2">
+<h3>A.2 計算方法<a class="headerlink" href="#a-2" title="Link to this heading">#</a></h3>
+<p>換気送風機の制御方法に応じて定められる係数<span class="math notranslate nohighlight">\(f_{ctrl}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{ctrl} = f_{ctrl,hieff} \cdot f_{ctrl,ivt} \cdot f_{ctrl,vc}
+\tag{1}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(f_{ctrl}\)</span></dt><dd><p>換気送風機の制御方法に応じて定められる係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{ctrl,hieff}\)</span></dt><dd><p>換気送風機の高効率電動機の有無によって決まる係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{ctrl,ivt}\)</span></dt><dd><p>換気送風機のインバータの有無によって決まる係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{ctrl,vc}\)</span></dt><dd><p>換気送風機の送風量制御の種類によって決まる係数, -</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気送風機の高効率電動機の有無によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,hieff}\)</span>は、換気送風機の高効率電動機の有無<span class="math notranslate nohighlight">\(B_{hieff}\)</span>が「有」の場合は<span class="math notranslate nohighlight">\(0.95\)</span>とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+<p>換気送風機のインバータの有無によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,ivt}\)</span>は、換気送風機のインバータの有無<span class="math notranslate nohighlight">\(B_{ivt}\)</span>が「有」の場合は<span class="math notranslate nohighlight">\(0.6\)</span>とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+<p>換気送風機の送風量制御の種類によって決まる係数<span class="math notranslate nohighlight">\(f_{ctrl,vc}\)</span>は、換気送風機の送風量制御の種類<span class="math notranslate nohighlight">\(T_{vc}\)</span>が「CO・CO<sub>2</sub>濃度制御」の場合は<span class="math notranslate nohighlight">\(0.6\)</span>、「温度制御」の場合は<span class="math notranslate nohighlight">\(0.7\)</span>、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
+</section>
+</section>
+<section id="b">
+<h2>付録B 換気送風機・換気代替空調機が接続する室の年間運転時間<a class="headerlink" href="#b" title="Link to this heading">#</a></h2>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,i,r}\)</span>又は換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,j,r}\)</span>は、室の用途から表1により規定される。</p>
+<div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id54">
+<caption><span class="caption-text">表1 換気送風機が接続する室の年間運転時間</span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室用途
+キー</p></th>
+<th class="head"><p>室用途
+大分類（建物用途名称）</p></th>
+<th class="head"><p>室用途
+小分類（室用途名称）</p></th>
+<th class="head"><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,i,r}\)</span>
+又は換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,j,r}\)</span> [h]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>O-1</p></td>
+<td><p>事務所等</p></td>
+<td><p>事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-2</p></td>
+<td><p>事務所等</p></td>
+<td><p>電子計算機器事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>O-3</p></td>
+<td><p>事務所等</p></td>
+<td><p>会議室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-4</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫茶室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>O-5</p></td>
+<td><p>事務所等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-6</p></td>
+<td><p>事務所等</p></td>
+<td><p>中央監視室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>O-7</p></td>
+<td><p>事務所等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-8</p></td>
+<td><p>事務所等</p></td>
+<td><p>廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>O-9</p></td>
+<td><p>事務所等</p></td>
+<td><p>ロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-10</p></td>
+<td><p>事務所等</p></td>
+<td><p>便所</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-even"><td><p>O-11</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>3133</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-12</p></td>
+<td><p>事務所等</p></td>
+<td><p>厨房</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-13</p></td>
+<td><p>事務所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3500</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-14</p></td>
+<td><p>事務所等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>O-15</p></td>
+<td><p>事務所等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-16</p></td>
+<td><p>事務所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-17</p></td>
+<td><p>事務所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-18</p></td>
+<td><p>事務所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>O-19</p></td>
+<td><p>事務所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-1</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-2</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室内の浴室等</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-3</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるフロント</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-4</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-5</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-6</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-7</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-8</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-9</p></td>
+<td><p>ホテル等</p></td>
+<td><p>宴会場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-10</p></td>
+<td><p>ホテル等</p></td>
+<td><p>会議室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-11</p></td>
+<td><p>ホテル等</p></td>
+<td><p>結婚式場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-12</p></td>
+<td><p>ホテル等</p></td>
+<td><p>レストラン</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-13</p></td>
+<td><p>ホテル等</p></td>
+<td><p>ラウンジ</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-14</p></td>
+<td><p>ホテル等</p></td>
+<td><p>バー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-15</p></td>
+<td><p>ホテル等</p></td>
+<td><p>店舗</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-16</p></td>
+<td><p>ホテル等</p></td>
+<td><p>社員食堂</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-17</p></td>
+<td><p>ホテル等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-18</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるフロント</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-19</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-20</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-21</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>H-22</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-23</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>H-24</p></td>
+<td><p>ホテル等</p></td>
+<td><p>厨房</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-25</p></td>
+<td><p>ホテル等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-26</p></td>
+<td><p>ホテル等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-27</p></td>
+<td><p>ホテル等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>H-28</p></td>
+<td><p>ホテル等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-29</p></td>
+<td><p>ホテル等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-even"><td><p>H-30</p></td>
+<td><p>ホテル等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-31</p></td>
+<td><p>ホテル等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3200</p></td>
+</tr>
+<tr class="row-even"><td><p>D-1</p></td>
+<td><p>病院等</p></td>
+<td><p>病室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-2</p></td>
+<td><p>病院等</p></td>
+<td><p>浴室等</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-3</p></td>
+<td><p>病院等</p></td>
+<td><p>看護職員室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-4</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-5</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用されるロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-6</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-7</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-8</p></td>
+<td><p>病院等</p></td>
+<td><p>診察室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-9</p></td>
+<td><p>病院等</p></td>
+<td><p>待合室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-10</p></td>
+<td><p>病院等</p></td>
+<td><p>手術室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-11</p></td>
+<td><p>病院等</p></td>
+<td><p>検査室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-12</p></td>
+<td><p>病院等</p></td>
+<td><p>集中治療室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-13</p></td>
+<td><p>病院等</p></td>
+<td><p>解剖室等</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-14</p></td>
+<td><p>病院等</p></td>
+<td><p>レストラン</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-15</p></td>
+<td><p>病院等</p></td>
+<td><p>事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-16</p></td>
+<td><p>病院等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>D-17</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-18</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用されるロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>D-19</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-20</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>2920</p></td>
+</tr>
+<tr class="row-even"><td><p>D-21</p></td>
+<td><p>病院等</p></td>
+<td><p>厨房</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-22</p></td>
+<td><p>病院等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-23</p></td>
+<td><p>病院等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-24</p></td>
+<td><p>病院等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>D-25</p></td>
+<td><p>病院等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-26</p></td>
+<td><p>病院等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-even"><td><p>D-27</p></td>
+<td><p>病院等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-28</p></td>
+<td><p>病院等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-even"><td><p>S-1</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>大型店の売場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-2</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>専門店の売場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>S-3</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>スーパーマーケットの売場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-4</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>荷さばき場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>S-5</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-6</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>S-7</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>ロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-8</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>S-9</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-10</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>厨房</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>S-11</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>5500</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-12</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>S-13</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-14</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>S-15</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-16</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>S-17</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-1</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校の教室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-2</p></td>
+<td><p>学校等</p></td>
+<td><p>高等学校の教室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-3</p></td>
+<td><p>学校等</p></td>
+<td><p>職員室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-4</p></td>
+<td><p>学校等</p></td>
+<td><p>小中学校又は高等学校の食堂</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-5</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の教室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-6</p></td>
+<td><p>学校等</p></td>
+<td><p>大学の食堂</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-7</p></td>
+<td><p>学校等</p></td>
+<td><p>事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-8</p></td>
+<td><p>学校等</p></td>
+<td><p>研究室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-9</p></td>
+<td><p>学校等</p></td>
+<td><p>電子計算機器演習室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-10</p></td>
+<td><p>学校等</p></td>
+<td><p>実験室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-11</p></td>
+<td><p>学校等</p></td>
+<td><p>実習室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-12</p></td>
+<td><p>学校等</p></td>
+<td><p>講堂又は体育館</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-13</p></td>
+<td><p>学校等</p></td>
+<td><p>宿直室</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>E-14</p></td>
+<td><p>学校等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-15</p></td>
+<td><p>学校等</p></td>
+<td><p>廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E-16</p></td>
+<td><p>学校等</p></td>
+<td><p>ロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-17</p></td>
+<td><p>学校等</p></td>
+<td><p>便所</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-even"><td><p>E-18</p></td>
+<td><p>学校等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>2410</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-19</p></td>
+<td><p>学校等</p></td>
+<td><p>厨房</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-even"><td><p>E-20</p></td>
+<td><p>学校等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>3000</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-21</p></td>
+<td><p>学校等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>E-22</p></td>
+<td><p>学校等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-23</p></td>
+<td><p>学校等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-even"><td><p>E-24</p></td>
+<td><p>学校等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-25</p></td>
+<td><p>学校等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-even"><td><p>E-26</p></td>
+<td><p>学校等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-1</p></td>
+<td><p>飲食店等</p></td>
+<td><p>レストランの客室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>R-2</p></td>
+<td><p>飲食店等</p></td>
+<td><p>軽食店の客室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-3</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫茶店の客室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>R-4</p></td>
+<td><p>飲食店等</p></td>
+<td><p>バー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-5</p></td>
+<td><p>飲食店等</p></td>
+<td><p>フロント</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>R-6</p></td>
+<td><p>飲食店等</p></td>
+<td><p>事務室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-7</p></td>
+<td><p>飲食店等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-8</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-9</p></td>
+<td><p>飲食店等</p></td>
+<td><p>ロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>R-10</p></td>
+<td><p>飲食店等</p></td>
+<td><p>便所</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-11</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-even"><td><p>R-12</p></td>
+<td><p>飲食店等</p></td>
+<td><p>厨房</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-13</p></td>
+<td><p>飲食店等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>5000</p></td>
+</tr>
+<tr class="row-even"><td><p>R-14</p></td>
+<td><p>飲食店等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-15</p></td>
+<td><p>飲食店等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>R-16</p></td>
+<td><p>飲食店等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-17</p></td>
+<td><p>飲食店等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>R-18</p></td>
+<td><p>飲食店等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-19</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>3400</p></td>
+</tr>
+<tr class="row-even"><td><p>M-1</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の運動室</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-2</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-3</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の便所</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-4</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の喫煙室</p></td>
+<td><p>3991</p></td>
+</tr>
+<tr class="row-even"><td><p>M-5</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-6</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-7</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-8</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-9</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用スケート場</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-10</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用体育館</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-11</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の客席</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-12</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-13</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の便所</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-14</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の喫煙室</p></td>
+<td><p>4164</p></td>
+</tr>
+<tr class="row-even"><td><p>M-15</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の浴室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-16</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の脱衣所</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-17</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の休憩室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-18</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-19</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の便所</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-20</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の喫煙室</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-21</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の客席</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-22</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-23</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の便所</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-24</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の喫煙室</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-even"><td><p>M-25</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の図書室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-26</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-27</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の便所</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-28</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の喫煙室</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-even"><td><p>M-29</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の展示室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-30</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-31</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の便所</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-32</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の喫煙室</p></td>
+<td><p>2456</p></td>
+</tr>
+<tr class="row-even"><td><p>M-33</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の楽屋</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-34</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の舞台</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-35</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の客席</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-36</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-37</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の便所</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-38</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の喫煙室</p></td>
+<td><p>2259</p></td>
+</tr>
+<tr class="row-even"><td><p>M-39</p></td>
+<td><p>集会所等</p></td>
+<td><p>カラオケボックス</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-41</p></td>
+<td><p>集会所等</p></td>
+<td><p>ボーリング場</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-even"><td><p>M-42</p></td>
+<td><p>集会所等</p></td>
+<td><p>ぱちんこ屋</p></td>
+<td><p>4745</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-43</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の客席</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-44</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の券売場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-45</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の店舗</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-46</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-47</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の便所</p></td>
+<td><p>3123</p></td>
+</tr>
+<tr class="row-even"><td><p>M-48</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の喫煙室</p></td>
+<td><p>3123</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-49</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の本殿</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>M-50</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺のロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-51</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の便所</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-even"><td><p>M-52</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の喫煙室</p></td>
+<td><p>2510</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-53</p></td>
+<td><p>集会所等</p></td>
+<td><p>厨房</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-54</p></td>
+<td><p>集会所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-55</p></td>
+<td><p>集会所等</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>M-56</p></td>
+<td><p>集会所等</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-57</p></td>
+<td><p>集会所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-58</p></td>
+<td><p>集会所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-59</p></td>
+<td><p>集会所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-even"><td><p>M-60</p></td>
+<td><p>集会所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-odd"><td><p>F-1</p></td>
+<td><p>工場等</p></td>
+<td><p>倉庫</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>F-2</p></td>
+<td><p>工場等</p></td>
+<td><p>屋外駐車場又は駐輪場</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-1</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>A-2</p></td>
+<td><p>共同住宅</p></td>
+<td><p>ロビー</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-3</p></td>
+<td><p>共同住宅</p></td>
+<td><p>管理人室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>A-4</p></td>
+<td><p>共同住宅</p></td>
+<td><p>集会室</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-5</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋外廊下</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>A-6</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>5110</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-7</p></td>
+<td><p>共同住宅</p></td>
+<td><p>機械室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-even"><td><p>A-8</p></td>
+<td><p>共同住宅</p></td>
+<td><p>電気室</p></td>
+<td><p>8760</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-9</p></td>
+<td><p>共同住宅</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>8760</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="c">
+<h2>付録C 換気代替空調機の年間平均負荷率<a class="headerlink" href="#c" title="Link to this heading">#</a></h2>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率<span class="math notranslate nohighlight">\(x_{Vac,ref,j}\)</span>は、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率の指定の有無（入力値） <span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j}\)</span>が「無」の場合、換気代替空調機の対象室の用途（入力値） <span class="math notranslate nohighlight">\({\widehat{U}}_{Vac,j}\)</span>に応じて次表のように規定し、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年平均負荷率の指定の有無（入力値） <span class="math notranslate nohighlight">\({\widehat{B}}_{Vac,ref,j}\)</span>が「有」の場合、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率（入力値） <span class="math notranslate nohighlight">\({\widehat{x}}_{Vac,pos,j}\)</span>に等しいとする。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id55">
+<caption><span class="caption-text">表1 換気代替空調機の年間平均負荷率</span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>換気代替空調機の対象室の用途（入力値） <span class="math notranslate nohighlight">\({\widehat{U}}_{Vac,j}\)</span></p></th>
+<th class="head"><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率<span class="math notranslate nohighlight">\(x_{Vac,ref,j}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>電気室</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>機械室</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.6\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>エレベータ機械室</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>その他</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="d">
+<h2>付録D 換気代替空調機および換気代替空調機と併設され連動して動く換気送風機の年間稼働率<a class="headerlink" href="#d" title="Link to this heading">#</a></h2>
+<section id="d-1">
+<h3>D.1 年間稼働率<a class="headerlink" href="#d-1" title="Link to this heading">#</a></h3>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{Vac,opr,j} = \left\{ \begin{matrix} 0.35 &amp; \left( V_{Vac,oa,j} &gt; V_{Vac,oacool,j} \right) \\ 1.0 &amp; \left( V_{Vac,oa,j} \leq V_{Vac,oacool,j} \right) \end{matrix} \right.
+\tag{1}
+\end{equation*}\]</div>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>と併設され連動して動く換気送風機の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,annex,j}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+r_{Vac,opr,annex,j} = \left\{ \begin{matrix} 0.65 &amp; \left( V_{Vac,oa,j} &gt; V_{Vac,oacool,j} \right) \\ 1.0 &amp; \left( V_{Vac,oa,j} \leq V_{Vac,oacool,j} \right) \end{matrix} \right.
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{Vac,opr,annex,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>と併設される換気送風機の年間稼働率, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{Vac,oa,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の換気送風機の外気導入量, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(V_{Vac,oacool,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の外気冷房に必要な外気導入量</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+</section>
+<section id="d-2">
+<h3>D.2 換気送風機の外気導入量<a class="headerlink" href="#d-2" title="Link to this heading">#</a></h3>
+<section id="id51">
+<h4>1) 定義<a class="headerlink" href="#id51" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の種類（入力値） <span class="math notranslate nohighlight">\({\widehat{T}}_{Vac,fan,attch,type,j,k}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に併設される換気送風機<span class="math notranslate nohighlight">\(i\)</span>の種類（入力値）<span class="math notranslate nohighlight">\({\widehat{T}}_{V,fan,type,i}\)</span>を、ここでは両者をあわせて単に「送風機<span class="math notranslate nohighlight">\(l\)</span>の種類」<span class="math notranslate nohighlight">\(T_{V,fan,type,j,l}\)</span>と言う。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の送風量（入力値）<span class="math notranslate nohighlight">\({\widehat{V}}_{Vac,fan,attch,j,k}\)</span>及び換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に併設される換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（入力値） <span class="math notranslate nohighlight">\({\widehat{V}}_{V,fan,i}\)</span>を、ここでは両者をあわせて単に「送風機<span class="math notranslate nohighlight">\(l\)</span>の送風量」<span class="math notranslate nohighlight">\(V_{V,fan,j,l}\)</span>と言う。</p>
+<p>ここで、<span class="math notranslate nohighlight">\(l\)</span>は添え字である。</p>
+</section>
+<section id="j">
+<h4>2) 換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の換気送風機の外気導入量の計算<a class="headerlink" href="#j" title="Link to this heading">#</a></h4>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の換気送風機の外気導入量<span class="math notranslate nohighlight">\(V_{Vac,oa,j}\)</span>（単位： m<sup>3</sup>/h）は、送風機<span class="math notranslate nohighlight">\(l\)</span>の種類<span class="math notranslate nohighlight">\(T_{V,fan,type,j,l}\)</span>に「給気」であるものが1台以上ある場合、送風機の種類が「給気」である送風機の送風量の合計値とし、送風機の種類に「給気」であるものが1台もなく送風機の種類に「排気」であるものが1台以上ある場合、送風機の種類が「排気」である送風機の送風量の合計値とし、送風機の種類に「給気」であるもの及び「排気」であるものが1台もない場合、<span class="math notranslate nohighlight">\(0.0\)</span>とする。</p>
+</section>
+</section>
+<section id="d-3">
+<h3>D.3 外気冷房に必要な外気導入量<a class="headerlink" href="#d-3" title="Link to this heading">#</a></h3>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の外気冷房に必要な外気導入量<span class="math notranslate nohighlight">\(V_{Vac,oacool,j}\)</span>は次式により表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+V_{Vac,oacool,j} = \frac{1000 \cdot {\widehat{q}}_{Vac,ref,j}}{0.33 \cdot \left( 40.0 - \theta_{oa,m} \right)}
+\tag{3}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(V_{Vac,oacool,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の外気冷房に必要な外気導入量, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\widehat{q}}_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の必要冷却能力（入力値）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(\theta_{oa,m}\)</span></dt><dd><p>中間期平均外気温度, ℃</p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>中間期平均外気温度<span class="math notranslate nohighlight">\(\theta_{oa,m}\)</span>は次表により規定される。</p>
+<div class="pst-scrollable-table-container"><table class="table table-left" id="id56">
+<caption><span class="caption-text">表1 中間期平均外気温度</span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>地域の区分</p></th>
+<th class="head"><p>中間期平均外気温度<span class="math notranslate nohighlight">\(\theta_{oa,m}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(22.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(22.8\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(24.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(26.8\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(27.1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(27.6\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(26.0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(26.2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="e">
+<h2>付録E 基準設定仕様<a class="headerlink" href="#e" title="Link to this heading">#</a></h2>
+<section id="e-1">
+<h3>E.1 送風量と電動機出力<a class="headerlink" href="#e-1" title="Link to this heading">#</a></h3>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>に基準設定仕様を用いる場合は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の用途・面積<span class="math notranslate nohighlight">\(A_{f,r}\)</span>に応じて、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の仕様を以下に示す方法で決定する。</p>
+<p>表1に無い室用途に基準設定仕様を設定することはできない。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（基準設定仕様）<span class="math notranslate nohighlight">\({\dot{V}}_{V,fan,i}\)</span>、及び換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（基準設定仕様）<span class="math notranslate nohighlight">\({\dot{P}}_{V,fan,i}\)</span>は、次式で表される。以下の値とする。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\dot{V}}_{V,fan,i} = v_{V,fan,default,i} \cdot A_{f,r}
+\tag{1}
+\end{equation*}\]</div>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{\dot{P}}_{V,fan,i} = p_{V,fan,default,i} \cdot A_{f,r}
+\tag{2}
+\end{equation*}\]</div>
+<p>ここで、</p>
+<div class="symbol-list docutils container">
+<dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\({\dot{V}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の送風量（基準設定仕様）, m<sup>3</sup>/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({\dot{P}}_{V,fan,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の電動機出力（基準設定仕様）, kW</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(v_{V,fan,default,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の基準設定換気風量, m<sup>3</sup>/(h m<sup>2</sup>)</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(p_{V,fan,default,i}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の基準設定送風機軸動力, kW/m<sup>2</sup></p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(A_{f,r}\)</span></dt><dd><p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>が設置される室<span class="math notranslate nohighlight">\(r\)</span>の面積, m<sup>2</sup></p>
+</dd>
+</dl>
+</div>
+<p>である。</p>
+<p>換気送風機<span class="math notranslate nohighlight">\(i\)</span>の基準設定換気風量<span class="math notranslate nohighlight">\(v_{V,fan,default,i}\)</span>、及び基準設定送風機軸動力<span class="math notranslate nohighlight">\(p_{v,fan,default}\)</span>は、室用途に応じて表1の基準設定送風機軸動力とする。表に無い室用途については、該当する室用途に応じた換気送風機<span class="math notranslate nohighlight">\(i\)</span>が接続する室<span class="math notranslate nohighlight">\(r\)</span>の年間運転時間<span class="math notranslate nohighlight">\(T_{V,i,r}\)</span>が<span class="math notranslate nohighlight">\(0\)</span>時間であるため、基準設定仕様が存在しないことを表す。</p>
+<div class="pst-scrollable-table-container"><table class="datasheet table table-left" id="id57">
+<caption><span class="caption-text">表1 基準設定仕様</span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>室用途
+キー</p></th>
+<th class="head"><p>室用途
+大分類（建物用途名称）</p></th>
+<th class="head"><p>室用途
+小分類（室用途名称）</p></th>
+<th class="head"><p>基準設定換気風量
+m<sup>3</sup>/(h・m<sup>2</sup>)</p></th>
+<th class="head"><p>基準設定全圧損失
+Pa</p></th>
+<th class="head"><p>基準設定送風機軸動力
+kW/m<sup>2</sup></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>O-7</p></td>
+<td><p>事務所等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-10</p></td>
+<td><p>事務所等</p></td>
+<td><p>便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>O-11</p></td>
+<td><p>事務所等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-12</p></td>
+<td><p>事務所等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-even"><td><p>O-13</p></td>
+<td><p>事務所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-14</p></td>
+<td><p>事務所等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>O-15</p></td>
+<td><p>事務所等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-16</p></td>
+<td><p>事務所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>O-17</p></td>
+<td><p>事務所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>O-18</p></td>
+<td><p>事務所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>O-19</p></td>
+<td><p>事務所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-2</p></td>
+<td><p>ホテル等</p></td>
+<td><p>客室内の浴室等</p></td>
+<td><p>21.6</p></td>
+<td><p>300</p></td>
+<td><p>0.005399999999999999</p></td>
+</tr>
+<tr class="row-even"><td><p>H-7</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-8</p></td>
+<td><p>ホテル等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>H-17</p></td>
+<td><p>ホテル等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-22</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>H-23</p></td>
+<td><p>ホテル等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-24</p></td>
+<td><p>ホテル等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-even"><td><p>H-25</p></td>
+<td><p>ホテル等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-26</p></td>
+<td><p>ホテル等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>H-27</p></td>
+<td><p>ホテル等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-28</p></td>
+<td><p>ホテル等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>H-29</p></td>
+<td><p>ホテル等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>H-30</p></td>
+<td><p>ホテル等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>H-31</p></td>
+<td><p>ホテル等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-2</p></td>
+<td><p>病院等</p></td>
+<td><p>浴室等</p></td>
+<td><p>21.6</p></td>
+<td><p>300</p></td>
+<td><p>0.005399999999999999</p></td>
+</tr>
+<tr class="row-even"><td><p>D-6</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される共用部の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-7</p></td>
+<td><p>病院等</p></td>
+<td><p>終日利用される喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>D-16</p></td>
+<td><p>病院等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-19</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される共用部の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>D-20</p></td>
+<td><p>病院等</p></td>
+<td><p>日中のみ利用される喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-21</p></td>
+<td><p>病院等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-even"><td><p>D-22</p></td>
+<td><p>病院等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-23</p></td>
+<td><p>病院等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>D-24</p></td>
+<td><p>病院等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-25</p></td>
+<td><p>病院等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>D-26</p></td>
+<td><p>病院等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>D-27</p></td>
+<td><p>病院等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>D-28</p></td>
+<td><p>病院等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-6</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>S-8</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-9</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>S-10</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-11</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>S-12</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-13</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-even"><td><p>S-14</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-15</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>S-16</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>S-17</p></td>
+<td><p>物品販売業を営む店舗等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>E-13</p></td>
+<td><p>学校等</p></td>
+<td><p>宿直室</p></td>
+<td><p>21.6</p></td>
+<td><p>300</p></td>
+<td><p>0.005399999999999999</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-14</p></td>
+<td><p>学校等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>E-17</p></td>
+<td><p>学校等</p></td>
+<td><p>便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-18</p></td>
+<td><p>学校等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>E-19</p></td>
+<td><p>学校等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-20</p></td>
+<td><p>学校等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>E-21</p></td>
+<td><p>学校等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-22</p></td>
+<td><p>学校等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-even"><td><p>E-23</p></td>
+<td><p>学校等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-24</p></td>
+<td><p>学校等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>E-25</p></td>
+<td><p>学校等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>E-26</p></td>
+<td><p>学校等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>R-7</p></td>
+<td><p>飲食店等</p></td>
+<td><p>更衣室又は倉庫</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-10</p></td>
+<td><p>飲食店等</p></td>
+<td><p>便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>R-11</p></td>
+<td><p>飲食店等</p></td>
+<td><p>喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-12</p></td>
+<td><p>飲食店等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-even"><td><p>R-13</p></td>
+<td><p>飲食店等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-14</p></td>
+<td><p>飲食店等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>R-15</p></td>
+<td><p>飲食店等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-16</p></td>
+<td><p>飲食店等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>R-17</p></td>
+<td><p>飲食店等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-18</p></td>
+<td><p>飲食店等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>R-19</p></td>
+<td><p>飲食店等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-1</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の運動室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>M-3</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-4</p></td>
+<td><p>集会所等</p></td>
+<td><p>アスレチック場の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>M-5</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用スケート場</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-6</p></td>
+<td><p>集会所等</p></td>
+<td><p>公式競技用体育館</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>M-7</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用スケート場</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-8</p></td>
+<td><p>集会所等</p></td>
+<td><p>一般競技用体育館</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>M-9</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用スケート場</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-10</p></td>
+<td><p>集会所等</p></td>
+<td><p>レクリエーション用体育館</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>M-13</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-14</p></td>
+<td><p>集会所等</p></td>
+<td><p>競技場の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>M-15</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の浴室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-16</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の脱衣所</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-even"><td><p>M-17</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の休憩室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-19</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-20</p></td>
+<td><p>集会所等</p></td>
+<td><p>公衆浴場の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-23</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-24</p></td>
+<td><p>集会所等</p></td>
+<td><p>映画館の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-27</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-28</p></td>
+<td><p>集会所等</p></td>
+<td><p>図書館の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-31</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-32</p></td>
+<td><p>集会所等</p></td>
+<td><p>博物館の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-37</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-38</p></td>
+<td><p>集会所等</p></td>
+<td><p>劇場の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-39</p></td>
+<td><p>集会所等</p></td>
+<td><p>カラオケボックス</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-41</p></td>
+<td><p>集会所等</p></td>
+<td><p>ボーリング場</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-42</p></td>
+<td><p>集会所等</p></td>
+<td><p>ぱちんこ屋</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-even"><td><p>M-47</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-48</p></td>
+<td><p>集会所等</p></td>
+<td><p>競馬場又は競輪場の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>M-51</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の便所</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.010125</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-52</p></td>
+<td><p>集会所等</p></td>
+<td><p>社寺の喫煙室</p></td>
+<td><p>81</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>M-53</p></td>
+<td><p>集会所等</p></td>
+<td><p>厨房</p></td>
+<td><p>135</p></td>
+<td><p>600</p></td>
+<td><p>0.135</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-54</p></td>
+<td><p>集会所等</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>600</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>M-55</p></td>
+<td><p>集会所等</p></td>
+<td><p>機械室</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-56</p></td>
+<td><p>集会所等</p></td>
+<td><p>電気室</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.0135</p></td>
+</tr>
+<tr class="row-even"><td><p>M-57</p></td>
+<td><p>集会所等</p></td>
+<td><p>湯沸室等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.003375</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-58</p></td>
+<td><p>集会所等</p></td>
+<td><p>食品庫等</p></td>
+<td><p>13.5</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-even"><td><p>M-59</p></td>
+<td><p>集会所等</p></td>
+<td><p>印刷室等</p></td>
+<td><p>27</p></td>
+<td><p>300</p></td>
+<td><p>0.00675</p></td>
+</tr>
+<tr class="row-odd"><td><p>M-60</p></td>
+<td><p>集会所等</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>40.5</p></td>
+<td><p>300</p></td>
+<td><p>0.02025</p></td>
+</tr>
+<tr class="row-even"><td><p>A-7</p></td>
+<td><p>共同住宅</p></td>
+<td><p>機械室</p></td>
+<td><p>12.5</p></td>
+<td><p>300</p></td>
+<td><p>0.006249999999999999</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-8</p></td>
+<td><p>共同住宅</p></td>
+<td><p>電気室</p></td>
+<td><p>25</p></td>
+<td><p>300</p></td>
+<td><p>0.0125</p></td>
+</tr>
+<tr class="row-even"><td><p>A-6</p></td>
+<td><p>共同住宅</p></td>
+<td><p>屋内駐車場</p></td>
+<td><p>30</p></td>
+<td><p>300</p></td>
+<td><p>0.015</p></td>
+</tr>
+<tr class="row-odd"><td><p>A-9</p></td>
+<td><p>共同住宅</p></td>
+<td><p>廃棄物保管場所等</p></td>
+<td><p>37.5</p></td>
+<td><p>300</p></td>
+<td><p>0.01875</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e-2">
+<h3>E.2 高効率電動機の有無<a class="headerlink" href="#e-2" title="Link to this heading">#</a></h3>
+<p>「無」とする。</p>
+</section>
+<section id="e-3">
+<h3>E.3 インバータの有無<a class="headerlink" href="#e-3" title="Link to this heading">#</a></h3>
+<p>「無」とする。</p>
+</section>
+<section id="e-4">
+<h3>E.4 送風量制御の種類<a class="headerlink" href="#e-4" title="Link to this heading">#</a></h3>
+<p>「無」とする。</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sec01.html"
+       title="前のページ">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">前へ</p>
+        <p class="prev-next-title">第1節 共通事項</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch04/index.html"
+       title="次ページ">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">次へ</p>
+        <p class="prev-next-title">第4章 照明設備</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> このページでは
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2 計算に必要な項目</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2.1 入力項目の構造</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2.2 室</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1) 階</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">3) 基準設定仕様の設定</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2.3 換気送風機</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2) 種類</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">3) 送風量</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">4) 電動機出力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">5) 高効率電動機の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">6) インバータの有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">7) 送風量制御の種類</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">8) 換気代替空調機との連動の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">9) 連動する換気代替空調機の名称</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">2.4 換気代替空調機</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">2) 対象室の用途</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">3) 必要冷却能力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">4) 熱源効率（一次エネルギー換算）</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">5) ポンプの電動機定格出力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">6) 年平均負荷率の指定の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">7) 年平均負荷率</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">2.5 換気代替空調機に付属する送風機</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">1) 名称</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">2) 種類</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">3) 換気代替空調機に付属する送風機又は併設される換気送風機の送風量</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">4) 電動機出力</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">5) 高効率電動機の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">6) インバータの有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">7) 送風量制御の種類</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">3 基準設定仕様の適用</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">4 設計一次エネルギー消費量</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">4.1 機械換気設備の設計一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">4.2 換気送風機の年間消費電力量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">4.3 換気代替空調機の消費電力量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">5 電気の量1キロワット時を熱量に換算する係数</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">6 電動機効率</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">7 制御方式に応じて定められる係数</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">8 年間運転時間</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">9 換気送風機及び換気代替空調機の年間消費電力量を建築物ごとに按分する係数</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">10 年平均負荷率</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">11 年間稼働率</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a">付録A 換気送風機・換気代替空調機に付属する送風機・換気代替空調機と併設される換気送風機の制御方法に応じて定められる係数</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1">A.1 定義</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">1) 換気送風機の制御方法に応じて定められる係数</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">2) 換気送風機の高効率電動機の有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">3) 換気送風機のインバータの有無</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">4) 換気送風機の送風量制御の種類</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2">A.2 計算方法</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b">付録B 換気送風機・換気代替空調機が接続する室の年間運転時間</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c">付録C 換気代替空調機の年間平均負荷率</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d">付録D 換気代替空調機および換気代替空調機と併設され連動して動く換気送風機の年間稼働率</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-1">D.1 年間稼働率</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-2">D.2 換気送風機の外気導入量</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id51">1) 定義</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#j">2) 換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の換気送風機の外気導入量の計算</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3">D.3 外気冷房に必要な外気導入量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#e">付録E 基準設定仕様</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-1">E.1 送風量と電動機出力</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-2">E.2 高効率電動機の有無</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-3">E.3 インバータの有無</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-4">E.4 送風量制御の種類</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0 を使用して作成されました。
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0 で構築されています。
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
