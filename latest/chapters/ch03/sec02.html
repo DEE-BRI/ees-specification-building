@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=95158298"></script>
+    <script src="../../_static/documentation_options.js?v=3845f254"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/translations.js?v=4755f45a"></script>
@@ -63,7 +63,7 @@
     <link rel="prev" title="第1節 共通事項" href="sec01.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ja"/>
-  <meta name="docsearch:version" content="3.9.1" />
+  <meta name="docsearch:version" content="3.9.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -178,7 +178,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.9.1）
+    この版での変更点（Ver.3.9.2）
   </a>
 </li>
 
@@ -312,7 +312,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.9.1）
+    この版での変更点（Ver.3.9.2）
   </a>
 </li>
 
@@ -558,7 +558,7 @@ graph inputs {
 </section>
 <section id="id24">
 <h4>5) ポンプの電動機定格出力<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
-<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>のポンプの電動機出力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,ref,pump,j}\)</span>（単位：kW）である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
+<p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>のポンプの電動機定格出力（入力値）<span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,ref,pump,j}\)</span>（単位：kW）である。0より大の小数点以下3桁の小数とする。定義を第1節に記載する。</p>
 </section>
 <section id="id25">
 <h4>6) 年平均負荷率の指定の有無<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
@@ -747,6 +747,8 @@ E_{V,b} = \left( \sum_{i}^{}E_{V,i,b} + \sum_{j}^{}E_{Vac,j,b} \right) \cdot 10^
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{V,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
 <dt><span class="math notranslate nohighlight">\(E_{V,i,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量, kJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span></dt><dd><p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間一次エネルギー消費量, kJ/年</p>
@@ -756,8 +758,8 @@ E_{V,b} = \left( \sum_{i}^{}E_{V,i,b} + \sum_{j}^{}E_{Vac,j,b} \right) \cdot 10^
 <p>である。</p>
 </section>
 <section id="id38">
-<h3>4.2 換気送風機の年間消費電力量<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
-<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間消費電力量<span class="math notranslate nohighlight">\(E_{V,i,b}\)</span>は次式で表される。ただし、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{V,i,b} = 0\)</span>とする。</p>
+<h3>4.2 換気送風機の年間一次エネルギー消費量<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V,i,b}\)</span>は次式で表される。ただし、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{V,i,b} = 0\)</span>とする。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{V,i,b} = \frac{P_{V,fan,i}}{\eta_{m}} \cdot f_{V,ctrl,i} \cdot \max_{r}\left( T_{V,i,r} \right) \cdot r_{V,e,i,b} \cdot f_{prim,e} \cdot r_{V,opr,i}
@@ -787,8 +789,8 @@ E_{V,i,b} = \frac{P_{V,fan,i}}{\eta_{m}} \cdot f_{V,ctrl,i} \cdot \max_{r}\left(
 <p>である。換気送風機<span class="math notranslate nohighlight">\(i\)</span>の年間稼働率<span class="math notranslate nohighlight">\(r_{V,opr,i}\)</span>は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>の換気代替空調機との連動の有無（入力値 ）<span class="math notranslate nohighlight">\({\widehat{B}}_{V,Vac,annex,i}\)</span>が「有」の場合は、換気送風機<span class="math notranslate nohighlight">\(i\)</span>が連動する換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>と併設され連動して動く換気送風機の年間稼働率<span class="math notranslate nohighlight">\(r_{Vac,opr,annex,j}\)</span>の値とし、「無」の場合は<span class="math notranslate nohighlight">\(1.0\)</span>とする。</p>
 </section>
 <section id="id39">
-<h3>4.3 換気代替空調機の消費電力量<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
-<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間消費電力量<span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span>は次式で表される。ただし、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{Vac,j,b} = 0\)</span>とする。</p>
+<h3>4.3 換気代替空調機の年間一次エネルギー消費量<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<p>建築物<span class="math notranslate nohighlight">\(b\)</span>の換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{Vac,j,b}\)</span>は次式で表される。ただし、換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>が1台も無い場合は<span class="math notranslate nohighlight">\(E_{Vac,j,b} = 0\)</span>とする。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{Vac,j,b} = \left( E_{Vac,ref,j} + E_{Vac,fan,attch,j} \right) \cdot \max_{r}\left( T_{V,j,r} \right) \cdot r_{Vac,e,j,b}
@@ -807,8 +809,6 @@ E_{Vac,j,b} = \left( E_{Vac,ref,j} + E_{Vac,fan,attch,j} \right) \cdot \max_{r}\
 </dd>
 <dt><span class="math notranslate nohighlight">\(r_{Vac,e,j,b}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間電力消費量を建築物<span class="math notranslate nohighlight">\(b\)</span>に按分する係数, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
-</dd>
 </dl>
 </div>
 <p>である。</p>
@@ -821,19 +821,21 @@ E_{Vac,ref,j} = \left( \frac{{\widehat{q}}_{Vac,ref,j} \cdot x_{Vac,ref,j}}{{\wi
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の1時間あたりの一次エネルギー消費量, kJ/h</p>
+</dd>
 <dt><span class="math notranslate nohighlight">\({\widehat{q}}_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の必要冷却能力（入力値）, kW</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(x_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間平均負荷率, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\({\widehat{\eta}}_{Vac,ref,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の熱源効率（一次エネルギー換算）（入力値）, -</p>
 </dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
 <dt><span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,ref,pump,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>のポンプの電動機出力（入力値）, kW</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(\eta_{m}\)</span></dt><dd><p>電動機効率, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率, -</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
 </dd>
 </dl>
 </div>
@@ -847,9 +849,15 @@ E_{Vac,fan,attch,j} = \sum_{k}^{}{\left( \frac{{\widehat{P}}_{Vac,fan,rated,attc
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
+<dt><span class="math notranslate nohighlight">\(E_{Vac,fan,attch,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機の1時間あたりの一次エネルギー消費量, kJ/h</p>
+</dd>
 <dt class="symbol-long"><span class="math notranslate nohighlight">\({\widehat{P}}_{Vac,fan,attch,j,k}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>の電動機出力（入力値）, kW</p>
 </dd>
 <dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{Vac,fan,ctrl,attch,j,k}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>に付属する送風機<span class="math notranslate nohighlight">\(k\)</span>に採用される制御方法に応じて定められる係数, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{prim,e}\)</span></dt><dd><p>電気の量1キロワット時を熱量に換算する係数, kJ/kWh</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(r_{Vac,opr,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の年間稼働率, -</p>
 </dd>
 </dl>
 </div>
@@ -2090,7 +2098,7 @@ r_{Vac,opr,annex,j} = \left\{ \begin{matrix} 0.65 &amp; \left( V_{Vac,oa,j} &gt;
 </dd>
 <dt><span class="math notranslate nohighlight">\(V_{Vac,oa,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の換気送風機の外気導入量, m<sup>3</sup>/h</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(V_{Vac,oacool,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の外気冷房に必要な外気導入量</p>
+<dt><span class="math notranslate nohighlight">\(V_{Vac,oacool,j}\)</span></dt><dd><p>換気代替空調機<span class="math notranslate nohighlight">\(j\)</span>の外気冷房に必要な外気導入量, m<sup>3</sup>/h</p>
 </dd>
 </dl>
 </div>
@@ -3143,8 +3151,8 @@ kW/m<sup>2</sup></p></th>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">3 基準設定仕様の適用</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">4 設計一次エネルギー消費量</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">4.1 機械換気設備の設計一次エネルギー消費量</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">4.2 換気送風機の年間消費電力量</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">4.3 換気代替空調機の消費電力量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">4.2 換気送風機の年間一次エネルギー消費量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">4.3 換気代替空調機の年間一次エネルギー消費量</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">5 電気の量1キロワット時を熱量に換算する係数</a></li>
