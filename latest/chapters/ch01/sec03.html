@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=3845f254"></script>
+    <script src="../../_static/documentation_options.js?v=f57f7045"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/translations.js?v=4755f45a"></script>
@@ -63,7 +63,7 @@
     <link rel="prev" title="第2節 標準入力法" href="sec02.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ja"/>
-  <meta name="docsearch:version" content="3.9.2" />
+  <meta name="docsearch:version" content="3.10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -178,7 +178,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.9.2）
+    この版での変更点（Ver.3.10）
   </a>
 </li>
 
@@ -312,7 +312,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../changes.html">
-    この版での変更点（Ver.3.9.2）
+    この版での変更点（Ver.3.10）
   </a>
 </li>
 
@@ -452,13 +452,13 @@
 <h2>2 計算に必要な項目と計算結果として得られる値<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="id4">
 <h3>2.1 計算に必要な項目<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<p>計算に必要な項目は、第2章から第11章に記載する。</p>
+<p>計算に必要な項目は、本章第9節に記載する。</p>
 </section>
 <section id="id5">
 <h3>2.2 計算結果として得られる値<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <section id="bpim">
 <h4>1) BPIm<a class="headerlink" href="#bpim" title="Link to this heading">#</a></h4>
-<p>BPIm（単位：無次元）は表1の「参照する値」（単位：無次元）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
+<p>BPImの値（単位：無次元）は、表1の「参照する値」（単位：無次元）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id41">
 <caption><span class="caption-text">表1 表示項目と参照する値（BPI）</span><a class="headerlink" href="#id41" title="Link to this table">#</a></caption>
 <thead>
@@ -479,74 +479,86 @@
 </section>
 <section id="beim">
 <h4>2) BEIm<a class="headerlink" href="#beim" title="Link to this heading">#</a></h4>
-<p>BEIの値（単位：無次元）は、表2の「参照する値」（単位：無次元）とし、小数第2位未満の端数があるときは、これを切り上げた小数第2位までの値とする。本項目のうちモデル建物法（小規模版）では設計BEIm（建築物エネルギー性能基準）のみ計算する。</p>
+<p>BEIの値（単位：無次元）は、表2の「参照する値」（単位：無次元）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目のうちモデル建物法（小規模版）では、設計BEIm（建築物エネルギー性能基準）および基準BEIm（小規模建築物エネルギー性能基準）のみ計算する。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id42">
-<caption><span class="caption-text">表2の 表示項目と参照する値（BEI）</span><a class="headerlink" href="#id42" title="Link to this table">#</a></caption>
+<caption><span class="caption-text">表2 表示項目と参照する値（BEI）</span><a class="headerlink" href="#id42" title="Link to this table">#</a></caption>
 <thead>
-<tr class="row-odd"><th class="head"><p>表示項目</p></th>
-<th class="head"><p>参照する値</p></th>
+<tr class="row-odd"><th class="head text-left"><p>表示項目</p></th>
+<th class="head text-left"><p>参照する値</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>設計BEIm（建築物エネルギー性能基準）</p></td>
-<td><p>設計BEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>設計BEIm（建築物エネルギー性能基準）</p></td>
+<td class="text-left"><p>設計BEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>設計BEIm（大規模建築物エネルギー性能基準）</p></td>
-<td><p>設計BEIm（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>設計BEIm（建築物エネルギー性能誘導基準）</p></td>
+<td class="text-left"><p>設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>設計BEIm（建築物エネルギー性能誘導基準）</p></td>
-<td><p>設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p></td>
+<td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>基準BEIm（建築物エネルギー性能基準）（H28.4以降）</p></td>
-<td><p>基準BEIm（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,1,new}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）</p></td>
+<td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,new}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>基準BEIm（建築物エネルギー性能基準）（H28.4現存）</p></td>
-<td><p>基準BEIm（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,1,H28ext}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td class="text-left"><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,S1,new}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p></td>
-<td><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
+<td class="text-left"><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p></td>
-<td><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p></td>
+<td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p></td>
-<td><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
-<td><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）</p></td>
+<td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,R8ext}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
-<td><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,H28ext}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,model,z}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,S1,H28ext}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（大規模建築物エネルギー性能基準）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1,,model,z}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td class="text-left"><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,,model,z}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4以降）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,new,,model,z}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,model,z}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4現存）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,H28ext,,model,z}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new,,model,z}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext,,model,z}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEI,std,S1,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext,,model,z}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEI,std,2,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,new,,model,z}\)</span></p></td>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,R6ext,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext,,model,z}\)</span></p></td>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,L1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,R8ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,M1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEI,std,S1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEI,std,2,R4ext,model,z}\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -554,7 +566,7 @@
 </section>
 <section id="beimbeim">
 <h4>3) 既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合のBEImおよび面積<a class="headerlink" href="#beimbeim" title="Link to this heading">#</a></h4>
-<p>既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合のBEImの値は、表3の「参照する値」とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
+<p>既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合のBEImの値（単位：無次元）は、表3の「参照する値」（単位：無次元）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id43">
 <caption><span class="caption-text">表3 表示項目と参照する値 （既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合のBEIm）</span><a class="headerlink" href="#id43" title="Link to this table">#</a></caption>
 <thead>
@@ -569,13 +581,16 @@
 <tr class="row-odd"><td><p>既存建築物増改築部分のBEIm（建築物エネルギー性能基準）</p></td>
 <td><p>既存建築物増改築部分のBEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - part}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>既存建築物既存部分のBEIm（建築物エネルギー性能基準）</p></td>
+<tr class="row-even"><td><p>既存建築物増改築部分のBEIm（建築物エネルギー性能誘導基準）</p></td>
+<td><p>既存建築物増改築部分のBEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,rnv - part}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>既存建築物既存部分のBEIm（建築物エネルギー性能基準）</p></td>
 <td><p>既存建築物既存部分のBEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - ext}\)</span></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合の面積（単位：m<sup>2</sup>）は、表4の「参照する値」（単位：m<sup>2</sup>）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値とする。</u></p>
+<p>既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合の面積の値（単位：m<sup>2</sup>）は、表4の「参照する値」（単位：m<sup>2</sup>）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id44">
 <caption><span class="caption-text">表4 表示項目と参照する値 （既存建築物全体の評価を既存部分に特定のBEImを与えて評価を行う場合の面積）</span><a class="headerlink" href="#id44" title="Link to this table">#</a></caption>
 <thead>
@@ -599,7 +614,7 @@
 </section>
 <section id="id6">
 <h4>4) （参考）用途別BEIm<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
-<p>用途別BEImの値は、表5の「参照する値」とし、<u>小数第2位</u>未満の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目のうち、用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に関するBEIｍ（5種類：空気調和設備・機械換気設備・照明設備・給湯設備・昇降機）はモデル建物法（小規模版）では計算しない。</p>
+<p>用途別BEImの値（単位：無次元）は、表5の「参照する値」（単位：無次元）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>切り上げた小数第2位までの値</u>とする。本項目のうち、用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に関するBEIｍ（5種類：空気調和設備・機械換気設備・照明設備・給湯設備・昇降機）はモデル建物法（小規模版）では計算しない。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id45">
 <caption><span class="caption-text">表5 表示項目と参照する値（用途別BEIm）</span><a class="headerlink" href="#id45" title="Link to this table">#</a></caption>
 <thead>
@@ -644,7 +659,7 @@
 </section>
 <section id="id7">
 <h4>5) （参考）床面積<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
-<p>床面積（単位：m<sup>2</sup>）は、表6の「参照する値」（単位：m<sup>2</sup>）とし、<u>小数第2位</u>未満の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
+<p>床面積の値（単位：m<sup>2</sup>）は、表6の「参照する値」（単位：m<sup>2</sup>）とし、<u>小数第2位未満</u>の端数があるときは、これを<u>四捨五入した小数第2位までの値</u>とする。本項目はモデル建物法（小規模版）では計算しない。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id46">
 <caption><span class="caption-text">表6 表示項目と参照する値（床面積）</span><a class="headerlink" href="#id46" title="Link to this table">#</a></caption>
 <thead>
@@ -764,15 +779,25 @@ A_{f,rnv - all} = A_{f,rnv - part} + A_{f,rnv - ext}
 f_{BEIm,dsn,1,rnv - part} = f_{BEIm,dsn,1}
 \tag{7}
 \end{equation*}\]</div>
+<p>既存建築物増改築部分のBEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,rnv - part}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,dsn,2,rnv - part} = f_{BEIm,dsn,2}
+\tag{8}
+\end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - all}\)</span></dt><dd><p>既存建築物全体のBEIm（建築物エネルギー性能基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - all}\)</span></dt><dd><p>既存建築物全体のBEIm（建築物エネルギー性能基準）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - part}\)</span></dt><dd><p>既存建築物増改築部分のBEIm（建築物エネルギー性能基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - part}\)</span></dt><dd><p>既存建築物増改築部分のBEIm（建築物エネルギー性能基準）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - ext}\)</span></dt><dd><p>既存建築物既存部分のBEIm（建築物エネルギー性能基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,rnv - part}\)</span></dt><dd><p>既存建築物増改築部分のBEIm（建築物エネルギー性能誘導基準）, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></dt><dd><p>設計BEI（建築物エネルギー性能基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,rnv - ext}\)</span></dt><dd><p>既存建築物既存部分のBEIm（建築物エネルギー性能基準）, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能基準）, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能誘導基準）, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(A_{f,rnv - all}\)</span></dt><dd><p>既存建築物全体の床面積, m<sup>2</sup></p>
 </dd>
@@ -789,12 +814,6 @@ f_{BEIm,dsn,1,rnv - part} = f_{BEIm,dsn,1}
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,dsn,1} = \frac{{\widehat{E}}_{dsn,1}'}{{\widehat{E}}_{std}'}
-\tag{8}
-\end{equation*}\]</div>
-<p>設計BEIm（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,dsn,L1} = \frac{{\widehat{E}}_{dsn,L1}'}{{\widehat{E}}_{std}'}
 \tag{9}
 \end{equation*}\]</div>
 <p>設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span>は次式で表される。</p>
@@ -806,39 +825,33 @@ f_{BEIm,dsn,2} = \frac{{\widehat{E}}_{dsn,2}'}{{\widehat{E}}_{std}'}
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能基準）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能基準）, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1}\)</span></dt><dd><p>設計BEIm（大規模建築物エネルギー性能基準）</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能誘導基準）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2}\)</span></dt><dd><p>設計BEIm（建築物エネルギー性能誘導基準）, -</p>
 </dd>
 </dl>
 </div>
-<p>であり、式中の右辺の記号は次表における「参照する値」に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<p>であり、式中の右辺の記号は、表7の「参照する値」に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位未満</u>の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id47">
 <caption><span class="caption-text">表7 式中の記号と参照する値</span><a class="headerlink" href="#id47" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>式中の記号</p></th>
 <th class="head"><p>単位</p></th>
-<th class="head"><p>参照する値</p></th>
+<th class="head text-left"><p>参照する値</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1}\)</span></p></td>
+<td class="text-left"><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1}'\)</span></p></td>
+<td class="text-left"><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2}'\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -846,57 +859,45 @@ f_{BEIm,dsn,2} = \frac{{\widehat{E}}_{dsn,2}'}{{\widehat{E}}_{std}'}
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-f_{BEIm,dsn,1,model,z} = \frac{{\widehat{E}'}_{dsn,1,model,z}}{{\widehat{E}'}_{std,model,z}}
+f_{BEIm,dsn,1,model,z} = \frac{{\widehat{E}}_{dsn,1,model,z}'}{{\widehat{E}}_{std,model,z}'}
 \tag{11}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,dsn,L1,model,z} = \frac{{\widehat{E}'}_{dsn,L1,model,z}}{{\widehat{E}'}_{std,model,z}}
-\tag{12}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,dsn,2,model,z} = \frac{{\widehat{E}}_{dsn,2,model,z}'}{{\widehat{E}}_{std,model,z}'}
-\tag{13}
+\tag{12}
 \end{equation*}\]</div>
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,1,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能基準）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,L1,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（大規模建築物エネルギー性能基準）</p>
-</dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,dsn,2,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計BEIm（建築物エネルギー性能誘導基準）, -</p>
 </dd>
 </dl>
 </div>
-<p>であり、式中の右辺の記号は次表における参照する値に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<p>であり、式中の右辺の記号は、表8の「参照する値」に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位未満</u>の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id48">
 <caption><span class="caption-text">表8 式中の記号と参照する値</span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>式中の記号</p></th>
 <th class="head"><p>単位</p></th>
-<th class="head"><p>参照する値</p></th>
+<th class="head text-left"><p>参照する値</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,1,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー消費性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{dsn,1,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,L1,model,z}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,L1,model,z}'\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2,model,z}'\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{dsn,2,model,z}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{dsn,2,model,z}'\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,model,z}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -904,22 +905,28 @@ f_{BEIm,dsn,2,model,z} = \frac{{\widehat{E}}_{dsn,2,model,z}'}{{\widehat{E}}_{st
 </section>
 <section id="id14">
 <h3>4.3 基準BEIm<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
-<p>基準BEIm（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,new}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,std,1,new} = \frac{{\widehat{E}}_{std,1,new}'}{{\widehat{E}}_{std}'}( = 1.0)
-\tag{14}
-\end{equation*}\]</div>
-<p>基準BEIm（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,H28ext}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,std,1,H28ext} = \frac{{\widehat{E}}_{std,1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
-\tag{15}
-\end{equation*}\]</div>
 <p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,std,L1,new} = \frac{{\widehat{E}}_{std,L1,new}'}{{\widehat{E}}_{std}'}
+\tag{13}
+\end{equation*}\]</div>
+<p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,M1,new} = \frac{{\widehat{E}}_{std,M1,new}'}{{\widehat{E}}_{std}'}
+\tag{14}
+\end{equation*}\]</div>
+<p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,S1,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,S1,new} = \frac{{\widehat{E}}_{std,S1,new}'}{{\widehat{E}}_{std}'}( = 1.0)
+\tag{15}
+\end{equation*}\]</div>
+<p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,2,new} = \frac{{\widehat{E}}_{std,2,new}'}{{\widehat{E}}_{std}'}
 \tag{16}
 \end{equation*}\]</div>
 <p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext}\)</span>は次式で表される。</p>
@@ -934,184 +941,250 @@ f_{BEIm,std,L1,R6ext} = \frac{{\widehat{E}}_{std,L1,R6ext}'}{{\widehat{E}}_{std}
 f_{BEIm,std,L1,H28ext} = \frac{{\widehat{E}}_{std,L1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
 \tag{18}
 \end{equation*}\]</div>
-<p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,new}\)</span>は次式で表される。</p>
+<p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,R8ext}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-f_{BEIm,std,2,new} = \frac{{\widehat{E}}_{std,2,new}'}{{\widehat{E}}_{std}'}
+f_{BEIm,std,M1,R8ext} = \frac{{\widehat{E}}_{std,M1,R8ext}'}{{\widehat{E}}_{std}'}( = 1.0)
 \tag{19}
+\end{equation*}\]</div>
+<p>基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,M1,H28ext} = \frac{{\widehat{E}}_{std,M1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
+\tag{20}
+\end{equation*}\]</div>
+<p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,S1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,S1,H28ext} = \frac{{\widehat{E}}_{std,S1,H28ext}'}{{\widehat{E}}_{std}'}( = 1.1)
+\tag{21}
 \end{equation*}\]</div>
 <p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,std,2,R4ext} = \frac{{\widehat{E}}_{std,2,R4ext}'}{{\widehat{E}}_{std}'}( = 1.0)
-\tag{20}
+\tag{22}
 \end{equation*}\]</div>
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,1,new}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能基準）（H28.4以降）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,1,H28ext}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能基準）（H28.4現存）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,new}\)</span></dt><dd><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,S1,new}\)</span></dt><dd><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,2,new}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,2,new}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext}\)</span></dt><dd><p>基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,R8ext}\)</span></dt><dd><p>基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）, -</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,H28ext}\)</span></dt><dd><p>基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）, -</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,S1,H28ext}\)</span></dt><dd><p>基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext}\)</span></dt><dd><p>基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）, -</p>
 </dd>
 </dl>
 </div>
-<p>であり、式中の右辺の記号は次表における「参照する値」に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<p>であり、式中の右辺の記号は、表9の「参照する値」に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位未満</u>の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id49">
 <caption><span class="caption-text">表9 式中の記号と参照する値</span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>式中の記号</p></th>
 <th class="head"><p>単位</p></th>
-<th class="head"><p>参照する値</p></th>
+<th class="head text-left"><p>参照する値</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new}'\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></p></td>
-</tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,new}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,new}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,S1,new}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,S1,new}'\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,R8ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,R8ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,H28ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,S1,H28ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,S1,H28ext}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std}'\)</span></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,new,,model,z}\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-f_{BEIm,std,1,new,,model,z} = \frac{{\widehat{E}}_{std,1,new,,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
-\tag{21}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,1,H28ext,,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,std,1,H28ext,,model,z} = \frac{{\widehat{E}}_{std,1,H28ext,,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.1)
-\tag{22}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new,,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,std,L1,new,,model,z} = \frac{{\widehat{E}}_{std,L1,new,,model,z}'}{{\widehat{E}}_{std,model,z}'}
+f_{BEIm,std,L1,new,model,z} = \frac{{\widehat{E}}_{std,L1,new,model,z}'}{{\widehat{E}}_{std,model,z}'}
 \tag{23}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext,,model,z}\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,new,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-f_{BEIm,std,L1,R6ext,,model,z} = \frac{{\widehat{E}}_{std,L1,R6ext,,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
+f_{BEIm,std,M1,new,model,z} = \frac{{\widehat{E}}_{std,M1,new,model,z}'}{{\widehat{E}}_{std,model,z}'}
 \tag{24}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext,,model,z}\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,S1,new,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-f_{BEIm,std,L1,H28ext,,model,z} = \frac{{\widehat{E}}_{std,L1,H28ext,,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.1)
+f_{BEIm,std,S1,new,model,z} = \frac{{\widehat{E}}_{std,S1,new,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
 \tag{25}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,new,,model,z}\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,new,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,std,2,new,model,z} = \frac{{\widehat{E}}_{std,2,new,model,z}'}{{\widehat{E}}_{std,model,z}'}
 \tag{26}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext,,model,z}\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,L1,R6ext,model,z} = \frac{{\widehat{E}}_{std,L1,R6ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
+\tag{27}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,L1,H28ext,model,z} = \frac{{\widehat{E}}_{std,L1,H28ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.1)
+\tag{28}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,R8ext,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,M1,R8ext,model,z} = \frac{{\widehat{E}}_{std,M1,R8ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
+\tag{29}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,M1,H28ext,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,M1,H28ext,model,z} = \frac{{\widehat{E}}_{std,M1,H28ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.1)
+\tag{30}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,S1,H28ext,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,std,S1,H28ext,model,z} = \frac{{\widehat{E}}_{std,S1,H28ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.1)
+\tag{31}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext,model,z}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,std,2,R4ext,model,z} = \frac{{\widehat{E}}_{std,2,R4ext,model,z}'}{{\widehat{E}}_{std,model,z}'}( = 1.0)
-\tag{27}
+\tag{32}
 \end{equation*}\]</div>
 <p>ここで、</p>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能基準）（H28.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,S1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,2,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,R6ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（R6.4現存）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,2,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,L1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（大規模建築物エネルギー性能基準）（H28.4現存）, -</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,R8ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（R8.4現存）, -</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,M1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（中規模建築物エネルギー性能基準）（H28.4現存）, -</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,S1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（小規模建築物エネルギー性能基準）（H28.4現存）, -</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\(f_{BEIm,std,2,R4ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準BEIm（建築物エネルギー性能誘導基準）（R4.10現存）, -</p>
 </dd>
 </dl>
 </div>
-<p>であり、式中の右辺の記号は次表における参照する値に0.001を乗じた値とし、小数点第1位未満の端数があるときは、これを切り上げた小数第1位までの値とする。</p>
+<p>であり、式中の右辺の記号は、表10の「参照する値」に<span class="math notranslate nohighlight">\(0.001\)</span><u>を乗じた値</u>とし、<u>小数第1位未満</u>の端数があるときは、これを<u>切り上げた小数第1位までの値</u>とする。</p>
 <div class="pst-scrollable-table-container"><table class="table table-left" id="id50">
 <caption><span class="caption-text">表10 式中の記号と参照する値</span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>式中の記号</p></th>
 <th class="head"><p>単位</p></th>
-<th class="head"><p>参照する値</p></th>
+<th class="head text-left"><p>参照する値</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,new,model,z}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,1,new,model,z}'\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,1,H28ext,model,z}'\)</span></p></td>
-<td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext,model,z}\)</span></p></td>
-</tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,new,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext,model,z}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,new,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext,model,z}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,S1,new,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,S1,new,model,z}'\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,new,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,new,model,z}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext,model,z}'\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,R6ext,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,model,z}\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,model,z}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,model,z}'\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,L1,H28ext,model,z}'\)</span></p></td>
 <td><p>GJ/年</p></td>
-<td><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span></p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,R8ext,model,z}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,R8ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,M1,H28ext,model,z}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,M1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,S1,H28ext,model,z}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,S1,H28ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,2,R4ext,model,z}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）（単位：MJ/年）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,model,z}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\({\widehat{E}}_{std,model,z}'\)</span></p></td>
+<td><p>GJ/年</p></td>
+<td class="text-left"><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（単位：MJ/年）<span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -1123,57 +1196,41 @@ f_{BEIm,std,2,R4ext,model,z} = \frac{{\widehat{E}}_{std,2,R4ext,model,z}'}{{\wid
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E'}_{dsn,1} = \sum_{z}^{}\left( E_{dsn,1,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{28}
-\end{equation*}\]</div>
-<p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\({E'}_{dsn,L1}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-{E'}_{dsn,L1} = \sum_{z}^{}\left( E_{dsn,L1,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{29}
+\tag{33}
 \end{equation*}\]</div>
 <p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\({E'}_{dsn,2}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E'}_{dsn,2} = \sum_{z}^{}\left( E_{dsn,2,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{30}
+\tag{34}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,1,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{dsn,1,model,z}' = E_{dsn,PV - CGS,model,z}'
-\tag{31}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）<span class="math notranslate nohighlight">\(E_{dsn,L1,model,z}'\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-E_{dsn,L1,model,z}' = E_{dsn,PV - CGS,model,z}'
-\tag{32}
+\tag{35}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）<span class="math notranslate nohighlight">\(E_{dsn,2,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{dsn,2,model,z}' = E_{dsn,CGS,model,z}'
-\tag{33}
+\tag{36}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
 <dt><span class="math notranslate nohighlight">\({E'}_{dsn,1}\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\({E'}_{dsn,L1}\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</p>
-</dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{dsn,2}\)</span></dt><dd><p>設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）, MJ/年</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(E_{dsn,1,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</p>
+<dt><span class="math notranslate nohighlight">\({E'}_{dsn,1,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）, MJ/年</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(E_{dsn,L1,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）, MJ/年</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{dsn,2,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）, MJ/年</p>
+<dt><span class="math notranslate nohighlight">\({E'}_{dsn,2,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）, MJ/年</p>
 </dd>
 <dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{dsn,PV - CGS,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（PV及びCGSを対象とする場合）, MJ/年</p>
 </dd>
 <dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{dsn,CGS,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）, MJ/年</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(A_{f,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の床面積, m<sup>2</sup></p>
+<dt><span class="math notranslate nohighlight">\(A_{f,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の用途の床面積, m<sup>2</sup></p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(A_{f,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の床面積, m<sup>2</sup></p>
 </dd>
@@ -1182,141 +1239,191 @@ E_{dsn,2,model,z}' = E_{dsn,CGS,model,z}'
 </section>
 <section id="id16">
 <h3>4.5 基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
-<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\({E'}_{std,1,new}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-{E'}_{std,1,new} = \sum_{z}^{}\left( E_{std,1,new,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{34}
-\end{equation*}\]</div>
-<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-{E'}_{std,1,H28ext} = \sum_{z}^{}\left( E_{std,1,H28ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{35}
-\end{equation*}\]</div>
 <p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E'}_{std,L1,new} = \sum_{z}^{}\left( E_{std,L1,new,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{36}
-\end{equation*}\]</div>
-<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-{E'}_{std,L1,R6ext} = \sum_{z}^{}\left( E_{std,L1,R6ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
 \tag{37}
 \end{equation*}\]</div>
-<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span>は次式で表される。</p>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\({E'}_{std,M1,new}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-{E'}_{std,L1,H28ext} = \sum_{z}^{}\left( E_{std,L1,H28ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+{E'}_{std,M1,new} = \sum_{z}^{}\left( E_{std,M1,new,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
 \tag{38}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\({E'}_{std,S1,new}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,S1,new} = \sum_{z}^{}\left( E_{std,S1,new,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{39}
 \end{equation*}\]</div>
 <p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E'}_{std,2,new} = \sum_{z}^{}\left( E_{std,2,new,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{39}
+\tag{40}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,R6ext} = \sum_{z}^{}\left( E_{std,L1,R6ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{41}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,L1,H28ext} = \sum_{z}^{}\left( E_{std,L1,H28ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{42}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\({E'}_{std,M1,R8ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,M1,R8ext} = \sum_{z}^{}\left( E_{std,M1,R8ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{43}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,M1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,M1,H28ext} = \sum_{z}^{}\left( E_{std,M1,H28ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{44}
+\end{equation*}\]</div>
+<p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\({E'}_{std,S1,H28ext}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+{E'}_{std,S1,H28ext} = \sum_{z}^{}\left( E_{std,S1,H28ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
+\tag{45}
 \end{equation*}\]</div>
 <p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E'}_{std,2,R4ext} = \sum_{z}^{}\left( E_{std,2,R4ext,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{40}
+\tag{46}
 \end{equation*}\]</div>
 <p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）<span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{std}' = \sum_{z}^{}\left( E_{std,model,z}' \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{41}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,1,new,model,z}'\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-E_{std,1,new,model,z}' = E_{std,model,z}'
-\tag{42}
-\end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(E_{std,1,H28ext,model,z}'\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-E_{std,1,H28ext,model,z}' = E_{std,model,z}' \cdot 1.1
-\tag{43}
+\tag{47}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）<span class="math notranslate nohighlight">\(E_{std,L1,new,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{std,L1,new,model,z}' = E_{std,model,z}' \cdot BL_{z}
-\tag{44}
+\tag{48}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext,model,z}'\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）<span class="math notranslate nohighlight">\(E_{std,M1,new,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-E_{std,L1,R6ext,model,z}' = E_{std,model,z}'
-\tag{45}
+E_{std,M1,new,model,z}' = E_{std,model,z}' \cdot BM_{z}
+\tag{49}
 \end{equation*}\]</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext,model,z}'\)</span>は次式で表される。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）<span class="math notranslate nohighlight">\(E_{std,S1,new,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
-E_{std,L1,H28ext,model,z}' = E_{std,model,z}' \cdot 1.1
-\tag{46}
+E_{std,S1,new,model,z}' = E_{std,model,z}'
+\tag{50}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）<span class="math notranslate nohighlight">\(E_{std,2,new,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{std,2,new,model,z}' = E_{std,model,z}' \cdot B_{z}
-\tag{47}
+\tag{51}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,R6ext,model,z}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,R6ext,model,z}' = E_{std,model,z}'
+\tag{52}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(E_{std,L1,H28ext,model,z}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,L1,H28ext,model,z}' = E_{std,model,z}' \cdot 1.1
+\tag{53}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）<span class="math notranslate nohighlight">\(E_{std,M1,R8ext,model,z}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,M1,R8ext,model,z}' = E_{std,model,z}'
+\tag{54}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(E_{std,M1,H28ext,model,z}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,M1,H28ext,model,z}' = E_{std,model,z}' \cdot 1.1
+\tag{55}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）<span class="math notranslate nohighlight">\(E_{std,S1,H28ext,model,z}'\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+E_{std,S1,H28ext,model,z}' = E_{std,model,z}' \cdot 1.1
+\tag{56}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）<span class="math notranslate nohighlight">\(E_{std,2,R4ext,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{std,2,R4ext,model,z}' = E_{std,model,z}'
-\tag{48}
+\tag{57}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\({E'}_{std,1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4以降）, MJ/h</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\({E'}_{std,1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
-</dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{std,L1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,M1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,S1,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/h</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/h</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\({E'}_{std,2,new}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/h</p>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,M1,R8ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,M1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,S1,H28ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/h</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\({E'}_{std}\)</span></dt><dd><p>基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）, MJ/年</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,1,new,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,L1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,1,H28ext,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能基準）（H28.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,M1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4以降）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,L1,new,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,S1,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4以降）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,L1,R6ext,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,2,new,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,L1,H28ext,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,L1,R6ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（R6.4現存）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,2,new,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10以降）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,L1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（大規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
 </dd>
-<dt class="symbol-long"><span class="math notranslate nohighlight">\(E_{std,2,R4ext,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,M1,R8ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（R8.4現存）, MJ/h</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(E_{std,model,z}'\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）, MJ/年</p>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,M1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（中規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,S1,H28ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（小規模建築物エネルギー性能基準）（H28.4現存）, MJ/h</p>
+</dd>
+<dt class="symbol-long"><span class="math notranslate nohighlight">\({E'}_{std,2,R4ext,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）（建築物エネルギー性能誘導基準）（R4.10現存）, MJ/h</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\({E'}_{std,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(A_{f,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の床面積, m<sup>2</sup></p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(A_{f,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の床面積, m<sup>2</sup></p>
 </dd>
-<dt><span class="math notranslate nohighlight">\({BL}_{z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+<dt><span class="math notranslate nohighlight">\({BL}_{z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合, -</p>
 </dd>
-<dt><span class="math notranslate nohighlight">\(B_{z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合</p>
+<dt><span class="math notranslate nohighlight">\({BM}_{z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する中規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(B_{z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合, -</p>
 </dd>
 </dl>
 </div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<span class="math notranslate nohighlight">\({BL}_{z}\)</span>及び用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<span class="math notranslate nohighlight">\(B_{z}\)</span>は、用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に応じて本章第2節付録Aにおいて定義される値とする。</p>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する大規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<span class="math notranslate nohighlight">\({BL}_{z}\)</span>、用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する中規模基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<span class="math notranslate nohighlight">\({BM}_{z}\)</span>、並びに用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に対応した用途の基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）に対する誘導基準一次エネルギー消費量（その他の一次エネルギー消費量を除く）の割合<span class="math notranslate nohighlight">\(B_{z}\)</span>は、用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途に応じて本章第2節付録Aにおいて定義される値とする。</p>
 </section>
 </section>
 <section id="id17">
@@ -1327,13 +1434,13 @@ E_{std,2,R4ext,model,z}' = E_{std,model,z}'
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 {E_{dsn,PV - CGS,model,z}' }{= E_{AC,model,z} + E_{V,model,z} + E_{L,model,z} + E_{HW,model,z} + E_{EV,model,z} - E_{PV,model,z} - E_{CGS,model,z}}
-\tag{49}
+\tag{58}
 \end{equation*}\]</div>
 <p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の設計一次エネルギー消費量（その他の一次エネルギー消費量を除く）（CGSを対象とする場合）<span class="math notranslate nohighlight">\(E_{dsn,CGS,model,z}'\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{dsn,CGS,model,z}' = E_{AC,model,z} + E_{V,model,z} + E_{L,model,z} + E_{HW,model,z} + E_{EV,model,z} - E_{CGS,model,z}
-\tag{50}
+\tag{59}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
@@ -1364,7 +1471,7 @@ E_{dsn,CGS,model,z}' = E_{AC,model,z} + E_{V,model,z} + E_{L,model,z} + E_{HW,mo
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{std,model,z}' = E_{SAC,model,z} + E_{SV,model,z} + E_{SL,model,z} + E_{SHW,\ model,z} + E_{SEV,model,z}
-\tag{51}
+\tag{60}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
@@ -1388,155 +1495,119 @@ E_{std,model,z}' = E_{SAC,model,z} + E_{SV,model,z} + E_{SL,model,z} + E_{SHW,\ 
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 f_{BEIm,AC} = \frac{E_{AC}}{E_{SAC}}
-\tag{52}
+\tag{61}
+\end{equation*}\]</div>
+<p>機械換気設備のBEIm/AC <span class="math notranslate nohighlight">\(f_{BEIm,V}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,V} = \frac{E_{V}}{E_{SV}}
+\tag{62}
+\end{equation*}\]</div>
+<p>照明設備のBEIm/L <span class="math notranslate nohighlight">\(f_{BEIm,L}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,L} = \frac{E_{L}}{E_{SL}}
+\tag{63}
+\end{equation*}\]</div>
+<p>給湯設備のBEIm/HW <span class="math notranslate nohighlight">\(f_{BEIm,HW}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,HW} = \frac{E_{HW}}{E_{SHW}}
+\tag{64}
+\end{equation*}\]</div>
+<p>昇降機のBEIm/EV <span class="math notranslate nohighlight">\(f_{BEIm,EV}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,EV} = \frac{E_{EV}}{E_{SEV}}
+\tag{65}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の空気調和設備のBEIm/AC <span class="math notranslate nohighlight">\(f_{BEIm,AC,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,AC,model,z} = \frac{E_{AC,model,z}}{E_{SAC,model,z}}
+\tag{66}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の機械換気設備のBEIm/V <span class="math notranslate nohighlight">\(f_{BEIm,V,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,V,model,z} = \frac{E_{V,model,z}}{E_{SV,model,z}}
+\tag{67}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の建築物の用途の照明設備のBEIm/L <span class="math notranslate nohighlight">\(f_{BEIm,L,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,L,model,z} = \frac{E_{L,model,z}}{E_{SL,model,z}}
+\tag{68}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の給湯設備のBEIm/HW <span class="math notranslate nohighlight">\(f_{BEIm,HW,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,HW,model,z} = \frac{E_{HW,model,z}}{E_{SHW,model,z}}
+\tag{69}
+\end{equation*}\]</div>
+<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の昇降機のBEIm/EV <span class="math notranslate nohighlight">\(f_{BEIm,EV,model,z}\)</span>は次式で表される。</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+f_{BEIm,EV,model,z} = \frac{E_{EV,model,z}}{E_{SEV,model,z}}
+\tag{70}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,AC}\)</span></dt><dd><p>空気調和設備のBEIm/AC</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,AC}\)</span></dt><dd><p>空気調和設備のBEIm/AC, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{AC}\)</span></dt><dd><p>空気調和設備の設計一次エネルギー消費量, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{SAC}\)</span></dt><dd><p>空気調和設備の基準一次エネルギー消費量, MJ/年</p>
 </dd>
-</dl>
-</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の空気調和設備のBEIm/AC <span class="math notranslate nohighlight">\(f_{BEIm,AC,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,AC,model,z} = \frac{E_{AC,model,z}}{E_{SAC,model,z}}
-\tag{53}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,AC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備のBEIm/AC</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{AC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備の設計一次エネルギー消費量, MJ/年</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{SAC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
-</dd>
-</dl>
-</div>
-<p>機械換気設備のBEIm/AC <span class="math notranslate nohighlight">\(f_{BEIm,V}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,V} = \frac{E_{V}}{E_{SV}}
-\tag{54}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,V}\)</span></dt><dd><p>機械換気設備のBEIm/AC</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,V}\)</span></dt><dd><p>機械換気設備のBEIm/AC, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{V}\)</span></dt><dd><p>機械換気設備の設計一次エネルギー消費量, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{SV}\)</span></dt><dd><p>機械換気設備の基準一次エネルギー消費量, MJ/年</p>
 </dd>
-</dl>
-</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の機械換気設備のBEIm/V <span class="math notranslate nohighlight">\(f_{BEIm,V,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,V,model,z} = \frac{E_{V,model,z}}{E_{SV,model,z}}
-\tag{55}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,V,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備のBEIm/V</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{V,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{SV,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
-</dd>
-</dl>
-</div>
-<p>照明設備のBEIm/L <span class="math notranslate nohighlight">\(f_{BEIm,L}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,L} = \frac{E_{L}}{E_{SL}}
-\tag{56}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,L}\)</span></dt><dd><p>照明設備のBEIm/L</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,L}\)</span></dt><dd><p>照明設備のBEIm/L, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{L}\)</span></dt><dd><p>照明設備の設計一次エネルギー消費量, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{SL}\)</span></dt><dd><p>照明設備の基準一次エネルギー消費量, MJ/年</p>
 </dd>
-</dl>
-</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の建築物の用途の照明設備のBEIm/L <span class="math notranslate nohighlight">\(f_{BEIm,L,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,L,model,z} = \frac{E_{L,model,z}}{E_{SL,model,z}}
-\tag{57}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,L,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備のBEIm/L</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{L,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備の設計一次エネルギー消費量, MJ/年</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{SL,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備の基準一次エネルギー消費量, MJ/年</p>
-</dd>
-</dl>
-</div>
-<p>給湯設備のBEIm/HW <span class="math notranslate nohighlight">\(f_{BEIm,HW}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,HW} = \frac{E_{HW}}{E_{SHW}}
-\tag{58}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,HW}\)</span></dt><dd><p>給湯設備のBEIm/HW</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,HW}\)</span></dt><dd><p>給湯設備のBEIm/HW, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{HW}\)</span></dt><dd><p>給湯設備の設計一次エネルギー消費量, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{SHW}\)</span></dt><dd><p>給湯設備の基準一次エネルギー消費量, MJ/年</p>
 </dd>
-</dl>
-</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の給湯設備のBEIm/HW <span class="math notranslate nohighlight">\(f_{BEIm,HW,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,HW,model,z} = \frac{E_{HW,model,z}}{E_{SHW,model,z}}
-\tag{59}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,HW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備のBEIm/HW</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{HW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備の設計一次エネルギー消費量, MJ/年</p>
-</dd>
-<dt><span class="math notranslate nohighlight">\(E_{SHW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備の基準一次エネルギー消費量, MJ/年</p>
-</dd>
-</dl>
-</div>
-<p>昇降機のBEIm/EV <span class="math notranslate nohighlight">\(f_{BEIm,EV}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,EV} = \frac{E_{EV}}{E_{SEV}}
-\tag{60}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,EV}\)</span></dt><dd><p>昇降機のBEIm/EV</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,EV}\)</span></dt><dd><p>昇降機のBEIm/EV, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{EV}\)</span></dt><dd><p>昇降機の設計一次エネルギー消費量, MJ/年</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{SEV}\)</span></dt><dd><p>昇降機の基準一次エネルギー消費量, MJ/年</p>
 </dd>
-</dl>
-</div>
-<p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途の昇降機のBEIm/EV <span class="math notranslate nohighlight">\(f_{BEIm,EV,model,z}\)</span>は次式で表される。</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{equation*}
-f_{BEIm,EV,model,z} = \frac{E_{EV,model,z}}{E_{SEV,model,z}}
-\tag{61}
-\end{equation*}\]</div>
-<div class="symbol-list docutils container">
-<dl class="simple myst">
-<dt><span class="math notranslate nohighlight">\(f_{BEIm,EV,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建物の昇降機のBEIm/EV</p>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,AC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備のBEIm/AC, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{AC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SAC,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の空気調和設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,V,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備のBEIm/V, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{V,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SV,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の機械換気設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,L,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備のBEIm/L, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{L,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SL,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の照明設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,HW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備のBEIm/HW, -</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{HW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備の設計一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(E_{SHW,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の給湯設備の基準一次エネルギー消費量, MJ/年</p>
+</dd>
+<dt><span class="math notranslate nohighlight">\(f_{BEIm,EV,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建物の昇降機のBEIm/EV, -</p>
 </dd>
 <dt><span class="math notranslate nohighlight">\(E_{EV,model,z}\)</span></dt><dd><p>用途区分<span class="math notranslate nohighlight">\(z\)</span>の建築物の用途のモデル建築物の昇降機の設計一次エネルギー消費量, MJ/年</p>
 </dd>
@@ -1551,61 +1622,61 @@ f_{BEIm,EV,model,z} = \frac{E_{EV,model,z}}{E_{SEV,model,z}}
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{AC} = \sum_{z}^{}\left( E_{AC,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{62}
+\tag{71}
 \end{equation*}\]</div>
 <p>機械換気設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{V}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{V} = \sum_{z}^{}\left( E_{V,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{63}
+\tag{72}
 \end{equation*}\]</div>
 <p>照明設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{L}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{L} = \sum_{z}^{}\left( E_{L,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{64}
+\tag{73}
 \end{equation*}\]</div>
 <p>給湯設備の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{HW}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{HW} = \sum_{z}^{}\left( E_{HW,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{65}
+\tag{74}
 \end{equation*}\]</div>
 <p>昇降機の設計一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{EV}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{EV} = \sum_{z}^{}\left( E_{EV,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{66}
+\tag{75}
 \end{equation*}\]</div>
 <p>空気調和設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SAC}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{SAC} = \sum_{z}^{}\left( E_{SAC,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{67}
+\tag{76}
 \end{equation*}\]</div>
 <p>機械換気設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SV}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{SV} = \sum_{z}^{}\left( E_{SV,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{68}
+\tag{77}
 \end{equation*}\]</div>
 <p>照明設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SL}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{SL} = \sum_{z}^{}\left( E_{SL,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{69}
+\tag{78}
 \end{equation*}\]</div>
 <p>給湯設備の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SHW}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{SHW} = \sum_{z}^{}\left( E_{SHW,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{70}
+\tag{79}
 \end{equation*}\]</div>
 <p>昇降機の基準一次エネルギー消費量<span class="math notranslate nohighlight">\(E_{SEV}\)</span>は次式で表される。</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 E_{SEV} = \sum_{z}^{}\left( E_{SEV,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} \right)
-\tag{71}
+\tag{80}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
@@ -1662,7 +1733,7 @@ E_{SEV} = \sum_{z}^{}\left( E_{SEV,model,z} \cdot \frac{A_{f,z}}{A_{f,model,z}} 
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 A_{f} = \sum_{z}^{}A_{f,z}
-\tag{72}
+\tag{81}
 \end{equation*}\]</div>
 <div class="symbol-list docutils container">
 <dl class="simple myst">
