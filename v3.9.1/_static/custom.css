@@ -1,0 +1,157 @@
+/* 仕様書の見た目の調整 */
+
+/* 記号説明（記号：説明） */
+.bd-article .symbol-list {
+  margin: 0.5rem 0 1.5rem 2em;
+}
+/* 記号説明「記号<空き>：説明」。「：」の位置はそろえる（--symbol-width。Word の「記号説明」のタブ位置 70pt
+   ＝記号説明の文字 9pt の約 7.8 文字分に合わせた）。記号が長くてそこに収まらないもの（conf.py が symbol-long を付ける。
+   Word と同じ見積もり）は、記号の後で改行し、次の行の「：」の位置から説明を書く。
+   説明が折り返したときは「：」の次の文字の位置にそろえる */
+.symbol-list dl {
+  --symbol-width: 7.8em;
+  display: grid;
+  grid-template-columns: var(--symbol-width) minmax(0, 1fr);
+  row-gap: 0.3rem;
+  margin: 0;
+}
+.symbol-list dt {
+  grid-column: 1;
+  margin: 0;
+  font-weight: normal;
+  white-space: nowrap;
+}
+.symbol-list dt.symbol-long {
+  grid-column: 1 / -1;
+}
+.symbol-list dd {
+  grid-column: 2;
+  margin: 0;
+}
+.symbol-list dd > p {
+  margin: 0;
+  padding-left: 1em;
+  text-indent: -1em;
+}
+.symbol-list dd > p:first-child::before {
+  content: "：";
+}
+
+/* 字下げした箇条（「・」「a)」「(A)」で始まる項目の並び）。
+   元の Word と同じく、見出し記号を1文字下げた位置に置き、2行目以降は見出し記号の後ろの文字の位置にそろえる（ぶら下げ）。
+   見出し記号は conf.py が item-label で囲む */
+.bd-article .indented {
+  margin: 0.5rem 0 1.5rem 1em;
+}
+.indented p {
+  margin: 0.2rem 0;
+}
+.indented p.item {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+.indented .item-label {
+  display: inline-block;
+  min-width: 2em;
+  text-indent: 0;
+}
+/* 「・」は元の Word のように後を空けずに続ける */
+.indented p.item.dot {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+.indented .item-label.dot {
+  min-width: 1em;
+}
+
+/* 見え消し（tools/redline.py が作るページ） */
+span.ins {
+  color: #d00000;
+  text-decoration: underline;
+  text-decoration-color: #d00000;
+}
+span.del {
+  color: #d00000;
+  text-decoration: line-through;
+  text-decoration-color: #d00000;
+}
+/* 数式・表など、まとまり全体の追加／削除 */
+.bd-article .redline-block {
+  border-left: 3px solid #d00000;
+  padding-left: 0.75em;
+  margin: 0.5rem 0;
+}
+.redline-ins,
+.redline-ins table td,
+.redline-ins table th,
+.redline-ins caption,
+.redline-ins mjx-container {
+  color: #d00000;
+}
+.redline-del {
+  color: #d00000;
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.redline-del::before {
+  content: "（削除）";
+  font-size: 0.85em;
+  display: inline-block;  /* ラベルには取り消し線を付けない */
+  text-decoration: none;
+}
+.redline-del table td,
+.redline-del table th,
+.redline-del caption {
+  color: #d00000;
+  text-decoration: line-through;
+}
+
+/* 表：列見出しの行だけ灰色、本体の行は背景と同じ色（行ごとの縞模様をやめる）。
+   行の区切りが分かるよう、元の Word の表（格子の罫線）に合わせて細い罫線を付ける */
+html[data-theme] {
+  --pst-color-table-row-zebra-high-bg: var(--pst-color-background);
+  --pst-color-table-row-zebra-low-bg: var(--pst-color-background);
+}
+.bd-article table.table th,
+.bd-article table.table td {
+  border: 1px solid var(--pst-color-border);
+}
+
+/* 見出しの文字の大きさを、本文（1rem）に近づける（テーマの既定は h1 2.625rem〜h5 1.25rem と大きめ） */
+:root,
+html[data-theme] {
+  --pst-font-size-h1: 1.75rem;
+  --pst-font-size-h2: 1.5rem;
+  --pst-font-size-h3: 1.3rem;
+  --pst-font-size-h4: 1.15rem;
+  --pst-font-size-h5: 1.05rem;
+  --pst-font-size-h6: 1rem;
+}
+
+/* データシート（:class: datasheet を付けた、室用途の大きな表など）：
+   高さの上限のある枠に入れて枠の中でスクロールし、列見出しを枠の上に固定する */
+.pst-scrollable-table-container:has(> table.datasheet) {
+  max-height: 70vh;
+  overflow: auto;
+}
+table.datasheet thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* 見出しの色が半透明でも下の行が透けないよう、背景色の上に重ねる */
+  background: linear-gradient(var(--pst-color-table-heading-bg), var(--pst-color-table-heading-bg)),
+    var(--pst-color-background);
+}
+
+/* 表のセルの中の改行（CSV のセルの改行）を、そのまま改行として表示する（Word と同じ） */
+.bd-article table.table th p,
+.bd-article table.table td p {
+  white-space: pre-line;
+}
+
+/* データシートは、列の幅を詰めて折り返さず、CSV の改行の位置だけで改行する。
+   表が本文の幅より広くなったら、枠の横スクロールで見る */
+.bd-article table.datasheet th p,
+.bd-article table.datasheet td p {
+  white-space: pre;
+}
